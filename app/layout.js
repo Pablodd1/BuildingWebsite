@@ -1,9 +1,9 @@
 import { Manrope, DM_Sans } from 'next/font/google';
 import './globals.css';
 import Script from 'next/script';
-import { cookies } from 'next/headers';
 import RootLayoutClient from './layout-client';
 import { siteSettings } from '../utils/siteSettings';
+import { getRequestLocale } from '../utils/seoMetadata';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -20,8 +20,7 @@ const dmSans = DM_Sans({
 });
 
 export async function generateMetadata() {
-  const cookieStore = await cookies();
-  const lang = cookieStore.get('NEXT_LOCALE')?.value === 'en' ? 'en' : 'es';
+  const lang = await getRequestLocale();
   const baseUrl = siteSettings.domain;
 
   const titleDefault =
@@ -42,7 +41,12 @@ export async function generateMetadata() {
     },
     description,
     alternates: {
-      canonical: '/',
+      canonical: lang === 'en' ? `${baseUrl}/en/` : `${baseUrl}/`,
+      languages: {
+        es: `${baseUrl}/es/`,
+        en: `${baseUrl}/en/`,
+        'x-default': `${baseUrl}/es/`,
+      },
     },
     robots: {
       index: true,
@@ -95,8 +99,7 @@ export async function generateMetadata() {
 }
 
 export default async function RootLayout({ children }) {
-  const cookieStore = await cookies();
-  const lang = cookieStore.get('NEXT_LOCALE')?.value === 'en' ? 'en' : 'es';
+  const lang = await getRequestLocale();
   const baseUrl = siteSettings.domain;
 
   const schemaGraph = {

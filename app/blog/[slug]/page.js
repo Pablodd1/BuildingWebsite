@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getAllBlogSlugs, getBlogBySlug } from '../../../utils/blogService';
 import { getAllCatalogProducts } from '../../../utils/catalogHelpers';
 import { siteSettings } from '../../../utils/siteSettings';
+import { buildPageMetadata } from '../../../utils/seoMetadata';
 import BlogPostClient from '../../../components/bi/BlogPostClient';
 
 export async function generateStaticParams() {
@@ -13,19 +14,15 @@ export async function generateMetadata({ params }) {
   const blog = getBlogBySlug(slug, 'es');
   if (!blog) return { title: 'Artículo no encontrado' };
 
-  return {
-    title: `${blog.title} | Blog`,
-    description: blog.excerpt.slice(0, 155),
-    alternates: {
-      canonical: `/blog/${blog.slug}/`,
-    },
-    openGraph: {
-      type: 'article',
-      title: blog.title,
-      description: blog.excerpt,
-      images: [{ url: `${siteSettings.domain}${blog.image}` }],
-    },
-  };
+  return buildPageMetadata({
+    path: `/blog/${blog.slug}/`,
+    title_es: `${blog.title} | Blog`,
+    title_en: `${blog.title_en || blog.title} | Blog`,
+    description_es: blog.excerpt.slice(0, 155),
+    description_en: (blog.excerpt_en || blog.excerpt).slice(0, 155),
+    image: blog.image,
+    type: 'article',
+  });
 }
 
 export default async function BlogPostPage({ params }) {

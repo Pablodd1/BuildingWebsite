@@ -1,0 +1,71 @@
+import { NextResponse } from 'next/server';
+
+const EN_SLUG_REWRITES = {
+  '/business-units': '/unidades',
+  '/business-units/building-innovation': '/unidades/building-innovation',
+  '/business-units/building-tech': '/unidades/building-tech',
+  '/catalog': '/catalogo',
+  '/contact': '/contacto',
+  '/privacy': '/policies',
+};
+
+export function middleware(request) {
+  const { pathname } = request.nextUrl;
+
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/raster') ||
+    pathname.startsWith('/favicons') ||
+    pathname.startsWith('/assets') ||
+    pathname.startsWith('/fichas') ||
+    pathname.startsWith('/catalogs') ||
+    pathname.startsWith('/videos') ||
+    pathname.includes('.')
+  ) {
+    return NextResponse.next();
+  }
+
+  let locale = null;
+  let strippedPath = pathname;
+
+  if (pathname === '/es' || pathname.startsWith('/es/')) {
+    locale = 'es';
+    strippedPath = pathname.slice(3) || '/';
+  } else if (pathname === '/en' || pathname.startsWith('/en/')) {
+    locale = 'en';
+    strippedPath = pathname.slice(3) || '/';
+  }
+
+  if (locale) {
+    const cleanStripped =
+      strippedPath.length > 1 && strippedPath.endsWith('/')
+        ? strippedPath.slice(0, -1)
+        : strippedPath;
+
+    let internalPath = cleanStripped;
+    if (EN_SLUG_REWRITES[cleanStripped]) {
+      internalPath = EN_SLUG_REWRITES[cleanStripped];
+    } else if (cleanStripped.startsWith('/catalog/')) {
+      internalPath = cleanStripped.replace(/^\/catalog\//, '/catalogo/');
+    }
+
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = internalPath;
+
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-locale', locale);
+
+    const response = NextResponse.rewrite(rewriteUrl, {
+      request: { headers: requestHeaders },
+    });
+    response.cookies.set('NEXT_LOCALE', locale, { path: '/' });
+    return response;
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+};

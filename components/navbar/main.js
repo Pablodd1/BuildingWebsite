@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings } from '../../utils/siteSettings';
@@ -11,9 +11,18 @@ import { siteSettings } from '../../utils/siteSettings';
 export default function NavBar() {
   const { language, switchLanguage, bi } = useLanguage();
   const pathname = usePathname();
+  const router = useRouter();
   const [dropOpen, setDropOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropRef = useRef(null);
+
+  const handleLangChange = (targetLang) => {
+    switchLanguage(targetLang);
+    const current = pathname || '/';
+    const stripped = current.replace(/^\/(es|en)(?=\/|$)/, '') || '/';
+    const nextPath = `/${targetLang}${stripped === '/' ? '/' : stripped}`;
+    router.push(nextPath);
+  };
 
   useEffect(() => {
     setDropOpen(false);
@@ -183,7 +192,7 @@ export default function NavBar() {
           >
             <button
               type="button"
-              onClick={() => switchLanguage('en')}
+              onClick={() => handleLangChange('en')}
               className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
                 language === 'en'
                   ? 'bg-[#142d3d] text-white'
@@ -194,7 +203,7 @@ export default function NavBar() {
             </button>
             <button
               type="button"
-              onClick={() => switchLanguage('es')}
+              onClick={() => handleLangChange('es')}
               className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
                 language === 'es'
                   ? 'bg-[#142d3d] text-white'
@@ -221,7 +230,7 @@ export default function NavBar() {
           <div className="inline-flex items-center rounded-full border border-[#e5e7e5] bg-[#f4f1eb]/60 p-0.5 text-[11px] font-bold">
             <button
               type="button"
-              onClick={() => switchLanguage('en')}
+              onClick={() => handleLangChange('en')}
               className={`px-2 py-1 rounded-full ${
                 language === 'en' ? 'bg-[#142d3d] text-white' : 'text-[#66737c]'
               }`}
@@ -230,7 +239,7 @@ export default function NavBar() {
             </button>
             <button
               type="button"
-              onClick={() => switchLanguage('es')}
+              onClick={() => handleLangChange('es')}
               className={`px-2 py-1 rounded-full ${
                 language === 'es' ? 'bg-[#142d3d] text-white' : 'text-[#66737c]'
               }`}

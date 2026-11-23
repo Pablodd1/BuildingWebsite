@@ -5,6 +5,7 @@ import {
   getRelatedCatalogProducts,
 } from '../../../utils/catalogHelpers';
 import { siteSettings } from '../../../utils/siteSettings';
+import { buildPageMetadata } from '../../../utils/seoMetadata';
 import ProductDetailClient from '../../../components/bi/ProductDetailClient';
 
 export async function generateStaticParams() {
@@ -18,18 +19,14 @@ export async function generateMetadata({ params }) {
     return { title: 'Producto no encontrado' };
   }
 
-  return {
-    title: `${product.name} | Catálogo`,
-    description: product.description.slice(0, 155),
-    alternates: {
-      canonical: `/catalogo/${product.id}/`,
-    },
-    openGraph: {
-      title: `${product.name} | Building Innovation`,
-      description: product.description.slice(0, 155),
-      images: [{ url: `${siteSettings.domain}${product.image}` }],
-    },
-  };
+  return buildPageMetadata({
+    path: `/catalogo/${product.id}/`,
+    title_es: `${product.name} | Catálogo`,
+    title_en: `${product.name} | Catalog`,
+    description_es: product.description.slice(0, 155),
+    description_en: `${product.name} — ${product.scope} ${product.subcategory}. Metric & imperial specs and downloadable technical sheet.`,
+    image: product.image,
+  });
 }
 
 export default async function CatalogProductPage({ params }) {

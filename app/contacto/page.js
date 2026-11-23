@@ -1,14 +1,18 @@
 import ContactClient from '../../components/bi/ContactClient';
 import { biDictionary } from '../../utils/i18n/biDictionary';
+import { buildPageMetadata } from '../../utils/seoMetadata';
 
-export const metadata = {
-  title: 'Contacto | Habla con un Asesor',
-  description:
-    'Contacta a Building Innovation por WhatsApp, llamada o formulario. Equipo comercial, showroom en Doral (Miami), preguntas frecuentes y redes oficiales.',
-  alternates: {
-    canonical: '/contacto/',
-  },
-};
+export async function generateMetadata() {
+  return buildPageMetadata({
+    path: '/contacto/',
+    title_es: 'Contacto | Habla con un Asesor',
+    title_en: 'Contact | Talk to an Advisor',
+    description_es:
+      'Contacta a Building Innovation por WhatsApp, llamada o formulario. Equipo comercial, showroom en Doral (Miami), preguntas frecuentes y redes oficiales.',
+    description_en:
+      'Contact Building Innovation via WhatsApp, phone, or inquiry form. Commercial sales team, Doral (Miami) showroom, FAQs, and official social profiles.',
+  });
+}
 
 export default function ContactoPage() {
   const faqSchema = {
