@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Bot, MessageCircle, Phone, X } from 'lucide-react';
-import { siteSettings } from '../../utils/siteSettings';
+import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 import { useLanguage } from '../../utils/LanguageContext';
 
 export function openBuildingAssistant() {
@@ -114,20 +114,23 @@ export default function VirtualFrontDesk() {
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? bi.assistant.closeLabel : bi.assistant.openLabel}
+          title={bi.assistant.openLabel}
           className="inline-flex items-center gap-2 px-4 h-12 rounded-full bg-[#d68a50] hover:bg-[#c27941] text-white shadow-[0_12px_30px_rgba(214,138,80,0.4)] hover:-translate-y-0.5 transition-all cursor-pointer text-xs font-bold"
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
-          <span>{bi.assistant.openLabel}</span>
+          {isOpen ? <X className="w-5 h-5 shrink-0" /> : <Bot className="w-5 h-5 shrink-0" />}
+          <span className="hidden sm:inline">{bi.assistant.openLabel}</span>
+          <span className="sm:hidden">{bi.assistant.shortLabel}</span>
         </button>
 
         <a
-          href={siteSettings.whatsapp_url}
+          href={getWhatsappLink(bi.common.waAdvisorPrefill)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={bi.assistant.whatsappLabel}
+          aria-label={bi.assistant.whatsappAria}
+          title={bi.assistant.whatsappAria}
           className="inline-flex items-center gap-2 px-4 h-12 rounded-full bg-[#278d62] hover:bg-[#1f7450] text-white shadow-[0_12px_30px_rgba(39,141,98,0.35)] hover:-translate-y-0.5 transition-all text-xs font-bold"
         >
-          <MessageCircle className="w-5 h-5" />
+          <MessageCircle className="w-5 h-5 shrink-0" />
           <span>{bi.assistant.whatsappLabel}</span>
         </a>
       </div>

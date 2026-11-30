@@ -4,11 +4,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
-import { siteSettings } from '../../utils/siteSettings';
+import { getWhatsappLink } from '../../utils/siteSettings';
 
 export default function UnitsClient() {
   const { bi } = useLanguage();
   const u = bi.unitsPage;
+  const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
 
   return (
     <main className="w-full">
@@ -18,7 +19,7 @@ export default function UnitsClient() {
           <div className="relative min-h-[220px] lg:min-h-[420px]">
             <Image
               src="/raster/blog/lamina-marmol-pvc-portada-unitec.webp"
-              alt="Building Innovation — Materiales"
+              alt={u.biTitle}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -32,7 +33,7 @@ export default function UnitsClient() {
           <div className="relative min-h-[220px] lg:min-h-[420px]">
             <Image
               src="/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp"
-              alt="Building Tech — Tecnología con IA"
+              alt={u.techTitle}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -51,9 +52,6 @@ export default function UnitsClient() {
             <h1 className="font-heading font-extrabold text-3xl sm:text-5xl leading-[1.08] text-white mt-2">
               {u.title}
             </h1>
-            <p className="text-[#e3e8eb] text-sm sm:text-base mt-4 max-w-2xl mx-auto">
-              {u.subtitle}
-            </p>
           </div>
         </div>
       </section>
@@ -61,11 +59,7 @@ export default function UnitsClient() {
       {/* 2. Introducción */}
       <section className="py-16 bg-white">
         <div className="bi-wrap max-w-4xl text-center">
-          <p className="bi-eyebrow">{u.introEyebrow}</p>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
-            {u.introTitle}
-          </h2>
-          <p className="text-[#66737c] text-base sm:text-lg leading-relaxed mt-4">
+          <p className="text-[#17242e] text-lg sm:text-xl leading-relaxed font-medium">
             {u.introBody}
           </p>
         </div>
@@ -80,18 +74,17 @@ export default function UnitsClient() {
               <div className="relative h-60 w-full rounded-[18px] overflow-hidden mb-6">
                 <Image
                   src="/raster/interior.webp"
-                  alt="Building Innovation"
+                  alt={u.biTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>
-              <span className="bi-eyebrow">01 · Materiales</span>
-              <h2 className="font-heading font-extrabold text-3xl text-[#17242e] mt-2">
-                Building Innovation
+              <h2 className="font-heading font-extrabold text-3xl text-[#17242e]">
+                {u.biTitle}
               </h2>
               <p className="text-[#66737c] mt-3 leading-relaxed">
-                {bi.home.units.bi.desc}
+                {u.biDesc}
               </p>
               <ul className="mt-5 space-y-2.5">
                 {u.biPoints.map((pt, i) => (
@@ -120,24 +113,23 @@ export default function UnitsClient() {
             </div>
           </article>
 
-          {/* Tarjeta Building Tech */}
+          {/* Tarjeta Building IA */}
           <article className="bi-card p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <div className="relative h-60 w-full rounded-[18px] overflow-hidden mb-6">
                 <Image
                   src="/raster/blog/asistente-virtual-ia-chatbot-unitec.webp"
-                  alt="Building Tech"
+                  alt={u.techTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>
-              <span className="bi-eyebrow">02 · Tecnología IA</span>
-              <h2 className="font-heading font-extrabold text-3xl text-[#17242e] mt-2">
-                Building Tech
+              <h2 className="font-heading font-extrabold text-3xl text-[#17242e]">
+                {u.techTitle}
               </h2>
               <p className="text-[#66737c] mt-3 leading-relaxed">
-                {bi.home.units.tech.desc}
+                {u.techDesc}
               </p>
               <ul className="mt-5 space-y-2.5">
                 {u.techPoints.map((pt, i) => (
@@ -175,7 +167,7 @@ export default function UnitsClient() {
               </p>
             </div>
             <a
-              href={siteSettings.whatsapp_url}
+              href={advisorWaHref}
               target="_blank"
               rel="noopener noreferrer"
               className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white shrink-0"

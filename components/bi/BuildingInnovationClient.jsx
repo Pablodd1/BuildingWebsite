@@ -9,7 +9,6 @@ import {
   Clock,
   Droplets,
   Flame,
-  Mail,
   MessageCircle,
   Phone,
   Recycle,
@@ -34,25 +33,34 @@ const LINE_IMAGES = {
   'paneles-wpc-exterior': '/raster/exterior.webp',
   'pisos-deck': '/raster/top.jpg',
   'cubiertas-upvc': '/raster/containers.webp',
-  fachadas: '/raster/blog/panel-wpc-interior-instalacion-unitec.webp',
 };
 
 export default function BuildingInnovationClient() {
   const { bi, isEs } = useLanguage();
   const b = bi.biPage;
+  const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
+
+  const buildLineHref = (line) => {
+    const params = new URLSearchParams();
+    if (line.slug) params.set('line', line.slug);
+    if (line.q) params.set('q', line.q);
+    return `/catalogo?${params.toString()}`;
+  };
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal */}
-      <section className="relative min-h-[500px] flex items-center text-white bg-[#142d3d] overflow-hidden">
-        <Image
-          src="/raster/blog/lamina-marmol-pvc-portada-unitec.webp"
-          alt={b.heroTitle}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+      {/* 1. Banner Principal (Video) */}
+      <section className="relative min-h-[540px] flex items-center text-white bg-[#142d3d] overflow-hidden">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/raster/blog/lamina-marmol-pvc-portada-unitec.webp"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/videos/hero-video.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0"
           style={{
@@ -78,7 +86,7 @@ export default function BuildingInnovationClient() {
                 href={getWhatsappLink(
                   isEs
                     ? 'Hola Building Innovation, quiero cotizar materiales de su catálogo.'
-                    : 'Hello Building Innovation, I would like to quote materials from your catalog.'
+                    : 'Hello Building Innovation, I would like a quote on your building materials.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -102,19 +110,12 @@ export default function BuildingInnovationClient() {
             </h2>
             <p className="text-[#66737c] leading-relaxed">{b.whatP1}</p>
             <p className="text-[#66737c] leading-relaxed">{b.whatP2}</p>
-            <ul className="space-y-2.5 pt-2">
-              {b.whatHighlights.map((item, idx) => (
-                <li key={idx} className="flex items-center gap-2.5 text-sm font-bold text-[#142d3d]">
-                  <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="text-[#17242e] font-medium leading-relaxed">{b.whatP3}</p>
           </div>
-          <div className="lg:col-span-6 relative h-[360px] sm:h-[420px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.1)]">
+          <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.1)]">
             <Image
               src="/raster/blog/lamina-marmol-pvc-vs-marmol-real-unitec.webp"
-              alt="Acabados Building Innovation"
+              alt={b.whatTitle}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -132,26 +133,26 @@ export default function BuildingInnovationClient() {
               <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
                 {b.linesTitle}
               </h2>
-              <p className="text-[#66737c] mt-2">{b.linesSubtitle}</p>
+              <p className="text-[#66737c] mt-2 max-w-2xl">{b.linesSubtitle}</p>
             </div>
             <Link href="/catalogo" className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white shrink-0">
-              <span>{bi.common.viewCatalog}</span>
+              <span>{b.viewFullCatalog}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <h3 className="font-heading font-bold text-xl text-[#142d3d] mb-4">{b.interiorTitle}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-            {b.linesInterior.map((line) => (
+            {b.linesInterior.map((line, idx) => (
               <Link
-                key={line.slug}
-                href={`/catalogo?line=${line.slug}`}
+                key={`${line.imageKey}-${idx}`}
+                href={buildLineHref(line)}
                 className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#d68a50]"
               >
                 <div>
                   <div className="relative h-36 w-full rounded-[14px] overflow-hidden mb-3.5 bg-[#142d3d]">
                     <Image
-                      src={LINE_IMAGES[line.slug] || '/raster/interior.webp'}
+                      src={LINE_IMAGES[line.imageKey] || '/raster/interior.webp'}
                       alt={line.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 25vw"
@@ -172,20 +173,20 @@ export default function BuildingInnovationClient() {
           </div>
 
           <h3 className="font-heading font-bold text-xl text-[#142d3d] mb-4">{b.exteriorTitle}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {b.linesExterior.map((line) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {b.linesExterior.map((line, idx) => (
               <Link
-                key={line.slug}
-                href={`/catalogo?line=${line.slug}`}
+                key={`${line.imageKey}-${idx}`}
+                href={buildLineHref(line)}
                 className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#d68a50]"
               >
                 <div>
-                  <div className="relative h-36 w-full rounded-[14px] overflow-hidden mb-3.5 bg-[#142d3d]">
+                  <div className="relative h-40 w-full rounded-[14px] overflow-hidden mb-3.5 bg-[#142d3d]">
                     <Image
-                      src={LINE_IMAGES[line.slug] || '/raster/exterior.webp'}
+                      src={LINE_IMAGES[line.imageKey] || '/raster/exterior.webp'}
                       alt={line.title}
                       fill
-                      sizes="(max-width: 640px) 100vw, 25vw"
+                      sizes="(max-width: 640px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
@@ -201,6 +202,13 @@ export default function BuildingInnovationClient() {
               </Link>
             ))}
           </div>
+
+          <div className="mt-10 text-center">
+            <Link href="/catalogo" className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white">
+              <span>{b.viewFullCatalog}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -208,9 +216,10 @@ export default function BuildingInnovationClient() {
       <section className="py-20 bg-white">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.featuresEyebrow}</p>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2 mb-10">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
             {b.featuresTitle}
           </h2>
+          <p className="text-[#66737c] mt-3 mb-10 max-w-2xl text-base">{b.featuresSubtitle}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {b.features.map((feat, idx) => {
               const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
@@ -260,17 +269,16 @@ export default function BuildingInnovationClient() {
       {/* 6. Para mayoristas y para cliente final */}
       <section className="py-20 bg-white">
         <div className="bi-wrap">
-          <p className="bi-eyebrow">{b.segmentsEyebrow}</p>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2 mb-10">
-            {b.segmentsTitle}
-          </h2>
+          <p className="bi-eyebrow mb-8">{b.segmentsEyebrow}</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bi-card p-8 border-t-4 border-t-[#d68a50] flex flex-col justify-between">
               <div>
-                <span className="bi-eyebrow">{b.wholesale.badge}</span>
-                <h3 className="font-heading font-extrabold text-2xl text-[#17242e] mt-2">
+                <h2 className="font-heading font-extrabold text-2xl text-[#17242e]">
                   {b.wholesale.title}
-                </h3>
+                </h2>
+                <p className="text-[#66737c] text-sm sm:text-base mt-2">
+                  {b.wholesale.subtitle}
+                </p>
                 <ul className="mt-5 space-y-3">
                   {b.wholesale.bullets.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-[#17242e]">
@@ -284,8 +292,8 @@ export default function BuildingInnovationClient() {
                 <a
                   href={getWhatsappLink(
                     isEs
-                      ? 'Hola Building Innovation, quiero información para ser distribuidor/aliado mayorista.'
-                      : 'Hello Building Innovation, I want to become a wholesale distribution partner.'
+                      ? 'Hola Building Innovation, quiero ser aliado distribuidor.'
+                      : 'Hello Building Innovation, I want to become a partner.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -299,12 +307,12 @@ export default function BuildingInnovationClient() {
 
             <div className="bi-card p-8 border-t-4 border-t-[#142d3d] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#245b77]">
-                  {b.retail.badge}
-                </span>
-                <h3 className="font-heading font-extrabold text-2xl text-[#17242e] mt-2">
+                <h2 className="font-heading font-extrabold text-2xl text-[#17242e]">
                   {b.retail.title}
-                </h3>
+                </h2>
+                <p className="text-[#66737c] text-sm sm:text-base mt-2">
+                  {b.retail.subtitle}
+                </p>
                 <ul className="mt-5 space-y-3">
                   {b.retail.bullets.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-[#17242e]">
@@ -318,8 +326,8 @@ export default function BuildingInnovationClient() {
                 <a
                   href={getWhatsappLink(
                     isEs
-                      ? 'Hola Building Innovation, quiero cotizar materiales para mi proyecto.'
-                      : 'Hello Building Innovation, I would like a quote for my project.'
+                      ? 'Hola Building Innovation, quiero cotizar mi proyecto.'
+                      : 'Hello Building Innovation, I would like to quote my project.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -347,7 +355,9 @@ export default function BuildingInnovationClient() {
                 <strong className="font-heading font-extrabold text-4xl text-[#d68a50] block">
                   {s.num}
                 </strong>
-                <h3 className="font-heading font-bold text-xl text-[#17242e] mt-3">{s.title}</h3>
+                <h3 className="font-heading font-bold text-lg text-[#17242e] mt-3 leading-snug">
+                  {s.title}
+                </h3>
                 <p className="text-sm text-[#66737c] mt-2 leading-relaxed">{s.desc}</p>
               </div>
             ))}
@@ -367,6 +377,9 @@ export default function BuildingInnovationClient() {
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e] mt-2">
               {b.alliesTitle}
             </h2>
+            <p className="text-[#66737c] text-sm sm:text-base mt-3 leading-relaxed">
+              {b.alliesIntro}
+            </p>
             <ul className="mt-5 space-y-3">
               {b.alliesList.map((benefit, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-sm text-[#17242e]">
@@ -375,12 +388,12 @@ export default function BuildingInnovationClient() {
                 </li>
               ))}
             </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7">
               <a
                 href={getWhatsappLink(
                   isEs
-                    ? 'Hola, quiero aplicar al Programa de Aliados de Building Innovation.'
-                    : 'Hello, I want to apply for the Building Innovation Partner Program.'
+                    ? 'Hola, quiero aplicar como aliado de Building Innovation.'
+                    : 'Hello, I want to apply as a partner with Building Innovation.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -389,19 +402,10 @@ export default function BuildingInnovationClient() {
                 <MessageCircle className="w-4 h-4" />
                 <span>{b.alliesCta}</span>
               </a>
-              <a
-                href={`mailto:${siteSettings.public_email}?subject=${encodeURIComponent(
-                  '[Web - Building Innovation] Aplicación Programa de Aliados'
-                )}`}
-                className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]"
-              >
-                <Mail className="w-4 h-4" />
-                <span>{b.alliesEmailCta}</span>
-              </a>
             </div>
           </div>
 
-          {/* Calidad y Respaldo */}
+          {/* 9. Calidad y Respaldo */}
           <div className="rounded-[22px] bg-[#142d3d] text-white p-8 sm:p-10 space-y-5">
             <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#d68a50] flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
@@ -457,11 +461,11 @@ export default function BuildingInnovationClient() {
         </div>
       </section>
 
-      {/* Cross-promo Building IA App */}
+      {/* 11. Building IA App */}
       <section className="py-16 bg-white">
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <span className="bi-eyebrow">Building Tech · Building IA App</span>
+            <span className="bi-eyebrow">{b.appTeaserEyebrow}</span>
             <h2 className="font-heading font-extrabold text-3xl text-[#17242e]">{b.appTeaserTitle}</h2>
             <p className="text-[#66737c] leading-relaxed">{b.appTeaserDesc}</p>
             <Link href="/unidades/building-tech" className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white">
@@ -481,32 +485,32 @@ export default function BuildingInnovationClient() {
         </div>
       </section>
 
-      {/* 11. Cierre */}
+      {/* 12. Cierre */}
       <section className="py-16 bg-[#142d3d] text-white">
         <div className="bi-wrap flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div>
+          <div className="max-w-2xl">
             <h2 className="font-heading font-extrabold text-3xl text-white">{b.closingTitle}</h2>
             <p className="text-[#d4dce1] mt-2">{b.closingDesc}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/catalogo" className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb]">
-              <span>{bi.common.viewCatalog}</span>
+              <span>{b.closingCatalog}</span>
             </Link>
             <a
-              href={siteSettings.whatsapp_url}
+              href={advisorWaHref}
               target="_blank"
               rel="noopener noreferrer"
               className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>{bi.common.whatsapp}</span>
+              <span>{b.closingWa}</span>
             </a>
             <a
               href={siteSettings.primary_phone_href}
               className="bi-pill-btn bg-white/15 hover:bg-white/25 text-white border border-white/20"
             >
               <Phone className="w-4 h-4" />
-              <span>{bi.common.callNow}</span>
+              <span>{b.closingCall}</span>
             </a>
           </div>
         </div>

@@ -4,12 +4,12 @@ import { buildPageMetadata } from '../../../utils/seoMetadata';
 export async function generateMetadata() {
   return buildPageMetadata({
     path: '/unidades/building-tech/',
-    title_es: 'Building Tech | Asistentes con IA, Apps y Software a la Medida',
-    title_en: 'Building Tech | AI Assistants, Visualizer Apps & Custom Software',
+    title_es: 'Building IA | IA que vende mientras duermes',
+    title_en: 'Building IA | AI that sells while you sleep',
     description_es:
-      'Tecnología con inteligencia artificial probada en un negocio real: asistente virtual 24/7, Building IA App y desarrollos a la medida para retail y mayoristas.',
+      'Asistentes inteligentes, aplicaciones y software a la medida para empresas de retail, comercio y venta mayorista. Primero los construimos y probamos en nuestro propio negocio.',
     description_en:
-      'Field-tested AI technology for retail and wholesale businesses: 24/7 AI virtual assistant, Building IA App room visualizer, and custom software.',
+      'Smart assistants, apps and custom software for retail, commercial and wholesale businesses. Built and proven in our own business first.',
     image: '/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp',
   });
 }

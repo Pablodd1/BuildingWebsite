@@ -19,7 +19,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
-import { siteSettings } from '../../utils/siteSettings';
+import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 import AmericasMap from './AmericasMap';
 
 function AnimatedCounter({ value, suffix = '' }) {
@@ -69,6 +69,7 @@ export default function HomeClient({ blogs = [] }) {
   const { bi, isEs } = useLanguage();
   const h = bi.home;
   const recentBlogs = blogs.slice(0, 3);
+  const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
 
   return (
     <main className="w-full">
@@ -112,7 +113,7 @@ export default function HomeClient({ blogs = [] }) {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href={siteSettings.whatsapp_url}
+                href={advisorWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
@@ -141,6 +142,9 @@ export default function HomeClient({ blogs = [] }) {
               </h2>
               <p className="text-[#66737c] text-base leading-relaxed">{h.about.p1}</p>
               <p className="text-[#66737c] text-base leading-relaxed">{h.about.p2}</p>
+              <p className="text-[#17242e] font-semibold text-base leading-relaxed">
+                {h.about.p3}
+              </p>
               <div className="pt-2">
                 <Link
                   href="/unidades"
@@ -157,7 +161,7 @@ export default function HomeClient({ blogs = [] }) {
               <div className="relative h-72 sm:h-80 rounded-[22px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.09)]">
                 <Image
                   src="/raster/blog/lamina-marmol-pvc-portada-unitec.webp"
-                  alt="Building Innovation — Materiales arquitectónicos"
+                  alt="Building Innovation"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
@@ -171,14 +175,14 @@ export default function HomeClient({ blogs = [] }) {
               <div className="relative h-72 sm:h-80 rounded-[22px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.09)] mt-6">
                 <Image
                   src="/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp"
-                  alt="Building Tech — Tecnología con IA"
+                  alt="Building IA"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 to-transparent p-4">
                   <span className="text-xs font-bold text-white uppercase tracking-wider">
-                    Building Tech
+                    Building IA
                   </span>
                 </div>
               </div>
@@ -207,16 +211,11 @@ export default function HomeClient({ blogs = [] }) {
       {/* 4. Nuestras Unidades de Negocio (Equilibrio 50/50) */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div>
-              <p className="bi-eyebrow">{h.units.eyebrow}</p>
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
-                {h.units.title}
-              </h2>
-            </div>
-            <p className="text-[#66737c] max-w-md text-sm sm:text-base">
-              {h.units.subtitle}
-            </p>
+          <div className="mb-10">
+            <p className="bi-eyebrow">{h.units.eyebrow}</p>
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
+              {h.units.title}
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -241,9 +240,6 @@ export default function HomeClient({ blogs = [] }) {
                 <p className="text-[#66737c] text-sm sm:text-base leading-relaxed mt-3">
                   {h.units.bi.desc}
                 </p>
-                <p className="text-sm font-bold text-[#245b77] mt-4">
-                  {h.units.bi.highlight}
-                </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
@@ -262,7 +258,7 @@ export default function HomeClient({ blogs = [] }) {
               </div>
             </article>
 
-            {/* Card Building Tech */}
+            {/* Card Building IA */}
             <article className="bi-card p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div className="relative h-60 w-full rounded-[16px] overflow-hidden mb-6 bg-[#142d3d]">
@@ -282,9 +278,6 @@ export default function HomeClient({ blogs = [] }) {
                 </h3>
                 <p className="text-[#66737c] text-sm sm:text-base leading-relaxed mt-3">
                   {h.units.tech.desc}
-                </p>
-                <p className="text-sm font-bold text-[#d68a50] mt-4">
-                  {h.units.tech.highlight}
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -317,10 +310,7 @@ export default function HomeClient({ blogs = [] }) {
                 <span className="font-heading font-extrabold text-3xl text-[#d68a50] block">
                   {item.year}
                 </span>
-                <h3 className="font-heading font-bold text-xl text-[#17242e] mt-3">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#66737c] leading-relaxed mt-2">
+                <p className="text-base text-[#17242e] font-medium leading-relaxed mt-3">
                   {item.desc}
                 </p>
               </div>
@@ -332,12 +322,17 @@ export default function HomeClient({ blogs = [] }) {
       {/* 6. Presencia Geográfica (10 Países) */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-4xl mb-10">
             <p className="bi-eyebrow">{h.presence.eyebrow}</p>
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
               {h.presence.title}
             </h2>
-            <p className="text-[#66737c] mt-3 text-base">{h.presence.desc}</p>
+            <p className="text-[#17242e] font-semibold mt-4 text-base leading-relaxed">
+              {h.presence.countriesLine}
+            </p>
+            <p className="text-[#245b77] font-bold mt-2 text-sm sm:text-base">
+              {h.presence.hubsLine}
+            </p>
           </div>
           <AmericasMap />
         </div>
@@ -371,7 +366,7 @@ export default function HomeClient({ blogs = [] }) {
         </div>
       </section>
 
-      {/* 8. Clientes y Aliados + Perfiles */}
+      {/* 8. Clientes y Aliados */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{h.clients.eyebrow}</p>
@@ -380,7 +375,7 @@ export default function HomeClient({ blogs = [] }) {
           </h2>
 
           {/* Partner / Ecosystem Strip */}
-          <div className="overflow-hidden rounded-[20px] bg-white border border-[#e5e7e5] py-6 px-4 mb-8">
+          <div className="overflow-hidden rounded-[20px] bg-white border border-[#e5e7e5] py-6 px-4 mb-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#66737c] text-center mb-4">
               {h.clients.logosLabel}
             </p>
@@ -404,7 +399,7 @@ export default function HomeClient({ blogs = [] }) {
                 <div key={`tech-${dup}`} className="flex items-center gap-2 px-6 opacity-85">
                   <Bot className="w-6 h-6 text-[#d68a50]" />
                   <span className="font-heading font-extrabold text-base text-[#245b77] whitespace-nowrap">
-                    BUILDING TECH · AI
+                    BUILDING IA
                   </span>
                 </div>,
                 <div key={`iso-${dup}`} className="flex items-center gap-2 px-6 opacity-75">
@@ -416,6 +411,10 @@ export default function HomeClient({ blogs = [] }) {
               ])}
             </div>
           </div>
+
+          <p className="text-[#17242e] text-base sm:text-lg leading-relaxed max-w-4xl mb-7">
+            {h.clients.narrative}
+          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {h.clients.profiles.map((profile, idx) => (
@@ -503,7 +502,7 @@ export default function HomeClient({ blogs = [] }) {
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
-                href={siteSettings.whatsapp_url}
+                href={advisorWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"

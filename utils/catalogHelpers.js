@@ -44,101 +44,107 @@ const FICHA_BY_SUBCATEGORY = {
   'ZOCALOS SPC': '/fichas/Zocalos_SPC.pdf',
 };
 
+/**
+ * Exact 8 Interior + 4 Exterior collections per Contenido_web_Building_Innovation.docx (Section 2.1.1 -> 2. Colecciones):
+ * Interior: Paredes · Láminas · Paneles WPC · Pisos · Zócalos · Cintas · Pegantes · Jardines artificiales
+ *           Walls · Sheets · WPC Panels · Flooring · Baseboards · Tapes · Adhesives · Artificial Gardens
+ * Exterior: Listones WPC · Paneles WPC · Pisos deck · Cubiertas UPVC
+ *           WPC Slats · WPC Panels · Decking · UPVC Roofing
+ */
 export const CATALOG_COLLECTIONS = [
   {
-    slug: 'laminas-marmol',
+    slug: 'paredes',
     scope: 'Interior',
-    title_es: 'Láminas y Paneles Mármol',
-    title_en: 'Marble PVC & Acrylic Sheets',
-    image: '/raster/blog/lamina-marmol-pvc-portada-unitec.webp',
+    title_es: 'Paredes',
+    title_en: 'Walls',
+    image: '/raster/blog/panel-wpc-interior-recepcion-marmol-unitec.webp',
     match: (p) =>
       p.collection === 'INTERIOR' &&
-      (p.subcategory?.includes('MARMOL') ||
-        p.subcategory?.includes('FOAM BOARD') ||
-        p.subcategory?.includes('PVC BOARD') ||
-        p.subcategory?.includes('SINTETICAS')),
+      (p.category === 'PAREDES' || p.category === 'CIELO RASO PVC' || p.category === 'ILUMINACION'),
+  },
+  {
+    slug: 'laminas',
+    scope: 'Interior',
+    title_es: 'Láminas',
+    title_en: 'Sheets',
+    image: '/raster/blog/lamina-marmol-pvc-portada-unitec.webp',
+    match: (p) => p.collection === 'INTERIOR' && p.category === 'LAMINAS',
   },
   {
     slug: 'paneles-wpc',
     scope: 'Interior',
-    title_es: 'Paneles WPC Interior',
-    title_en: 'Interior WPC Wall Panels',
+    title_es: 'Paneles WPC',
+    title_en: 'WPC Panels',
     image: '/raster/blog/panel-wpc-interior-portada-unitec.webp',
     match: (p) =>
       p.collection === 'INTERIOR' &&
-      (p.category === 'PANELES WPC Y ANGULOS' || p.subcategory?.includes('LISTONES PVC')),
+      (p.category === 'PANELES WPC Y ANGULOS' || p.category === 'LISTONES'),
   },
   {
-    slug: 'paneles-acusticos',
+    slug: 'pisos',
     scope: 'Interior',
-    title_es: 'Paneles Acústicos',
-    title_en: 'Acoustic Wall Panels',
-    image: '/raster/interior.webp',
-    match: (p) => p.subcategory === 'PANELES ACUSTICOS',
-  },
-  {
-    slug: 'paneles-3d',
-    scope: 'Interior',
-    title_es: 'Paneles 3D, PS y Muros',
-    title_en: '3D, PS & Decorative Wall Panels',
-    image: '/raster/blog/panel-wpc-interior-recepcion-marmol-unitec.webp',
-    match: (p) =>
-      p.collection === 'INTERIOR' &&
-      ['PANEL PS', 'PAREDES MUROFLEX', 'PAREDES PU ARQUNITEC', 'PAREDES UNIFLEX', 'PANELES ACOLCHADOS', 'PAREDES ACOLCHADAS'].includes(
-        p.subcategory
-      ),
-  },
-  {
-    slug: 'pisos-spc',
-    scope: 'Interior',
-    title_es: 'Pisos SPC',
-    title_en: 'SPC Rigid Flooring',
+    title_es: 'Pisos',
+    title_en: 'Flooring',
     image: '/raster/blog/inteligencia-artificial-remodelacion-antes-despues-unitec.webp',
-    match: (p) => p.subcategory === 'PISOS SPC',
+    match: (p) => p.collection === 'INTERIOR' && p.category === 'PISOS',
   },
   {
-    slug: 'cielo-raso',
+    slug: 'zocalos',
     scope: 'Interior',
-    title_es: 'Cielo Raso PVC',
-    title_en: 'PVC Ceiling Panels',
-    image: '/raster/blog/panel-wpc-interior-cielo-raso-unitec.webp',
-    match: (p) => p.subcategory === 'CIELO RASO PVC',
+    title_es: 'Zócalos',
+    title_en: 'Baseboards',
+    image: '/raster/product.jpg',
+    match: (p) => p.category === 'ZOCALOS',
+  },
+  {
+    slug: 'cintas',
+    scope: 'Interior',
+    title_es: 'Cintas',
+    title_en: 'Tapes',
+    image: '/raster/interior.webp',
+    match: (p) => p.category === 'CINTAS',
+  },
+  {
+    slug: 'pegantes',
+    scope: 'Interior',
+    title_es: 'Pegantes',
+    title_en: 'Adhesives',
+    image: '/raster/product.jpg',
+    match: (p) => p.category === 'PEGANTES',
   },
   {
     slug: 'jardines',
     scope: 'Interior',
-    title_es: 'Jardines Artificiales',
-    title_en: 'Artificial Green Walls',
+    title_es: 'Jardines artificiales',
+    title_en: 'Artificial Gardens',
     image: '/raster/exterior.webp',
     match: (p) => p.category === 'JARDINES ARTIFICIALES',
   },
   {
-    slug: 'complementos',
-    scope: 'Interior',
-    title_es: 'Zócalos, Cintas y Pegantes',
-    title_en: 'Baseboards, Tapes & Adhesives',
-    image: '/raster/product.jpg',
-    match: (p) =>
-      p.category === 'ZOCALOS' ||
-      p.category === 'CINTAS' ||
-      p.category === 'PEGANTES' ||
-      p.category === 'ILUMINACION',
+    slug: 'listones-wpc',
+    scope: 'Exterior',
+    title_es: 'Listones WPC',
+    title_en: 'WPC Slats',
+    image: '/raster/exterior.webp',
+    match: (p) => p.collection === 'EXTERIOR' && p.subcategory === 'LISTONES WPC EXTERIOR',
   },
   {
     slug: 'paneles-wpc-exterior',
     scope: 'Exterior',
-    title_es: 'Paneles y Listones WPC Exterior',
-    title_en: 'Exterior WPC Cladding & Battens',
-    image: '/raster/exterior.webp',
+    title_es: 'Paneles WPC',
+    title_en: 'WPC Panels',
+    image: '/raster/top.jpg',
     match: (p) =>
       p.collection === 'EXTERIOR' &&
-      (p.subcategory === 'PANELES WPC EXTERIOR' || p.subcategory === 'LISTONES WPC EXTERIOR'),
+      ['PANELES WPC EXTERIOR', 'FACHADA DECK', 'FACHADA EXTERIOR PVC', 'POLIFACHADA'].includes(
+        p.subcategory
+      ),
   },
   {
     slug: 'pisos-deck',
     scope: 'Exterior',
-    title_es: 'Pisos Deck WPC',
-    title_en: 'WPC Outdoor Decking',
+    title_es: 'Pisos deck',
+    title_en: 'Decking',
     image: '/raster/exterior.webp',
     match: (p) => p.subcategory === 'PISOS DECK',
   },
@@ -146,49 +152,79 @@ export const CATALOG_COLLECTIONS = [
     slug: 'cubiertas-upvc',
     scope: 'Exterior',
     title_es: 'Cubiertas UPVC',
-    title_en: 'UPVC Roofing Systems',
+    title_en: 'UPVC Roofing',
     image: '/raster/containers.webp',
     match: (p) => p.category === 'CUBIERTAS UPVC',
   },
-  {
-    slug: 'fachadas',
-    scope: 'Exterior',
-    title_es: 'Fachadas y Polifachada',
-    title_en: 'Exterior Facades & Cladding',
-    image: '/raster/top.jpg',
-    match: (p) =>
-      p.collection === 'EXTERIOR' &&
-      ['FACHADA DECK', 'FACHADA EXTERIOR PVC', 'POLIFACHADA'].includes(p.subcategory),
-  },
 ];
 
+export const LEGACY_LINE_ALIASES = {
+  'laminas-marmol': 'laminas',
+  'paneles-acusticos': 'paredes',
+  'paneles-3d': 'paredes',
+  'pisos-spc': 'pisos',
+  'cielo-raso': 'paredes',
+  complementos: 'zocalos',
+  fachadas: 'paneles-wpc-exterior',
+};
+
 const COLOR_KEYWORDS = [
-  { key: 'blanco', labels: ['blanco', 'white', 'ivory', 'marfil', 'perla'] },
-  { key: 'gris', labels: ['gris', 'gray', 'grey', 'plata', 'silver', 'cemento'] },
-  { key: 'negro', labels: ['negro', 'black', 'carbon', 'oscuro', 'antracita'] },
-  { key: 'marmol', labels: ['marmol', 'marble', 'carrara', 'calacatta', 'travertino'] },
-  { key: 'madera', labels: ['madera', 'wood', 'roble', 'oak', 'nogal', 'walnut', 'teak', 'teca', 'cedro', 'pino', 'bamboo', 'cafe', 'coffee', 'camel'] },
-  { key: 'beige', labels: ['beige', 'arena', 'sand', 'crema', 'champagne', 'dorado', 'gold'] },
-  { key: 'verde', labels: ['verde', 'green', 'moss', 'musgo', 'oliva'] },
+  { key: 'blanco', es: 'Blanco', en: 'White', labels: ['blanco', 'white', 'ivory', 'marfil', 'perla', 'opal'] },
+  { key: 'gris', es: 'Gris', en: 'Gray', labels: ['gris', 'gray', 'grey', 'plata', 'silver', 'cemento'] },
+  { key: 'negro', es: 'Negro', en: 'Black', labels: ['negro', 'black', 'carbon', 'oscuro', 'antracita'] },
+  { key: 'marmol', es: 'Mármol', en: 'Marble', labels: ['marmol', 'marble', 'carrara', 'calacatta', 'travertino'] },
+  {
+    key: 'madera',
+    es: 'Madera',
+    en: 'Wood',
+    labels: ['madera', 'wood', 'roble', 'oak', 'nogal', 'walnut', 'teak', 'teca', 'cedro', 'pino', 'bamboo', 'cafe', 'coffee', 'camel'],
+  },
+  { key: 'beige', es: 'Beige / Dorado', en: 'Beige / Gold', labels: ['beige', 'arena', 'sand', 'crema', 'champagne', 'dorado', 'gold'] },
+  { key: 'verde', es: 'Verde', en: 'Green', labels: ['verde', 'green', 'moss', 'musgo', 'oliva'] },
 ];
 
 export function detectProductColors(name = '') {
   const lower = name.toLowerCase();
-  const found = COLOR_KEYWORDS.filter((c) => c.labels.some((l) => lower.includes(l))).map((c) => c.key);
-  return found.length > 0 ? found : ['natural'];
+  const matches = COLOR_KEYWORDS.filter((c) => c.labels.some((l) => lower.includes(l)));
+  if (matches.length === 0) {
+    return {
+      keys: ['natural'],
+      labelsEs: ['Estándar'],
+      labelsEn: ['Standard'],
+    };
+  }
+  return {
+    keys: matches.map((c) => c.key),
+    labelsEs: matches.map((c) => c.es),
+    labelsEn: matches.map((c) => c.en),
+  };
 }
 
 export function formatDimensionsSummary(dims) {
   if (!dims?.metric || !dims?.imperial) {
-    return { metricLabel: 'Consultar ficha', imperialLabel: 'See spec sheet', metersLabel: '-' };
+    return {
+      metricLabel: 'Consultar ficha',
+      imperialLabel: 'See spec sheet',
+      metersLabel: '-',
+      areaSqm: null,
+      areaSqFt: null,
+    };
   }
   const { metric, imperial } = dims;
-  const wM = metric.width ? (metric.width / 100).toFixed(2) : null;
-  const lM = metric.length ? (metric.length / 100).toFixed(2) : null;
-  const metricLabel = `${metric.width} × ${metric.length} cm (${metric.thickness} ${metric.thicknessUnit || 'mm'})`;
+  const wMNum = metric.width ? metric.width / 100 : null;
+  const lMNum = metric.length ? metric.length / 100 : null;
+  const wM = wMNum ? wMNum.toFixed(2) : null;
+  const lM = lMNum ? lMNum.toFixed(2) : null;
+  const areaSqm = wMNum && lMNum ? (wMNum * lMNum).toFixed(2) : null;
+  const areaSqFt = areaSqm ? (Number(areaSqm) * 10.7639).toFixed(2) : null;
+
+  const metricLabel = wM && lM
+    ? `${wM} × ${lM} m · ${metric.thickness} ${metric.thicknessUnit || 'mm'}`
+    : `${metric.width} × ${metric.length} cm (${metric.thickness} ${metric.thicknessUnit || 'mm'})`;
   const metersLabel = wM && lM ? `${wM} × ${lM} m (${metric.thickness} ${metric.thicknessUnit || 'mm'})` : metricLabel;
-  const imperialLabel = `${imperial.width} ${imperial.widthUnit || 'in'} × ${imperial.length} ${imperial.lengthUnit || 'ft'} × ${imperial.thickness} ${imperial.thicknessUnit || 'in'}`;
-  return { metricLabel, metersLabel, imperialLabel };
+  const imperialLabel = `${imperial.width} ${imperial.widthUnit || 'in'} × ${imperial.length} ${imperial.lengthUnit || 'ft'} · ${imperial.thickness} ${imperial.thicknessUnit || 'in'}`;
+
+  return { metricLabel, metersLabel, imperialLabel, areaSqm, areaSqFt };
 }
 
 export function getTechnicalSheetUrl(product) {
@@ -198,7 +234,7 @@ export function getTechnicalSheetUrl(product) {
 
 export function getLineSlugForProduct(product) {
   const found = CATALOG_COLLECTIONS.find((c) => c.match(product));
-  return found ? found.slug : product.collection === 'EXTERIOR' ? 'fachadas' : 'complementos';
+  return found ? found.slug : product.collection === 'EXTERIOR' ? 'paneles-wpc-exterior' : 'paredes';
 }
 
 /**
@@ -209,6 +245,7 @@ export function sanitizeCatalogProduct(p) {
   const scope = p.collection === 'EXTERIOR' ? 'Exterior' : 'Interior';
   const lineSlug = getLineSlugForProduct(p);
   const formattedDims = formatDimensionsSummary(p.dimensions);
+  const colorMeta = detectProductColors(p.name);
   return {
     id: String(p.id),
     name: p.name,
@@ -217,13 +254,15 @@ export function sanitizeCatalogProduct(p) {
     subcategory: p.subcategory || '',
     scope,
     lineSlug,
-    unit: p.unit || 'Caja / Box',
+    unit: p.unit || 'Unidad / Unit',
     itemsPerBox: p.itemsPerBox || null,
     weight: p.weight || null,
     weightPerSqm: p.weightPerSqm || null,
     dimensions: p.dimensions || null,
     formattedDims,
-    colors: detectProductColors(p.name),
+    colors: colorMeta.keys,
+    colorLabelsEs: colorMeta.labelsEs,
+    colorLabelsEn: colorMeta.labelsEn,
     image: p.image || '/raster/interior.webp',
     technicalSheetUrl: getTechnicalSheetUrl(p),
   };
@@ -250,7 +289,7 @@ export function getRelatedCatalogProducts(product, limit = 4) {
   const complements = all.filter(
     (p) =>
       p.id !== product.id &&
-      (p.lineSlug === 'complementos' || p.lineSlug === product.lineSlug) &&
+      (['zocalos', 'cintas', 'pegantes'].includes(p.lineSlug) || p.lineSlug === product.lineSlug) &&
       p.subcategory !== product.subcategory
   );
 

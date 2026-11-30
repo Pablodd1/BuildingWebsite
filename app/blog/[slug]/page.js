@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getAllBlogSlugs, getBlogBySlug } from '../../../utils/blogService';
-import { getAllCatalogProducts } from '../../../utils/catalogHelpers';
+import { getAllCatalogProducts, LEGACY_LINE_ALIASES } from '../../../utils/catalogHelpers';
 import { siteSettings } from '../../../utils/siteSettings';
 import { buildPageMetadata } from '../../../utils/seoMetadata';
 import BlogPostClient from '../../../components/bi/BlogPostClient';
@@ -34,8 +34,11 @@ export default async function BlogPostPage({ params }) {
   }
 
   const allProducts = getAllCatalogProducts();
+  const targetLine = blog.relatedLine
+    ? LEGACY_LINE_ALIASES[blog.relatedLine] || blog.relatedLine
+    : null;
   const relatedProducts = allProducts
-    .filter((p) => (blog.relatedLine ? p.lineSlug === blog.relatedLine : true))
+    .filter((p) => (targetLine ? p.lineSlug === targetLine : true))
     .slice(0, 3);
 
   const articleSchema = {

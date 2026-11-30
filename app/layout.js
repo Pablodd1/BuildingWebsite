@@ -1,23 +1,8 @@
-import { Manrope, DM_Sans } from 'next/font/google';
 import './globals.css';
 import Script from 'next/script';
 import RootLayoutClient from './layout-client';
 import { siteSettings } from '../utils/siteSettings';
 import { getRequestLocale } from '../utils/seoMetadata';
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  display: 'swap',
-  variable: '--font-manrope',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-dm-sans',
-});
 
 export async function generateMetadata() {
   const lang = await getRequestLocale();
@@ -159,10 +144,15 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang={lang}
-      className={`${manrope.variable} ${dmSans.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <Script
           strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=AW-18156507743"

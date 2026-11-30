@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import {
-  ArrowRight,
   Bot,
   Download,
   FileText,
@@ -17,18 +16,25 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
+import { LEGACY_LINE_ALIASES } from '../../utils/catalogHelpers';
 import { openBuildingAssistant } from '../ui/VirtualFrontDesk';
 
 const PAGE_SIZE = 24;
+
+function normalizeLineParam(raw) {
+  if (!raw) return 'ALL';
+  return LEGACY_LINE_ALIASES[raw] || raw;
+}
 
 export default function CatalogClient({ products = [], lineCounts = [] }) {
   const searchParams = useSearchParams();
   const { bi, isEs } = useLanguage();
   const c = bi.catalog;
+  const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
 
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [scope, setScope] = useState(searchParams.get('scope') || 'ALL');
-  const [lineSlug, setLineSlug] = useState(searchParams.get('line') || 'ALL');
+  const [lineSlug, setLineSlug] = useState(normalizeLineParam(searchParams.get('line')));
   const [colorFilter, setColorFilter] = useState('ALL');
   const [sizeFilter, setSizeFilter] = useState('ALL');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -39,7 +45,7 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
     const lParam = searchParams.get('line');
     if (qParam !== null) setQuery(qParam);
     if (sParam === 'Interior' || sParam === 'Exterior') setScope(sParam);
-    if (lParam) setLineSlug(lParam);
+    if (lParam) setLineSlug(normalizeLineParam(lParam));
     setVisibleCount(PAGE_SIZE);
   }, [searchParams]);
 
@@ -50,11 +56,11 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
         set.add(p.formattedDims.metersLabel);
       }
     });
-    return Array.from(set).sort().slice(0, 20);
+    return Array.from(set).sort().slice(0, 24);
   }, [products]);
 
   const colorOptions = [
-    { key: 'ALL', label: isEs ? 'Todos los colores' : 'All colors' },
+    { key: 'ALL', label: `${c.filterColor}: ${bi.common.all}` },
     { key: 'blanco', label: isEs ? 'Blanco / Marfil' : 'White / Ivory' },
     { key: 'gris', label: isEs ? 'Gris / Plata' : 'Gray / Silver' },
     { key: 'negro', label: isEs ? 'Negro / Carbón' : 'Black / Charcoal' },
@@ -269,7 +275,7 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                   setLineSlug(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                aria-label={c.allCollections}
+                aria-label={c.filterCollection}
                 className="px-4 py-2 rounded-full text-xs font-semibold bg-[#f4f1eb] border border-[#e5e7e5] text-[#17242e]"
               >
                 <option value="ALL">{c.allCollections}</option>
@@ -286,7 +292,7 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                   setColorFilter(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                aria-label={c.colorFilterPlaceholder}
+                aria-label={c.filterColor}
                 className="px-4 py-2 rounded-full text-xs font-semibold bg-[#f4f1eb] border border-[#e5e7e5] text-[#17242e]"
               >
                 {colorOptions.map((col) => (
@@ -302,8 +308,8 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                   setSizeFilter(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                aria-label={c.sizeFilterAll}
-                className="px-4 py-2 rounded-full text-xs font-semibold bg-[#f4f1eb] border border-[#e5e7e5] text-[#17242e] max-w-[230px]"
+                aria-label={c.filterSize}
+                className="px-4 py-2 rounded-full text-xs font-semibold bg-[#f4f1eb] border border-[#e5e7e5] text-[#17242e] max-w-[240px]"
               >
                 <option value="ALL">{c.sizeFilterAll}</option>
                 {sizeOptions.map((s) => (
@@ -358,9 +364,10 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                 {visibleProducts.map((product) => {
                   const waQuoteUrl = getWhatsappLink(
                     isEs
-                      ? `Hola Building Innovation, me interesa cotizar la referencia ${product.name} (SKU: ${product.id}).`
-                      : `Hello Building Innovation, I would like a quote for ${product.name} (SKU: ${product.id}).`
+                      ? `Hola Building Innovation, quiero cotizar ${product.name} (Código: ${product.id}).`
+                      : `Hello Building Innovation, I would like a quote for ${product.name} (Code: ${product.id}).`
                   );
+                  const colorLabels = isEs ? product.colorLabelsEs : product.colorLabelsEn;
                   return (
                     <article
                       key={product.id}
@@ -394,18 +401,22 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                             </h3>
                           </Link>
                           <p className="text-[11px] text-[#66737c]">
-                            {product.formattedDims?.metricLabel}
+                            {isEs
+                              ? product.formattedDims?.metricLabel
+                              : product.formattedDims?.imperialLabel}
                           </p>
-                          <p className="text-[11px] text-[#66737c]">
-                            {product.formattedDims?.imperialLabel}
-                          </p>
+                          {colorLabels?.length > 0 && (
+                            <p className="text-[11px] text-[#245b77] font-semibold">
+                              {c.colorsAvailableLabel} {colorLabels.join(' · ')}
+                            </p>
+                          )}
                         </div>
                       </div>
 
-                      <div className="px-4 pb-4 pt-2 flex items-center gap-2">
+                      <div className="px-4 pb-4 pt-2 flex flex-col gap-2">
                         <Link
                           href={`/catalogo/${product.id}`}
-                          className="flex-1 text-center px-3 py-2 rounded-full border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb] text-xs font-bold transition-colors"
+                          className="w-full text-center px-3 py-2 rounded-full border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb] text-xs font-bold transition-colors"
                         >
                           {c.viewSheet}
                         </Link>
@@ -413,9 +424,9 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                           href={waQuoteUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 text-center px-3 py-2 rounded-full bg-[#d68a50] hover:bg-[#c27941] text-white text-xs font-bold transition-colors"
+                          className="w-full text-center px-3 py-2 rounded-full bg-[#d68a50] hover:bg-[#c27941] text-white text-xs font-bold transition-colors"
                         >
-                          {isEs ? 'Cotiza' : 'Quote'}
+                          {c.quoteWa}
                         </a>
                       </div>
                     </article>
@@ -468,7 +479,7 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                 className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]"
               >
                 <Phone className="w-4 h-4" />
-                <span>{c.callAdvisor}</span>
+                <span>{c.assistantBannerCall}</span>
               </a>
             </div>
           </div>
@@ -476,7 +487,7 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
           <div className="bi-card p-8 flex flex-col justify-between">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#245b77]">
-                PDF Downloads
+                PDF
               </span>
               <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e] mt-2">
                 {c.downloadsTitle}
@@ -485,22 +496,22 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
             </div>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <a
-                href={siteSettings.catalog_pdfs.es}
+                href={isEs ? siteSettings.catalog_pdfs.es : siteSettings.catalog_pdfs.en}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white flex-1"
               >
                 <Download className="w-4 h-4 shrink-0" />
-                <span className="truncate">{c.catalogEs}</span>
+                <span className="truncate">{c.downloadPdfBtn}</span>
               </a>
               <a
-                href={siteSettings.catalog_pdfs.en}
+                href={isEs ? siteSettings.catalog_pdfs.en : siteSettings.catalog_pdfs.es}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bi-pill-btn border border-[#142d3d]/25 text-[#142d3d] hover:bg-[#f4f1eb] flex-1"
               >
                 <FileText className="w-4 h-4 shrink-0" />
-                <span className="truncate">{c.catalogEn}</span>
+                <span className="truncate">{isEs ? 'Catalog (EN · PDF)' : 'Catálogo (ES · PDF)'}</span>
               </a>
             </div>
           </div>
@@ -510,7 +521,7 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
       {/* 8. Ayuda: ¿No encuentras lo que buscas? */}
       <section className="py-14 bg-[#142d3d] text-white">
         <div className="bi-wrap flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div>
+          <div className="max-w-2xl">
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white">
               {c.helpTitle}
             </h2>
@@ -518,27 +529,27 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
           </div>
           <div className="flex flex-wrap gap-3">
             <a
-              href={siteSettings.whatsapp_url}
+              href={advisorWaHref}
               target="_blank"
               rel="noopener noreferrer"
               className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>{bi.common.whatsapp}</span>
+              <span>{c.helpWa}</span>
             </a>
             <a
               href={siteSettings.primary_phone_href}
               className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb]"
             >
               <Phone className="w-4 h-4" />
-              <span>{bi.common.callNow}</span>
+              <span>{c.helpCall}</span>
             </a>
             <a
               href={`mailto:${siteSettings.public_email}`}
               className="bi-pill-btn bg-white/15 hover:bg-white/25 text-white border border-white/20"
             >
               <Mail className="w-4 h-4" />
-              <span>{bi.common.sendEmail}</span>
+              <span>{c.helpEmail}</span>
             </a>
           </div>
         </div>

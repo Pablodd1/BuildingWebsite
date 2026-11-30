@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
-import { siteSettings } from '../../utils/siteSettings';
+import { getWhatsappLink } from '../../utils/siteSettings';
 
 export default function NavBar() {
   const { language, switchLanguage, bi } = useLanguage();
@@ -215,7 +215,7 @@ export default function NavBar() {
           </div>
 
           <a
-            href={siteSettings.whatsapp_url}
+            href={getWhatsappLink(bi.common.waAdvisorPrefill)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#d68a50] hover:bg-[#c27941] text-white text-[13px] font-bold transition-all hover:-translate-y-0.5 shadow-sm"
@@ -287,7 +287,7 @@ export default function NavBar() {
             </Link>
           </nav>
           <a
-            href={siteSettings.whatsapp_url}
+            href={getWhatsappLink(bi.common.waAdvisorPrefill)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#d68a50] text-white text-[14px] font-bold"

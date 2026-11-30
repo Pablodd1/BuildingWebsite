@@ -4,12 +4,12 @@ import { buildPageMetadata } from '../../../utils/seoMetadata';
 export async function generateMetadata() {
   return buildPageMetadata({
     path: '/unidades/building-innovation/',
-    title_es: 'Materiales Constructivos PVC, WPC y SPC',
-    title_en: 'Architectural PVC, WPC & SPC Building Materials',
+    title_es: 'El look de lujo, sin el precio del lujo | Materiales PVC, WPC y SPC',
+    title_en: 'The luxury look, without the luxury price tag | PVC, WPC & SPC Materials',
     description_es:
-      'Más de 500 referencias en 14 colecciones de láminas mármol PVC, paneles WPC, pisos SPC, decks y cubiertas UPVC. Compra por contenedor FOB/CIF.',
+      'Acabados tipo mármol, madera y piedra en PVC, WPC y SPC que se instalan en horas, no necesitan mantenimiento y duran de 15 a 25 años.',
     description_en:
-      '500+ SKUs across 14 collections of PVC marble sheets, WPC wall panels, SPC flooring, decking, and UPVC roofing. Direct FOB/CIF container supply.',
+      'Marble, wood and stone finishes in PVC, WPC and SPC that install in hours, need zero maintenance and last 15 to 25 years.',
   });
 }
 

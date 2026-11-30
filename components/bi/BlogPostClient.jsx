@@ -23,8 +23,25 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
 
   const shareUrl = `${siteSettings.domain}/blog/${blog.slug}/`;
   const titleText = isEs ? blog.title : blog.title_en || blog.title;
+  const contentHtml = !isEs && blog.content_en ? blog.content_en : blog.content;
+  const faqsList = !isEs && Array.isArray(blog.faqs_en) && blog.faqs_en.length > 0
+    ? blog.faqs_en
+    : Array.isArray(blog.faqs)
+    ? blog.faqs
+    : [];
 
-  const handleCopy = async () => {
+  const categoryObj = b.categoryItems.find((c) => c.key === blog.category);
+  const categoryLabel = categoryObj ? categoryObj.label : isEs ? blog.category : blog.category_en || blog.category;
+
+  const handleShare = async () => {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({ title: titleText, url: shareUrl });
+        return;
+      } catch {
+        // User dismissed or unsupported
+      }
+    }
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
@@ -46,7 +63,7 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
             <span>{b.backToBlog}</span>
           </Link>
           <span className="text-xs font-bold uppercase tracking-wider text-[#d68a50]">
-            {isEs ? blog.category : blog.category_en || blog.category}
+            {categoryLabel}
           </span>
         </div>
       </div>
@@ -54,7 +71,7 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
       <article className="bi-wrap max-w-4xl pt-12">
         <header className="mb-8">
           <span className="inline-block px-3 py-1 rounded-full bg-[#f6e7da] text-[#d68a50] text-xs font-bold uppercase tracking-wider mb-4">
-            {isEs ? blog.category : blog.category_en || blog.category}
+            {categoryLabel}
           </span>
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#17242e] leading-[1.1]">
             {titleText}
@@ -85,15 +102,15 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
         {/* Rich Content */}
         <div
           className="bi-prose"
-          dangerouslySetInnerHTML={{ __html: blog.content }}
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
         />
 
-        {/* CTA & Share Bar */}
+        {/* Comparte este artículo / Share this article — Botones: Quote on WhatsApp · Share */}
         <div className="mt-12 p-6 rounded-[20px] bg-[#f4f1eb] border border-[#e5e7e5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <a
             href={getWhatsappLink(
               isEs
-                ? `Hola Building Innovation, leí el artículo "${titleText}" y quiero cotizar.`
+                ? `Hola Building Innovation, leí "${titleText}" y quiero cotizar.`
                 : `Hello Building Innovation, I read "${titleText}" and would like a quote.`
             )}
             target="_blank"
@@ -101,42 +118,25 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
             className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>{bi.common.quoteWhatsapp}</span>
+            <span>{b.quoteBtn}</span>
           </a>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#66737c] mr-1 flex items-center gap-1">
-              <Share2 className="w-3.5 h-3.5" />
-              <span>{b.shareLabel}:</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#66737c] mr-1">
+              {b.shareLabel}:
             </span>
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(`${titleText} ${shareUrl}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-full bg-white border border-[#e5e7e5] text-xs font-bold text-[#17242e] hover:border-[#d68a50]"
-            >
-              WhatsApp
-            </a>
-            <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-full bg-white border border-[#e5e7e5] text-xs font-bold text-[#17242e] hover:border-[#d68a50]"
-            >
-              LinkedIn
-            </a>
             <button
               type="button"
-              onClick={handleCopy}
-              className="px-3 py-1.5 rounded-full bg-[#142d3d] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+              onClick={handleShare}
+              className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white text-xs cursor-pointer"
             >
-              {copied && <Check className="w-3.5 h-3.5" />}
-              <span>{copied ? b.copied : b.copyLink}</span>
+              {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+              <span>{copied ? b.copied : b.shareBtn}</span>
             </button>
           </div>
         </div>
 
-        {/* Related Products (NO prices) */}
+        {/* Productos relacionados / Related products */}
         {relatedProducts.length > 0 && (
           <section className="mt-14 pt-10 border-t border-[#e5e7e5]">
             <h2 className="font-heading font-extrabold text-2xl text-[#17242e] mb-6">
@@ -166,7 +166,7 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
                       {item.name}
                     </h3>
                     <p className="text-[11px] text-[#66737c] mt-1">
-                      {item.formattedDims?.metricLabel}
+                      {isEs ? item.formattedDims?.metricLabel : item.formattedDims?.imperialLabel}
                     </p>
                   </div>
                 </Link>
@@ -175,14 +175,14 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
           </section>
         )}
 
-        {/* Article FAQs */}
-        {Array.isArray(blog.faqs) && blog.faqs.length > 0 && (
+        {/* Preguntas frecuentes / FAQ */}
+        {faqsList.length > 0 && (
           <section className="mt-14 pt-10 border-t border-[#e5e7e5]">
             <h2 className="font-heading font-extrabold text-2xl text-[#17242e] mb-6">
               {b.faqsTitle}
             </h2>
             <div className="space-y-3">
-              {blog.faqs.map((faq, idx) => {
+              {faqsList.map((faq, idx) => {
                 const open = openFaq === idx;
                 return (
                   <div key={idx} className="bi-card overflow-hidden">

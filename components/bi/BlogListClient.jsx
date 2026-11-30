@@ -15,6 +15,11 @@ export default function BlogListClient({ blogs = [] }) {
   const [subHp, setSubHp] = useState('');
   const [subState, setSubState] = useState('idle');
 
+  const getCategoryLabel = (esCategory) => {
+    const found = b.categoryItems.find((item) => item.key === esCategory);
+    return found ? found.label : esCategory;
+  };
+
   const featured = blogs[0] || null;
   const remainingBlogs = blogs.slice(1);
 
@@ -79,7 +84,7 @@ export default function BlogListClient({ blogs = [] }) {
               <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
                 <div>
                   <span className="inline-block px-3 py-1 rounded-full bg-[#f6e7da] text-[#d68a50] text-xs font-bold uppercase tracking-wider">
-                    {b.featuredLabel} · {isEs ? featured.category : featured.category_en || featured.category}
+                    {b.featuredLabel} · {getCategoryLabel(featured.category)}
                   </span>
                   <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e] mt-4 group-hover:text-[#245b77]">
                     {isEs ? featured.title : featured.title_en || featured.title}
@@ -119,18 +124,18 @@ export default function BlogListClient({ blogs = [] }) {
             >
               {b.allCategories}
             </button>
-            {b.categories.map((cat) => (
+            {b.categoryItems.map((cat) => (
               <button
-                key={cat}
+                key={cat.key}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => setSelectedCategory(cat.key)}
                 className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
-                  selectedCategory === cat
+                  selectedCategory === cat.key
                     ? 'bg-[#142d3d] text-white border-[#142d3d]'
                     : 'bg-white text-[#66737c] border-[#e5e7e5] hover:text-[#17242e]'
                 }`}
               >
-                {cat}
+                {cat.label}
               </button>
             ))}
           </div>
@@ -154,7 +159,7 @@ export default function BlogListClient({ blogs = [] }) {
                   </div>
                   <div className="p-6">
                     <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#d68a50]">
-                      {isEs ? post.category : post.category_en || post.category}
+                      {getCategoryLabel(post.category)}
                     </span>
                     <h3 className="font-heading font-bold text-lg text-[#17242e] mt-2 line-clamp-2 group-hover:text-[#245b77]">
                       {isEs ? post.title : post.title_en || post.title}
@@ -214,6 +219,7 @@ export default function BlogListClient({ blogs = [] }) {
                     value={subEmail}
                     onChange={(e) => setSubEmail(e.target.value)}
                     placeholder={b.subscribePlaceholder}
+                    aria-label={b.subscribePlaceholder}
                     className="flex-1 px-4 py-3 rounded-full border border-[#d9dfe0] bg-white text-sm text-[#17242e] focus:outline-none focus:border-[#245b77]"
                   />
                   <button

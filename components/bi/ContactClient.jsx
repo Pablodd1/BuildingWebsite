@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -16,7 +16,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
-import { siteSettings } from '../../utils/siteSettings';
+import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 
 const TikTokIcon = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -27,6 +27,7 @@ const TikTokIcon = ({ className = 'w-5 h-5' }) => (
 export default function ContactClient() {
   const { bi, isEs } = useLanguage();
   const c = bi.contactPage;
+  const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
 
   const [form, setForm] = useState({
     name: '',
@@ -34,7 +35,7 @@ export default function ContactClient() {
     email: '',
     phone: '',
     country: '',
-    reason: 'Cotización de materiales',
+    reason: c.fields.reasons[0],
     message: '',
     _hp: '',
   });
@@ -42,6 +43,13 @@ export default function ContactClient() {
   const [errorMsg, setErrorMsg] = useState('');
   const [refId, setRefId] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    setForm((prev) => ({
+      ...prev,
+      reason: c.fields.reasons.includes(prev.reason) ? prev.reason : c.fields.reasons[0],
+    }));
+  }, [c.fields.reasons]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -73,7 +81,11 @@ export default function ContactClient() {
       });
     } catch {
       setStatus('error');
-      setErrorMsg(isEs ? 'No pudimos enviar el formulario. Intenta por WhatsApp.' : 'Submission failed. Please reach us on WhatsApp.');
+      setErrorMsg(
+        isEs
+          ? 'No pudimos enviar el formulario. Intenta por WhatsApp.'
+          : 'Submission failed. Please reach us on WhatsApp.'
+      );
     }
   };
 
@@ -102,7 +114,7 @@ export default function ContactClient() {
               <p className="text-sm text-[#66737c] mt-2">{c.immediate.waDesc}</p>
             </div>
             <a
-              href={siteSettings.whatsapp_url}
+              href={advisorWaHref}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 bi-pill-btn bg-[#278d62] hover:bg-[#1f7450] text-white"
@@ -149,7 +161,7 @@ export default function ContactClient() {
         </div>
       </section>
 
-      {/* 3. Equipo Comercial (4 asesores por área) */}
+      {/* 3. Equipo Comercial (4 asesores) */}
       <section className="py-14 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{c.teamEyebrow}</p>
@@ -172,18 +184,18 @@ export default function ContactClient() {
 
                 <div className="mt-5 flex gap-2">
                   <a
-                    href={adv.whatsapp_url}
+                    href={`${adv.whatsapp_url}?text=${encodeURIComponent(bi.common.waAdvisorPrefill)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 text-center px-3 py-2 rounded-full bg-[#278d62] hover:bg-[#1f7450] text-white text-xs font-bold"
                   >
-                    WhatsApp
+                    {c.advisorWaBtn}
                   </a>
                   <a
                     href={adv.phone_href}
                     className="flex-1 text-center px-3 py-2 rounded-full bg-[#142d3d] hover:bg-[#245b77] text-white text-xs font-bold"
                   >
-                    {bi.common.callNow}
+                    {c.advisorCallBtn}
                   </a>
                 </div>
               </div>
@@ -198,10 +210,9 @@ export default function ContactClient() {
           {/* Short Form */}
           <div className="lg:col-span-6">
             <p className="bi-eyebrow">{c.formEyebrow}</p>
-            <h2 className="font-heading font-extrabold text-3xl text-[#17242e] mt-2">
+            <h2 className="font-heading font-extrabold text-3xl text-[#17242e] mt-2 mb-6">
               {c.formTitle}
             </h2>
-            <p className="text-sm text-[#66737c] mt-2 mb-6">{c.formDesc}</p>
 
             {status === 'success' ? (
               <div className="bi-card p-8 border-l-4 border-l-[#278d62] bg-[#f4f1eb]/50 space-y-3">
@@ -232,6 +243,7 @@ export default function ContactClient() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder={c.fields.name}
+                    aria-label={c.fields.name}
                     className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#245b77]"
                   />
                   <input
@@ -239,6 +251,7 @@ export default function ContactClient() {
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     placeholder={c.fields.company}
+                    aria-label={c.fields.company}
                     className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#245b77]"
                   />
                 </div>
@@ -249,6 +262,7 @@ export default function ContactClient() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder={c.fields.email}
+                    aria-label={c.fields.email}
                     className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#245b77]"
                   />
                   <input
@@ -256,6 +270,7 @@ export default function ContactClient() {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder={c.fields.phone}
+                    aria-label={c.fields.phone}
                     className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#245b77]"
                   />
                 </div>
@@ -265,6 +280,7 @@ export default function ContactClient() {
                     value={form.country}
                     onChange={(e) => setForm({ ...form, country: e.target.value })}
                     placeholder={c.fields.country}
+                    aria-label={c.fields.country}
                     className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#245b77]"
                   />
                   <select
@@ -275,7 +291,7 @@ export default function ContactClient() {
                   >
                     {c.fields.reasons.map((r) => (
                       <option key={r} value={r}>
-                        {r}
+                        {c.fields.reason} · {r}
                       </option>
                     ))}
                   </select>
@@ -286,6 +302,7 @@ export default function ContactClient() {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder={c.fields.message}
+                  aria-label={c.fields.message}
                   className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#245b77]"
                 />
                 {status === 'error' && errorMsg && (
@@ -303,7 +320,7 @@ export default function ContactClient() {
             )}
           </div>
 
-          {/* Showroom Doral + Google Maps */}
+          {/* 5. Showroom Doral + Google Maps */}
           <div className="lg:col-span-6 space-y-5">
             <p className="bi-eyebrow">{c.showroomEyebrow}</p>
             <h2 className="font-heading font-extrabold text-3xl text-[#17242e] mt-2">
@@ -313,8 +330,7 @@ export default function ContactClient() {
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#d68a50] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#17242e] text-sm">{siteSettings.doral_address}</p>
-                  <p className="text-xs text-[#66737c] mt-1">{siteSettings.medellin_showroom}</p>
+                  <p className="font-bold text-[#17242e] text-sm">{c.showroomAddress}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -338,7 +354,7 @@ export default function ContactClient() {
             <div className="rounded-[22px] overflow-hidden border border-[#e5e7e5] h-[270px] bg-[#f4f1eb]">
               <iframe
                 title="Building Innovation Doral Miami Showroom"
-                src="https://maps.google.com/maps?q=6120%20NW%2074th%20Ave,%20Doral,%20FL%2033166&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=6120%20NW%2074th%20Ave,%20Miami,%20FL%2033166&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 className="w-full h-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -392,12 +408,13 @@ export default function ContactClient() {
                   {c.socialTitle}
                 </h2>
                 <p className="text-[#d4dce1] text-sm mt-3 leading-relaxed">
-                  {isEs
-                    ? 'Sigue lanzamientos de colecciones, proyectos instalados y avances de Building Tech en nuestros perfiles oficiales.'
-                    : 'Follow new collection drops, installed projects, and Building Tech updates across our official channels.'}
+                  {c.socialDesc}
+                </p>
+                <p className="text-[#d68a50] text-xs font-bold uppercase tracking-wider mt-4">
+                  {c.socialHandleLabel}
                 </p>
               </div>
-              <div className="mt-8 space-y-3">
+              <div className="mt-6 space-y-3">
                 <a
                   href={siteSettings.social.instagram}
                   target="_blank"

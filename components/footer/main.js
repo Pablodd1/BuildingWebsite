@@ -18,7 +18,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#101f29] text-white pt-16 pb-10">
       <div className="bi-wrap">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] gap-10 pb-12 border-b border-white/15">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr] gap-10 pb-12 border-b border-white/15">
           {/* Column 1: Brand + Tagline */}
           <div>
             <Link href="/" className="inline-flex items-center gap-3 mb-4">
@@ -38,11 +38,8 @@ export default function Footer() {
                 </small>
               </div>
             </Link>
-            <p className="text-[#d4dce1] font-semibold text-sm mb-2">
+            <p className="text-[#d4dce1] font-semibold text-base">
               {bi.footer.tagline}
-            </p>
-            <p className="text-[#9cb0bc] text-sm leading-relaxed max-w-sm">
-              {bi.footer.subtitle}
             </p>
           </div>
 
@@ -83,7 +80,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-[#d4dce1]">
               <li>
                 <Link href="/unidades/building-innovation" className="hover:text-white transition-colors">
-                  Building Innovation
+                  {bi.nav.biCardTitle}
                 </Link>
               </li>
               <li>
@@ -93,23 +90,13 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/unidades/building-tech" className="hover:text-white transition-colors">
-                  Building Tech
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies" className="hover:text-white transition-colors">
-                  {bi.footer.privacy}
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  {bi.footer.terms}
+                  {bi.nav.techCardTitle}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Contact & @building.innovation */}
+          {/* Column 4: Address, Phone, Email & Follow us: @building.innovation */}
           <div>
             <h3 className="font-heading text-sm uppercase tracking-[0.16em] text-[#d68a50] font-bold mb-4">
               {bi.footer.contactTitle}
@@ -122,7 +109,7 @@ export default function Footer() {
                 className="flex items-start gap-2.5 hover:text-white transition-colors"
               >
                 <MapPin className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
-                <span>{siteSettings.doral_address}</span>
+                <span>{bi.footer.addressLine}</span>
               </a>
               <a
                 href={siteSettings.primary_phone_href}
@@ -140,43 +127,47 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-5 space-y-2.5">
               <a
                 href={siteSettings.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram @building.innovation"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
+                className="text-xs font-bold text-[#d4dce1] hover:text-white inline-flex items-center gap-1"
               >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={siteSettings.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook @building.innovation"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a
-                href={siteSettings.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok @building.innovation"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
-              >
-                <TikTokIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteSettings.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-[#d4dce1] hover:text-white inline-flex items-center gap-1 ml-1"
-              >
-                <span>{siteSettings.social.handle}</span>
+                <span>
+                  {bi.footer.followLabel} {siteSettings.social.handle}
+                </span>
                 <ArrowUpRight className="w-3 h-3" />
               </a>
+              <div className="flex items-center gap-3">
+                <a
+                  href={siteSettings.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @building.innovation"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href={siteSettings.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook @building.innovation"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a
+                  href={siteSettings.social.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok @building.innovation"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
+                >
+                  <TikTokIcon className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

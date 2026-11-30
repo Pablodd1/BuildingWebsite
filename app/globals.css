@@ -13,6 +13,8 @@
   --wa: #278d62;
   --radius: 22px;
   --shadow: 0 18px 50px rgba(16, 36, 50, 0.08);
+  --font-manrope: 'Manrope';
+  --font-dm-sans: 'DM Sans';
 }
 
 @theme {

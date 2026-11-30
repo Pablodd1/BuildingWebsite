@@ -24,31 +24,40 @@ const BENEFIT_ICONS = [Clock, TrendingUp, Users, Sparkles, BarChart3];
 export default function BuildingTechClient() {
   const { bi, isEs } = useLanguage();
   const t = bi.techPage;
+  const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
 
   const demoWaUrl = getWhatsappLink(
     isEs
-      ? 'Hola Building Tech, quiero agendar una demo de sus herramientas de IA para mi empresa.'
-      : 'Hello Building Tech, I would like to schedule a demo of your AI tools for my business.'
+      ? 'Hola Building Tech, quiero agendar una demo gratis de sus herramientas con IA.'
+      : 'Hello Building Tech, I would like to book a free demo of your AI tools.'
   );
 
   const appAccessWaUrl = getWhatsappLink(
     isEs
-      ? 'Hola Building Tech, quiero acceso / enlace de descarga de Building IA App.'
-      : 'Hello Building Tech, I would like access / download link for Building IA App.'
+      ? 'Hola Building Tech, quiero enlace de descarga de Building App.'
+      : 'Hello Building Tech, I would like the download link for Building App.'
+  );
+
+  const customWaUrl = getWhatsappLink(
+    isEs
+      ? 'Hola Building Tech, quiero contarles mi proyecto de desarrollo a la medida con IA.'
+      : 'Hello Building Tech, I want to tell you about my custom AI software project.'
   );
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal */}
-      <section className="relative min-h-[500px] flex items-center text-white bg-[#142d3d] overflow-hidden">
-        <Image
-          src="/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp"
-          alt={t.heroTitle}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+      {/* 1. Banner Principal (Video) */}
+      <section className="relative min-h-[540px] flex items-center text-white bg-[#142d3d] overflow-hidden">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/videos/hero-video.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0"
           style={{
@@ -88,7 +97,7 @@ export default function BuildingTechClient() {
         </div>
       </section>
 
-      {/* 2. Qué es Building Tech */}
+      {/* 2. Qué es Building IA */}
       <section className="py-20 bg-white">
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -98,19 +107,12 @@ export default function BuildingTechClient() {
             </h2>
             <p className="text-[#66737c] leading-relaxed">{t.whatP1}</p>
             <p className="text-[#66737c] leading-relaxed">{t.whatP2}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              {t.whatHighlights.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-sm font-bold text-[#142d3d]">
-                  <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
+            <p className="text-[#17242e] font-medium leading-relaxed">{t.whatP3}</p>
           </div>
-          <div className="lg:col-span-6 relative h-[360px] sm:h-[420px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.1)]">
+          <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.1)]">
             <Image
               src="/raster/blog/inteligencia-artificial-remodelacion-antes-despues-unitec.webp"
-              alt="Building Tech — IA en operación real"
+              alt={t.whatTitle}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -175,7 +177,7 @@ export default function BuildingTechClient() {
               <div className="relative h-64 w-full rounded-[16px] overflow-hidden mb-5">
                 <Image
                   src="/raster/blog/asistente-virtual-ia-chatbot-unitec.webp"
-                  alt="Asistente virtual con IA de Building Tech"
+                  alt={t.botTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -184,12 +186,10 @@ export default function BuildingTechClient() {
               <div className="bg-white rounded-2xl p-4 border border-[#e5e7e5] space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#245b77]">
                   <span className="w-2 h-2 rounded-full bg-[#278d62]" />
-                  <span>Building AI Assistant · Online 24/7</span>
+                  <span>{bi.assistant.onlineBadge}</span>
                 </div>
                 <p className="text-sm text-[#17242e] bg-[#f4f1eb] rounded-xl px-4 py-2.5">
-                  {isEs
-                    ? '¡Hola! Puedo recomendarte acabados, comparar especificaciones en pulgadas o metros y pasarte con un asesor.'
-                    : 'Hi! I can recommend finishes, compare specs in inches or meters, and connect you with a sales specialist.'}
+                  {bi.assistant.openLabel}
                 </p>
                 <button
                   type="button"
@@ -205,38 +205,75 @@ export default function BuildingTechClient() {
         </div>
       </section>
 
-      {/* 5. Producto Estrella #2: Building IA App */}
+      {/* 5. Producto Estrella #2: Building App */}
       <section className="py-20 bg-[#f4f1eb]">
-        <div className="bi-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 order-2 lg:order-1">
+        <div className="bi-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5 order-2 lg:order-1 space-y-5">
             <div className="relative h-[420px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] border border-[#e5e7e5]">
               <Image
                 src="/raster/blog/inteligencia-artificial-remodelacion-app-building-innovation.webp"
-                alt="Building IA App — Visualizador móvil con IA"
+                alt="Building App"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover"
               />
             </div>
+
+            {/* Audience card: Made for people who need answers now */}
+            <div className="bi-card p-6 border-l-4 border-l-[#d68a50]">
+              <h3 className="font-heading font-bold text-lg text-[#17242e]">
+                {t.appAudienceTitle}
+              </h3>
+              <p className="text-sm text-[#66737c] mt-2 leading-relaxed">
+                {t.appAudienceDesc}
+              </p>
+            </div>
           </div>
 
-          <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
-            <p className="bi-eyebrow">{t.appEyebrow}</p>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e]">
-              {t.appTitle}
-            </h2>
-            <p className="text-[#66737c] leading-relaxed">{t.appDesc}</p>
-            <div className="space-y-2.5">
-              {t.appSteps.map((step, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-xl border border-[#e5e7e5] px-4 py-3 text-sm font-semibold text-[#17242e]"
-                >
-                  {step}
-                </div>
-              ))}
+          <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <div>
+              <p className="bi-eyebrow">{t.appEyebrow}</p>
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
+                {t.appTitle}
+              </h2>
+              <p className="text-[#66737c] leading-relaxed mt-3">{t.appDesc}</p>
             </div>
-            <div className="flex flex-wrap gap-3 pt-2">
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* What it does */}
+              <div className="bg-white rounded-2xl border border-[#e5e7e5] p-5">
+                <h3 className="font-heading font-bold text-base text-[#142d3d] mb-3">
+                  {t.appWhatTitle}
+                </h3>
+                <ul className="space-y-2.5">
+                  {t.appWhatList.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#17242e]">
+                      <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* How it works */}
+              <div className="bg-white rounded-2xl border border-[#e5e7e5] p-5">
+                <h3 className="font-heading font-bold text-base text-[#142d3d] mb-3">
+                  {t.appHowTitle}
+                </h3>
+                <div className="space-y-2">
+                  {t.appSteps.map((step, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl bg-[#f4f1eb]/70 px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#17242e]"
+                    >
+                      {step}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={appAccessWaUrl}
                 target="_blank"
@@ -264,14 +301,15 @@ export default function BuildingTechClient() {
       <section className="py-20 bg-white">
         <div className="bi-wrap">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
+            <div className="max-w-2xl">
               <p className="bi-eyebrow">{t.customEyebrow}</p>
               <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
                 {t.customTitle}
               </h2>
+              <p className="text-[#66737c] mt-3 leading-relaxed">{t.customIntro}</p>
             </div>
             <a
-              href={demoWaUrl}
+              href={customWaUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white shrink-0"
@@ -285,8 +323,9 @@ export default function BuildingTechClient() {
                 <span className="font-heading font-extrabold text-3xl text-[#d68a50] block">
                   {st.step}
                 </span>
-                <h3 className="font-heading font-bold text-lg text-[#17242e] mt-3">{st.title}</h3>
-                <p className="text-sm text-[#66737c] mt-2 leading-relaxed">{st.desc}</p>
+                <h3 className="font-heading font-bold text-lg text-[#17242e] mt-3 leading-snug">
+                  {st.title}
+                </h3>
               </div>
             ))}
           </div>
@@ -315,18 +354,27 @@ export default function BuildingTechClient() {
             })}
           </div>
 
-          <div className="mt-10 bg-white rounded-2xl border border-[#e5e7e5] p-6 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#245b77] mr-2">
-              {t.sectorsEyebrow}:
-            </span>
-            {t.sectors.map((sec, idx) => (
-              <span
-                key={idx}
-                className="px-4 py-1.5 rounded-full bg-[#f4f1eb] text-[#17242e] text-xs font-bold"
-              >
-                {sec}
-              </span>
-            ))}
+          {/* 8. Sectores */}
+          <div className="mt-12 bg-white rounded-[22px] border border-[#e5e7e5] p-7 sm:p-8 space-y-4">
+            <div>
+              <p className="bi-eyebrow">{t.sectorsEyebrow}</p>
+              <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e] mt-1">
+                {t.sectorsTitle}
+              </h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {t.sectors.map((sec, idx) => (
+                <span
+                  key={idx}
+                  className="px-4 py-2 rounded-full bg-[#f4f1eb] text-[#17242e] text-sm font-bold"
+                >
+                  {sec}
+                </span>
+              ))}
+            </div>
+            <p className="text-sm sm:text-base text-[#66737c] font-medium">
+              {t.sectorsNote}
+            </p>
           </div>
         </div>
       </section>
@@ -336,7 +384,7 @@ export default function BuildingTechClient() {
         <div className="bi-wrap">
           <p className="bi-eyebrow">{t.clientsEyebrow}</p>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2 mb-10">
-            {isEs ? 'Ya trabajan con nuestras soluciones' : 'Already powering live businesses'}
+            {t.clientsTitle}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {t.clients.map((cl, idx) => (
@@ -373,15 +421,15 @@ export default function BuildingTechClient() {
               className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>{bi.common.scheduleDemo}</span>
+              <span>{t.closingPrimary}</span>
             </a>
             <a
-              href={siteSettings.whatsapp_url}
+              href={advisorWaHref}
               target="_blank"
               rel="noopener noreferrer"
               className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb]"
             >
-              <span>{bi.common.whatsapp}</span>
+              <span>{t.closingWa}</span>
             </a>
             <a
               href={`mailto:${siteSettings.public_email}?subject=${encodeURIComponent(
@@ -390,7 +438,7 @@ export default function BuildingTechClient() {
               className="bi-pill-btn bg-white/15 hover:bg-white/25 text-white border border-white/20"
             >
               <Mail className="w-4 h-4" />
-              <span>{bi.common.sendEmail}</span>
+              <span>{t.closingEmail}</span>
             </a>
           </div>
         </div>
