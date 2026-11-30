@@ -3,20 +3,28 @@
 > "We design the future."
 
 ## Brand Overview
-Building Innovation is an American company headquartered in Doral (Miami, FL) and subsidiary of UNITEC USA Design. In its first year in the North American market, Building Innovation serves 10 countries across the Americas (United States, Mexico, Guatemala, El Salvador, Honduras, Dominican Republic, Colombia, Ecuador, Peru, and Venezuela) via two equal strategic business units.
+Building Innovation is an American company headquartered in Doral (Miami, FL). Serving 10 countries across the Americas (United States, Mexico, Guatemala, El Salvador, Honduras, Dominican Republic, Colombia, Ecuador, Peru, and Venezuela), Building Innovation operates two strategic business units:
+1. Building Innovation — High-quality architectural materials (500+ SKUs across 14 collections of PVC marble sheets, WPC wall panels, acoustic panels, SPC flooring, WPC decking and UPVC roofing).
+2. Building AI — Practical AI commerce tools including a 24/7 AI Virtual Assistant, Building AI App (Web App at https://buildingapp.us/ and iOS app on Apple App Store), and custom software for retail, commercial and wholesale businesses.
 
-## Canonical Bilingual Routes
+## Canonical Bilingual Routes (English Default + Spanish)
+- English Home (Default): https://www.building-innovation.us/
+- English Prefixed Home: https://www.building-innovation.us/en/
 - Spanish Home: https://www.building-innovation.us/es/
-- English Home: https://www.building-innovation.us/en/
 - Business Units Overview: https://www.building-innovation.us/unidades/
-- Unit 1 — Building Innovation (Materials): https://www.building-innovation.us/unidades/building-innovation/
+- Building Innovation (Materials): https://www.building-innovation.us/unidades/building-innovation/
 - Product Catalog (338+ SKUs, 14 Collections, Quote-Only / No Cart): https://www.building-innovation.us/catalogo/
-- Unit 2 — Building Tech (AI Assistants, Building IA App & Custom AI): https://www.building-innovation.us/unidades/building-tech/
-- Official Blog: https://www.building-innovation.us/blog/
+- Building AI: https://www.building-innovation.us/unidades/building-ai/
+- Official Blog (12 Bilingual Trade Guides): https://www.building-innovation.us/blog/
 - Contact & Doral Showroom: https://www.building-innovation.us/contacto/
 
+## Building AI App Links
+- Web App: https://buildingapp.us/
+- Apple App Store (iOS): https://apps.apple.com/us/app/building-innovation-ai/id6814202053
+- Google Play (Android): Instant web app available at https://buildingapp.us/ while Google Play listing rolls out.
+
 ## Contact & Verification
-- Headquarters: 6120 NW 74th Ave, Doral, Miami, FL 33166 (Mon–Fri 8:00 AM – 6:00 PM EST)
+- Headquarters & Showroom: 6120 NW 74th Ave, Miami, FL 33166 (Doral) (Mon–Fri 8:00 AM – 6:00 PM EST)
 - Partner Showroom: Medellín, Colombia
 - Phone / WhatsApp: +1 (786) 968-5783
 - Commercial Email: comercial.buildinginnovation@gmail.com

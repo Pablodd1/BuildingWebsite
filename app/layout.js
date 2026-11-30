@@ -10,13 +10,13 @@ export async function generateMetadata() {
 
   const titleDefault =
     lang === 'es'
-      ? 'Building Innovation | Materiales de Construcción y Tecnología IA'
-      : 'Building Innovation | Architectural Materials & AI Technology';
+      ? 'Building Innovation | Materiales de Construcción y Building AI'
+      : 'Building Innovation | Architectural Building Materials & Building AI';
 
   const description =
     lang === 'es'
-      ? 'Compañía americana en Doral, Miami, pionera en materiales constructivos de alta calidad (PVC, WPC, SPC) y soluciones con IA para el sector retail y mayorista en 10 países.'
-      : 'American company headquartered in Doral, Miami, pioneering high-quality architectural building materials (PVC, WPC, SPC) and AI solutions across 10 countries in the Americas.';
+      ? 'Compañía americana en Doral, Miami, pionera en materiales constructivos de alta calidad (PVC, WPC, SPC) y soluciones con Building AI en 10 países de las Américas.'
+      : 'American company headquartered in Doral, Miami, pioneering high-quality architectural building materials (PVC, WPC, SPC) and Building AI solutions across 10 countries in the Americas.';
 
   return {
     metadataBase: new URL(baseUrl),
@@ -26,11 +26,11 @@ export async function generateMetadata() {
     },
     description,
     alternates: {
-      canonical: lang === 'en' ? `${baseUrl}/en/` : `${baseUrl}/`,
+      canonical: lang === 'es' ? `${baseUrl}/es/` : `${baseUrl}/`,
       languages: {
-        es: `${baseUrl}/es/`,
         en: `${baseUrl}/en/`,
-        'x-default': `${baseUrl}/es/`,
+        es: `${baseUrl}/es/`,
+        'x-default': `${baseUrl}/en/`,
       },
     },
     robots: {

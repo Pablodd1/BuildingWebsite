@@ -57,7 +57,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Paredes',
     title_en: 'Walls',
-    image: '/raster/blog/panel-wpc-interior-recepcion-marmol-unitec.webp',
+    image: '/raster/bi/bi-wpc-office-lobby.webp',
     match: (p) =>
       p.collection === 'INTERIOR' &&
       (p.category === 'PAREDES' || p.category === 'CIELO RASO PVC' || p.category === 'ILUMINACION'),
@@ -67,7 +67,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Láminas',
     title_en: 'Sheets',
-    image: '/raster/blog/lamina-marmol-pvc-portada-unitec.webp',
+    image: '/raster/bi/bi-marble-feature-wall.webp',
     match: (p) => p.collection === 'INTERIOR' && p.category === 'LAMINAS',
   },
   {
@@ -75,7 +75,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Paneles WPC',
     title_en: 'WPC Panels',
-    image: '/raster/blog/panel-wpc-interior-portada-unitec.webp',
+    image: '/raster/bi/bi-wpc-fluted-interior.webp',
     match: (p) =>
       p.collection === 'INTERIOR' &&
       (p.category === 'PANELES WPC Y ANGULOS' || p.category === 'LISTONES'),
@@ -85,7 +85,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Pisos',
     title_en: 'Flooring',
-    image: '/raster/blog/inteligencia-artificial-remodelacion-antes-despues-unitec.webp',
+    image: '/raster/bi/bi-marble-hospitality.webp',
     match: (p) => p.collection === 'INTERIOR' && p.category === 'PISOS',
   },
   {
@@ -145,7 +145,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Exterior',
     title_es: 'Pisos deck',
     title_en: 'Decking',
-    image: '/raster/exterior.webp',
+    image: '/raster/bi/bi-wpc-outdoor-deck.webp',
     match: (p) => p.subcategory === 'PISOS DECK',
   },
   {

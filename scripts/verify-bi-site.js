@@ -93,10 +93,9 @@ if (!objMatch) {
   }
 }
 
-// 4. Verify critical local public assets exist on disk
+// 4. Verify critical local public assets exist on disk and ZERO UNITEC image paths remain
 const requiredAssets = [
   'public/logo.png',
-  'public/unitec-logo.png',
   'public/videos/hero-video.mp4',
   'public/catalogs/catalogo-building-latam-es.pdf',
   'public/catalogs/product-catalog-usa-en.pdf',
@@ -105,22 +104,32 @@ const requiredAssets = [
   'public/raster/containers.webp',
   'public/raster/product.jpg',
   'public/raster/top.jpg',
-  'public/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp',
-  'public/raster/blog/inteligencia-artificial-remodelacion-antes-despues-unitec.webp',
-  'public/raster/blog/inteligencia-artificial-remodelacion-app-building-innovation.webp',
-  'public/raster/blog/asistente-virtual-ia-chatbot-unitec.webp',
-  'public/raster/blog/lamina-marmol-pvc-portada-unitec.webp',
-  'public/raster/blog/lamina-marmol-pvc-bano-ducha-unitec.webp',
-  'public/raster/blog/lamina-marmol-pvc-restaurante-recepcion-unitec.webp',
-  'public/raster/blog/lamina-marmol-pvc-vs-marmol-real-unitec.webp',
-  'public/raster/blog/panel-wpc-interior-portada-unitec.webp',
-  'public/raster/blog/panel-wpc-interior-cielo-raso-unitec.webp',
-  'public/raster/blog/panel-wpc-interior-instalacion-unitec.webp',
-  'public/raster/blog/panel-wpc-interior-recepcion-marmol-unitec.webp',
+  'public/raster/bi/bi-marble-feature-wall.webp',
+  'public/raster/bi/bi-wpc-fluted-interior.webp',
+  'public/raster/bi/bi-building-ai-visualizer.webp',
+  'public/raster/bi/bi-wpc-outdoor-deck.webp',
+  'public/raster/bi/bi-marble-bathroom.webp',
+  'public/raster/bi/bi-marble-hospitality.webp',
+  'public/raster/bi/bi-wpc-living-ceiling.webp',
+  'public/raster/bi/bi-wpc-office-lobby.webp',
 ];
 const missingAssets = requiredAssets.filter((rel) => !fs.existsSync(path.join(ROOT, rel)));
 if (missingAssets.length) fail(`Missing local assets: ${missingAssets.join(', ')}`);
 else pass(`All ${requiredAssets.length} required local media/PDF assets verified on disk`);
+
+const unitecImgLeaks = [];
+for (const f of walk(path.join(ROOT, 'components'), ['.js', '.jsx']).concat([
+  path.join(ROOT, 'static_data', 'blogs_es.json'),
+  path.join(ROOT, 'utils', 'catalogHelpers.js'),
+  path.join(ROOT, 'utils', 'i18n', 'biDictionary.js'),
+])) {
+  const txt = fs.readFileSync(f, 'utf8');
+  if (/unitec-logo\.png|-unitec\.webp/i.test(txt)) {
+    unitecImgLeaks.push(path.relative(ROOT, f));
+  }
+}
+if (unitecImgLeaks.length) fail(`UNITEC image references found in: ${unitecImgLeaks.join(', ')}`);
+else pass('Zero UNITEC logo/image references in Building Innovation components & blog data');
 
 if (failures > 0) {
   console.error(`\nVerification FAILED with ${failures} issue(s).`);

@@ -7,8 +7,14 @@
   "public_email": "comercial.buildinginnovation@gmail.com",
   "contact_form_recipients": [
     "comercial.buildinginnovation@gmail.com",
-    "lidermercadeo@espaciosimportados.com.co"
+    "lidermarketingonline@espaciosimportados.com.co"
   ],
+  "apps": {
+    "web_app_url": "https://buildingapp.us/",
+    "apple_app_store_url": "https://apps.apple.com/us/app/building-innovation-ai/id6814202053",
+    "google_play_url": "https://buildingapp.us/",
+    "google_play_status": "coming_soon"
+  },
   "lead_tag": "Web - Building Innovation",
   "primary_phone": "+1 (786) 968-5783",
   "primary_phone_href": "tel:+17869685783",

@@ -6,16 +6,25 @@ import { getBiDictionary } from "./i18n/biDictionary";
 
 const LanguageContext = createContext();
 
-export function LanguageProvider({ children, initialLang = "es" }) {
-  const [language, setLanguage] = useState(initialLang === "en" ? "en" : "es");
+export function LanguageProvider({ children, initialLang = "en" }) {
+  const [language, setLanguage] = useState(initialLang === "es" ? "es" : "en");
 
   useEffect(() => {
-    const savedLang = localStorage.getItem("app-language");
-    if (savedLang && (savedLang === "en" || savedLang === "es")) {
-      setLanguage(savedLang);
-      document.documentElement.lang = savedLang;
+    const path = typeof window !== "undefined" ? window.location.pathname : "";
+    if (path === "/es" || path.startsWith("/es/")) {
+      setLanguage("es");
+      document.documentElement.lang = "es";
+      return;
     }
-  }, []);
+    if (path === "/en" || path.startsWith("/en/")) {
+      setLanguage("en");
+      document.documentElement.lang = "en";
+      return;
+    }
+    const resolved = initialLang === "es" ? "es" : "en";
+    setLanguage(resolved);
+    document.documentElement.lang = resolved;
+  }, [initialLang]);
 
   const switchLanguage = (lang) => {
     if (lang === "en" || lang === "es") {

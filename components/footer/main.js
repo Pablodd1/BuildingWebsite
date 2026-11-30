@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Facebook, Instagram, MapPin, Phone, Mail, ArrowUpRight } from 'lucide-react';
+import { Facebook, Instagram, MapPin, Phone, Mail, ArrowUpRight, Globe, Smartphone } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings } from '../../utils/siteSettings';
 
@@ -14,12 +14,13 @@ const TikTokIcon = ({ className = 'w-4 h-4' }) => (
 
 export default function Footer() {
   const { bi } = useLanguage();
+  const apps = siteSettings.apps || {};
 
   return (
     <footer className="bg-[#101f29] text-white pt-16 pb-10">
       <div className="bi-wrap">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr] gap-10 pb-12 border-b border-white/15">
-          {/* Column 1: Brand + Tagline */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.9fr_1fr_1.45fr] gap-10 pb-12 border-b border-white/15">
+          {/* Column 1: Brand + Tagline + Building AI App Links */}
           <div>
             <Link href="/" className="inline-flex items-center gap-3 mb-4">
               <Image
@@ -41,6 +42,35 @@ export default function Footer() {
             <p className="text-[#d4dce1] font-semibold text-base">
               {bi.footer.tagline}
             </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a
+                href={apps.web_app_url || 'https://buildingapp.us/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#d68a50] text-xs font-bold text-white transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>buildingapp.us</span>
+              </a>
+              <a
+                href={apps.apple_app_store_url || 'https://apps.apple.com/us/app/building-innovation-ai/id6814202053'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#d68a50] text-xs font-bold text-white transition-colors"
+              >
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>{bi.common.appStore}</span>
+              </a>
+              <a
+                href={apps.google_play_url || 'https://buildingapp.us/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#d68a50] text-xs font-bold text-white transition-colors"
+              >
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>{bi.common.googlePlay}</span>
+              </a>
+            </div>
           </div>
 
           {/* Column 2: 4 Core Pages */}
@@ -89,9 +119,20 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/unidades/building-tech" className="hover:text-white transition-colors">
+                <Link href="/unidades/building-ai" className="hover:text-white transition-colors">
                   {bi.nav.techCardTitle}
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={apps.web_app_url || 'https://buildingapp.us/'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors inline-flex items-center gap-1"
+                >
+                  <span>buildingapp.us</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#d68a50]" />
+                </a>
               </li>
             </ul>
           </div>

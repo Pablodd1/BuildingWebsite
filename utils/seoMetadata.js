@@ -16,7 +16,7 @@ export async function getRequestLocale() {
   } catch {
     // Static generation fallback
   }
-  return 'es';
+  return 'en';
 }
 
 export async function buildPageMetadata({
@@ -30,7 +30,7 @@ export async function buildPageMetadata({
   noindex = false,
 }) {
   const locale = await getRequestLocale();
-  const isEn = locale === 'en';
+  const isEn = locale !== 'es';
 
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   const normalizedPath = cleanPath === '/' ? '/' : `${cleanPath.replace(/\/+$/, '')}/`;
@@ -51,7 +51,7 @@ export async function buildPageMetadata({
 
   const esUrl = `${BASE_URL}/es${normalizedPath === '/' ? '/' : normalizedPath}`;
   const enUrl = `${BASE_URL}/en${normalizedPath === '/' ? '/' : normalizedPath}`;
-  const canonicalUrl = isEn ? enUrl : `${BASE_URL}${normalizedPath}`;
+  const canonicalUrl = isEn ? `${BASE_URL}${normalizedPath}` : esUrl;
   const imageUrl = image.startsWith('http') ? image : `${BASE_URL}${image}`;
 
   return {
@@ -60,9 +60,9 @@ export async function buildPageMetadata({
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        es: esUrl,
         en: enUrl,
-        'x-default': esUrl,
+        es: esUrl,
+        'x-default': enUrl,
       },
     },
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },

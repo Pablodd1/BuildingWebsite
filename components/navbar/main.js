@@ -138,27 +138,35 @@ export default function NavBar() {
                     </Link>
                   </div>
 
-                  {/* Card 2: Building Tech */}
-                  <Link
-                    href="/unidades/building-tech"
-                    className="rounded-[14px] bg-[#f4f1eb]/75 hover:bg-[#f4f1eb] p-3 transition-colors flex flex-col group border border-transparent hover:border-[#d68a50]/40"
-                  >
-                    <div className="relative h-24 w-full rounded-[10px] overflow-hidden mb-2.5 bg-[#142d3d]">
-                      <Image
-                        src="/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp"
-                        alt={bi.nav.techCardTitle}
-                        fill
-                        sizes="210px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <span className="block font-heading font-extrabold text-[15px] text-[#17242e] group-hover:text-[#d68a50]">
-                      {bi.nav.techCardTitle}
-                    </span>
-                    <span className="block text-[12px] text-[#66737c] leading-snug mt-0.5 font-normal">
-                      {bi.nav.techCardDesc}
-                    </span>
-                  </Link>
+                  {/* Card 2: Building AI */}
+                  <div className="rounded-[14px] bg-[#f4f1eb]/75 hover:bg-[#f4f1eb] p-3 transition-colors flex flex-col justify-between border border-transparent hover:border-[#d68a50]/40">
+                    <Link href="/unidades/building-ai" className="block group">
+                      <div className="relative h-24 w-full rounded-[10px] overflow-hidden mb-2.5 bg-[#142d3d]">
+                        <Image
+                          src="/raster/bi/bi-building-ai-visualizer.webp"
+                          alt={bi.nav.techCardTitle}
+                          fill
+                          sizes="210px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <span className="block font-heading font-extrabold text-[15px] text-[#17242e] group-hover:text-[#d68a50]">
+                        {bi.nav.techCardTitle}
+                      </span>
+                      <span className="block text-[12px] text-[#66737c] leading-snug mt-0.5 font-normal">
+                        {bi.nav.techCardDesc}
+                      </span>
+                    </Link>
+                    <a
+                      href="https://buildingapp.us/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-bold text-[#245b77] hover:text-[#d68a50] transition-colors pt-2 border-t border-black/10"
+                    >
+                      <span>{bi.nav.techAppLink}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             )}
@@ -275,9 +283,18 @@ export default function NavBar() {
               <Link href="/catalogo" className="text-[#245b77] font-bold" onClick={() => setMobileOpen(false)}>
                 → {bi.nav.biCatalogLink}
               </Link>
-              <Link href="/unidades/building-tech" onClick={() => setMobileOpen(false)}>
+              <Link href="/unidades/building-ai" onClick={() => setMobileOpen(false)}>
                 {bi.nav.techCardTitle}
               </Link>
+              <a
+                href="https://buildingapp.us/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#245b77] font-bold"
+                onClick={() => setMobileOpen(false)}
+              >
+                → {bi.nav.techAppLink}
+              </a>
             </div>
             <Link href="/blog" className="py-1" onClick={() => setMobileOpen(false)}>
               {bi.nav.blog}

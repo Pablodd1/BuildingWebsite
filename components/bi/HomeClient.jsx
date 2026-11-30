@@ -5,16 +5,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
   Bot,
   CheckCircle2,
   Clock,
   Cpu,
+  Globe,
   Layers,
   Mail,
   MessageCircle,
   Phone,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Users,
 } from 'lucide-react';
@@ -70,17 +73,18 @@ export default function HomeClient({ blogs = [] }) {
   const h = bi.home;
   const recentBlogs = blogs.slice(0, 3);
   const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
+  const apps = siteSettings.apps || {};
 
   return (
     <main className="w-full">
       {/* 1. Banner Principal (Video Loop) */}
-      <section className="relative min-h-[600px] lg:min-h-[650px] flex items-center text-white overflow-hidden bg-[#142d3d]">
+      <section className="relative min-h-[640px] lg:min-h-[690px] flex items-center text-white overflow-hidden bg-[#142d3d]">
         <video
           autoPlay
           muted
           loop
           playsInline
-          poster="/raster/interior.webp"
+          poster="/raster/bi/bi-marble-feature-wall.webp"
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
@@ -89,25 +93,27 @@ export default function HomeClient({ blogs = [] }) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, rgba(16,31,41,0.9) 0%, rgba(20,45,61,0.72) 55%, rgba(20,45,61,0.42) 100%)',
+              'linear-gradient(100deg, rgba(16,31,41,0.93) 0%, rgba(20,45,61,0.78) 56%, rgba(20,45,61,0.46) 100%)',
           }}
         />
+        <div className="absolute inset-0 bi-arch-grid opacity-40 pointer-events-none" />
 
         <div className="bi-wrap relative z-10 py-20">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] uppercase tracking-[0.18em] font-bold text-[#d68a50] mb-5">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bi-glass-pill text-[11px] uppercase tracking-[0.2em] font-bold text-[#e7a570] mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#d68a50]" />
               {h.hero.eyebrow}
             </span>
-            <h1 className="font-heading font-extrabold text-[40px] sm:text-[54px] lg:text-[68px] leading-[1.03] text-white">
+            <h1 className="font-heading font-extrabold text-[42px] sm:text-[56px] lg:text-[70px] leading-[1.02] text-white tracking-[-0.035em]">
               {h.hero.title}
             </h1>
             <p className="text-[#e3e8eb] text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl">
               {h.hero.subtitle}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3.5">
+            <div className="mt-9 flex flex-wrap gap-3.5">
               <Link
                 href="/unidades"
-                className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb]"
+                className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb] shadow-lg"
               >
                 <span>{h.hero.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -116,15 +122,25 @@ export default function HomeClient({ blogs = [] }) {
                 href={advisorWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+                className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white shadow-lg"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{h.hero.ctaSecondary}</span>
               </a>
+              <a
+                href={apps.web_app_url || 'https://buildingapp.us/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bi-pill-btn bi-glass-pill text-white hover:bg-white/20"
+              >
+                <Globe className="w-4 h-4 text-[#e7a570]" />
+                <span>buildingapp.us</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
 
-          <div className="hidden lg:flex items-center gap-3 absolute right-6 bottom-8 bg-[#101f29]/80 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-full text-xs font-semibold text-[#e3e8eb]">
+          <div className="hidden lg:flex items-center gap-3 absolute right-6 bottom-8 bg-[#101f29]/85 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-full text-xs font-semibold text-[#e3e8eb]">
             <Award className="w-4 h-4 text-[#d68a50]" />
             <span>{h.hero.badge}</span>
           </div>
@@ -132,17 +148,17 @@ export default function HomeClient({ blogs = [] }) {
       </section>
 
       {/* 2. Quiénes Somos + 3. Cifras */}
-      <section className="py-20 bg-white">
+      <section className="py-22 bg-white">
         <div className="bi-wrap">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="bi-eyebrow">{h.about.eyebrow}</p>
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.12] text-[#17242e]">
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.1] text-[#17242e]">
                 {h.about.title}
               </h2>
               <p className="text-[#66737c] text-base leading-relaxed">{h.about.p1}</p>
               <p className="text-[#66737c] text-base leading-relaxed">{h.about.p2}</p>
-              <p className="text-[#17242e] font-semibold text-base leading-relaxed">
+              <p className="text-[#17242e] font-semibold text-base leading-relaxed border-l-2 border-[#d68a50] pl-4">
                 {h.about.p3}
               </p>
               <div className="pt-2">
@@ -156,33 +172,33 @@ export default function HomeClient({ blogs = [] }) {
               </div>
             </div>
 
-            {/* Dual visual balancing materials + AI */}
+            {/* Dual editorial visuals: Clean Materials + Clean Building AI */}
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div className="relative h-72 sm:h-80 rounded-[22px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.09)]">
+              <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] group">
                 <Image
-                  src="/raster/blog/lamina-marmol-pvc-portada-unitec.webp"
-                  alt="Building Innovation"
+                  src="/raster/bi/bi-marble-feature-wall.webp"
+                  alt="Building Innovation — Architectural Finishes"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 to-transparent p-4">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 via-[#101f29]/40 to-transparent p-5">
                   <span className="text-xs font-bold text-white uppercase tracking-wider">
                     Building Innovation
                   </span>
                 </div>
               </div>
-              <div className="relative h-72 sm:h-80 rounded-[22px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.09)] mt-6">
+              <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] mt-7 group">
                 <Image
-                  src="/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp"
-                  alt="Building IA"
+                  src="/raster/bi/bi-building-ai-visualizer.webp"
+                  alt="Building AI — Room Visualizer & Commerce Tools"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 to-transparent p-4">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 via-[#101f29]/40 to-transparent p-5">
                   <span className="text-xs font-bold text-white uppercase tracking-wider">
-                    Building IA
+                    Building AI
                   </span>
                 </div>
               </div>
@@ -190,16 +206,17 @@ export default function HomeClient({ blogs = [] }) {
           </div>
 
           {/* 3. Cifras (Contadores Animados) */}
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-5">
             {h.stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="rounded-[20px] bg-[#f4f1eb] border border-[#e5e7e5] p-7 text-center"
+                className="rounded-[22px] bg-[#f4f1eb] border border-[#e5e7e5] p-8 text-center relative overflow-hidden"
               >
-                <strong className="font-heading font-extrabold text-4xl sm:text-[42px] text-[#142d3d] block leading-none">
+                <div className="w-10 h-1 bg-[#d68a50] rounded-full mx-auto mb-4" />
+                <strong className="font-heading font-extrabold text-4xl sm:text-[46px] text-[#142d3d] block leading-none">
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 </strong>
-                <span className="block text-sm font-semibold text-[#66737c] mt-2">
+                <span className="block text-sm font-semibold text-[#66737c] mt-2.5">
                   {stat.label}
                 </span>
               </div>
@@ -209,7 +226,7 @@ export default function HomeClient({ blogs = [] }) {
       </section>
 
       {/* 4. Nuestras Unidades de Negocio (Equilibrio 50/50) */}
-      <section className="py-20 bg-[#f4f1eb]">
+      <section className="py-22 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <div className="mb-10">
             <p className="bi-eyebrow">{h.units.eyebrow}</p>
@@ -218,30 +235,30 @@ export default function HomeClient({ blogs = [] }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
             {/* Card Building Innovation */}
-            <article className="bi-card p-6 sm:p-8 flex flex-col justify-between">
+            <article className="bi-card p-6 sm:p-8 flex flex-col justify-between group">
               <div>
-                <div className="relative h-60 w-full rounded-[16px] overflow-hidden mb-6 bg-[#142d3d]">
+                <div className="relative h-64 w-full rounded-[18px] overflow-hidden mb-6 bg-[#142d3d]">
                   <Image
-                    src="/raster/interior.webp"
+                    src="/raster/bi/bi-wpc-fluted-interior.webp"
                     alt={h.units.bi.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-[#142d3d] text-[11px] font-bold uppercase tracking-wider">
+                  <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/95 text-[#142d3d] text-[11px] font-bold uppercase tracking-wider shadow-sm">
                     {h.units.bi.tag}
                   </span>
                 </div>
-                <h3 className="font-heading font-extrabold text-2xl text-[#17242e]">
+                <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e]">
                   {h.units.bi.title}
                 </h3>
                 <p className="text-[#66737c] text-sm sm:text-base leading-relaxed mt-3">
                   {h.units.bi.desc}
                 </p>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   href="/unidades/building-innovation"
                   className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white"
@@ -251,45 +268,102 @@ export default function HomeClient({ blogs = [] }) {
                 </Link>
                 <Link
                   href="/catalogo"
-                  className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-white"
+                  className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]"
                 >
                   <span>{h.units.bi.secondary}</span>
                 </Link>
               </div>
             </article>
 
-            {/* Card Building IA */}
-            <article className="bi-card p-6 sm:p-8 flex flex-col justify-between">
+            {/* Card Building AI */}
+            <article className="bi-card p-6 sm:p-8 flex flex-col justify-between group">
               <div>
-                <div className="relative h-60 w-full rounded-[16px] overflow-hidden mb-6 bg-[#142d3d]">
+                <div className="relative h-64 w-full rounded-[18px] overflow-hidden mb-6 bg-[#142d3d]">
                   <Image
-                    src="/raster/blog/inteligencia-artificial-remodelacion-app-building-innovation.webp"
+                    src="/raster/bi/bi-building-ai-visualizer.webp"
                     alt={h.units.tech.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#142d3d]/90 text-white text-[11px] font-bold uppercase tracking-wider">
+                  <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#142d3d]/90 text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
                     {h.units.tech.tag}
                   </span>
                 </div>
-                <h3 className="font-heading font-extrabold text-2xl text-[#17242e]">
+                <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e]">
                   {h.units.tech.title}
                 </h3>
                 <p className="text-[#66737c] text-sm sm:text-base leading-relaxed mt-3">
                   {h.units.tech.desc}
                 </p>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <Link
-                  href="/unidades/building-tech"
+                  href="/unidades/building-ai"
                   className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white"
                 >
                   <span>{h.units.tech.cta}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+                <a
+                  href={apps.web_app_url || 'https://buildingapp.us/'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]"
+                >
+                  <Globe className="w-4 h-4 text-[#d68a50]" />
+                  <span>{h.units.tech.secondary}</span>
+                </a>
               </div>
             </article>
+          </div>
+
+          {/* App Store + Google Play + Web App Quick Strip */}
+          <div className="mt-8 rounded-[22px] bg-[#142d3d] text-white p-6 sm:p-7 bi-arch-grid flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#d68a50]/20 border border-[#d68a50]/40 text-[#e7a570] flex items-center justify-center shrink-0">
+                <Smartphone className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#e7a570]">
+                  Building AI App
+                </p>
+                <p className="font-heading font-bold text-lg text-white">
+                  {isEs
+                    ? 'Visualiza acabados reales en tu espacio antes de comprar'
+                    : 'Preview real architectural finishes in your space before you buy'}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <a
+                href={apps.web_app_url || 'https://buildingapp.us/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white text-xs"
+              >
+                <Globe className="w-4 h-4" />
+                <span>buildingapp.us</span>
+              </a>
+              <a
+                href={apps.apple_app_store_url || 'https://apps.apple.com/us/app/building-innovation-ai/id6814202053'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb] text-xs"
+              >
+                <Smartphone className="w-4 h-4" />
+                <span>Apple App Store</span>
+              </a>
+              <a
+                href={apps.google_play_url || 'https://buildingapp.us/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bi-pill-btn bi-glass-pill text-white hover:bg-white/20 text-xs"
+              >
+                <Smartphone className="w-4 h-4" />
+                <span>Google Play</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -374,38 +448,35 @@ export default function HomeClient({ blogs = [] }) {
             {h.clients.title}
           </h2>
 
-          {/* Partner / Ecosystem Strip */}
+          {/* Brand & Ecosystem Strip (100% Building Innovation — zero UNITEC logos) */}
           <div className="overflow-hidden rounded-[20px] bg-white border border-[#e5e7e5] py-6 px-4 mb-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#66737c] text-center mb-4">
               {h.clients.logosLabel}
             </p>
             <div className="animate-marquee items-center gap-12">
               {[...Array(2)].flatMap((_, dup) => [
-                <div key={`unitec-${dup}`} className="flex items-center px-6 opacity-80">
-                  <Image
-                    src="/unitec-logo.png"
-                    alt="UNITEC USA Design"
-                    width={130}
-                    height={36}
-                    className="h-8 w-auto object-contain"
-                  />
-                </div>,
-                <div key={`bi-${dup}`} className="flex items-center gap-2.5 px-6 opacity-85">
+                <div key={`bi-${dup}`} className="flex items-center gap-2.5 px-6 opacity-90">
                   <Image src="/logo.png" alt="Building Innovation" width={30} height={30} className="h-7 w-auto" />
                   <span className="font-heading font-extrabold text-base text-[#142d3d] whitespace-nowrap">
                     BUILDING INNOVATION
                   </span>
                 </div>,
-                <div key={`tech-${dup}`} className="flex items-center gap-2 px-6 opacity-85">
-                  <Bot className="w-6 h-6 text-[#d68a50]" />
+                <div key={`ai-${dup}`} className="flex items-center gap-2 px-6 opacity-90">
+                  <Bot className="w-5 h-5 text-[#d68a50]" />
                   <span className="font-heading font-extrabold text-base text-[#245b77] whitespace-nowrap">
-                    BUILDING IA
+                    BUILDING AI
                   </span>
                 </div>,
-                <div key={`iso-${dup}`} className="flex items-center gap-2 px-6 opacity-75">
+                <div key={`app-${dup}`} className="flex items-center gap-2 px-6 opacity-90">
+                  <Globe className="w-5 h-5 text-[#d68a50]" />
+                  <span className="font-heading font-extrabold text-sm text-[#142d3d] whitespace-nowrap">
+                    BUILDINGAPP.US
+                  </span>
+                </div>,
+                <div key={`iso-${dup}`} className="flex items-center gap-2 px-6 opacity-80">
                   <ShieldCheck className="w-5 h-5 text-[#278d62]" />
                   <span className="font-heading font-bold text-sm text-[#17242e] whitespace-nowrap">
-                    ISO 9001 PARTNER FACTORIES
+                    ISO 9001 CERTIFIED QUALITY
                   </span>
                 </div>,
               ])}
@@ -489,7 +560,7 @@ export default function HomeClient({ blogs = [] }) {
       </section>
 
       {/* 10. Cierre de Contacto */}
-      <section className="py-16 bg-[#142d3d] text-white">
+      <section className="py-16 bg-[#142d3d] text-white bi-arch-grid">
         <div className="bi-wrap">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">

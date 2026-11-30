@@ -1,276 +1,369 @@
 [
   {
-    "id": 6,
+    "id": 1,
     "slug": "laminas-de-marmol-pvc-tendencia-diseno-interior",
     "title": "El mármol volvió: cómo las láminas de mármol PVC llevan el lujo a cualquier pared",
     "title_en": "Marble is back: how PVC marble sheets bring luxury to any wall",
     "category": "Tendencias de diseño",
     "category_en": "Design Trends",
-    "date": "2026-10-14",
+    "date": "2026-11-24",
     "author": "Building Innovation",
     "relatedLine": "laminas",
-    "image": "/raster/blog/lamina-marmol-pvc-portada-unitec.webp",
-    "excerpt": "La elegancia del mármol natural en una lámina liviana que se instala en horas, sin escombros, sin mantenimiento y con 15 a 25 años de durabilidad.",
-    "excerpt_en": "The elegance of natural marble in a lightweight sheet that installs in hours, with zero maintenance and 15 to 25 years of durability.",
-    "content": "<h2>Por qué todos quieren mármol otra vez</h2><p>Las tendencias arquitectónicas actuales priorizan tonos cálidos, texturas naturales y acabados atemporales que transmitan calma y alto valor estético sin elevar los tiempos de obra.</p><h2>Mármol natural vs. Lámina de mármol PVC</h2><p>Mientras una placa de piedra natural exige refuerzo estructural, cortes húmedos, transporte complejo y selladores periódicos, una <strong>lámina de mármol PVC</strong> es liviana, 100% impermeable, resistente al fuego y se instala en horas con adhesivo de montaje.</p><figure><img src=\"/raster/blog/lamina-marmol-pvc-vs-marmol-real-unitec.webp\" alt=\"Comparativa entre lámina de mármol PVC y mármol natural en sala moderna\" loading=\"lazy\" /><figcaption>Impacto visual equivalente al mármol natural con instalación limpia y vida útil de 15 a 25 años.</figcaption></figure><h2>Espacios ideales para láminas de mármol PVC</h2><h3>Baños y zonas húmedas</h3><p>Sin juntas porosas que acumulen humedad ni moho: ideal para muros de ducha y lavamanos.</p><figure><img src=\"/raster/blog/lamina-marmol-pvc-bano-ducha-unitec.webp\" alt=\"Baño revestido con lámina de mármol PVC impermeable\" loading=\"lazy\" /><figcaption>Aplicación continua 100% impermeable en baños contemporáneos.</figcaption></figure><h3>Recepciones, hoteles y locales comerciales</h3><p>Renueva bares, lobbies y consultorios en días sin cerrar la operación por semanas.</p><figure><img src=\"/raster/blog/lamina-marmol-pvc-restaurante-recepcion-unitec.webp\" alt=\"Recepción comercial con láminas de mármol PVC y paneles WPC\" loading=\"lazy\" /><figcaption>Combinación arquitectónica de lámina mármol PVC con listones WPC e iluminación lineal.</figcaption></figure><p>Explore todas las referencias disponibles en nuestro <a href=\"/catalogo\">catálogo de productos</a> o solicite asesoría directa en <a href=\"/contacto\">Contacto</a>.</p>",
+    "image": "/raster/bi/bi-marble-feature-wall.webp",
+    "excerpt": "La elegancia del mármol natural en una lámina liviana de 1.22 × 2.90 m que se instala en horas, sin obra húmeda ni mantenimiento.",
+    "excerpt_en": "The look of natural marble in a lightweight 48.03 in × 9.51 ft sheet that installs in hours with zero wet masonry or sealing.",
+    "content": "<h2>Acabado de mármol sin el peso ni los costos de la piedra natural</h2><p>Durante décadas, revestir un muro completo en mármol natural implicaba estructura reforzada, cortes complejos, polvo en obra y sellados periódicos. Las láminas de mármol PVC resuelven esa ecuación con formato arquitectónico completo (1.22 × 2.90 m, 3 mm de espesor, 3.54 m² por lámina) y peso liviano.</p><h2>Ventajas prácticas en obra residencial y comercial</h2><ul><li><strong>Instalación limpia en horas:</strong> Se adhiere sobre muros nivelados o revestimientos existentes con pegante de montaje y perfiles de remate.</li><li><strong>100 % impermeable:</strong> Ideal para baños, cocinas, recibidores, restaurantes y lobbies de hoteles.</li><li><strong>Cero mantenimiento:</strong> No requiere selladores ni pulido y ofrece entre 15 y 25 años de durabilidad.</li></ul><p>Antes de definir la veta, puedes previsualizar el muro directamente en tu espacio usando Building AI App en <a href=\"https://buildingapp.us/\" target=\"_blank\" rel=\"noopener noreferrer\">buildingapp.us</a>.</p>",
+    "content_en": "<h2>Natural marble aesthetics without stone weight or wet masonry</h2><p>Cladding a full feature wall in quarried stone used to mean structural reinforcement, wet saws, multi-day downtime and recurring sealing. PVC marble sheets deliver full-height architectural veining in a lightweight 48.03 in × 9.51 ft (1.22 × 2.90 m) sheet covering 38.08 sq ft (3.54 m²) at just 3 mm thickness.</p><h2>Why contractors and designers specify PVC marble sheets</h2><ul><li><strong>Hours, not days:</strong> Bonds cleanly over flat drywall, concrete or existing tile using mounting adhesive and aluminum trims.</li><li><strong>100% waterproof surface:</strong> Built for bathrooms, kitchens, retail counters, hotel lobbies and residential foyers.</li><li><strong>Zero maintenance:</strong> Never requires sealing or polishing, with 15 to 25 years of service life.</li></ul><p>Want to test different marble veining against your room lighting first? Preview finishes directly on your own wall with the Building AI App at <a href=\"https://buildingapp.us/\" target=\"_blank\" rel=\"noopener noreferrer\">buildingapp.us</a>.</p>",
     "faqs": [
       {
-        "q": "¿Las láminas de mármol PVC resisten el vapor de duchas y baños?",
-        "a": "Sí, son 100% impermeables y no requieren selladores ni impermeabilizantes adicionales."
+        "q": "¿Se pueden instalar láminas de mármol PVC en duchas y baños?",
+        "a": "Sí. Son 100 % impermeables y resisten humedad, vapor y limpieza cotidiana sellando correctamente las juntas y perfiles."
       },
       {
-        "q": "¿Cuál es su durabilidad estimada?",
-        "a": "Tienen una durabilidad estimada de 15 a 25 años en aplicaciones interiores con mantenimiento mínimo (limpieza con paño húmedo y jabón neutro)."
-      }
-    ],
-    "content_en": "<h2>The luxury marble look, without heavy stone work</h2><p>Natural marble has always defined timeless luxury, yet its weight, fragility, sealing requirements and installation cost kept it out of many projects. PVC marble sheets bring that exact high-gloss or matte veining in a lightweight architectural format (48.03 in × 9.51 ft · 0.118 in thickness · 38.08 sq ft per sheet).</p><h2>Why designers and homeowners choose PVC marble sheets</h2><ul><li><strong>Fast installation:</strong> Bonded directly over clean walls in hours with zero demolition dust.</li><li><strong>100% waterproof:</strong> Ideal for bathrooms, kitchens, lobbies, restaurants and bedrooms.</li><li><strong>Zero maintenance:</strong> Never needs sealing, polishing or varnish, with 15–25 years of durability.</li></ul><p>With Building IA App you can snap a photo of your wall and preview your favorite marble finish in seconds before ordering.</p>",
-    "faqs_en": [
-      {
-        "q": "Can PVC marble sheets be installed in bathrooms and wet areas?",
-        "a": "Yes. They are 100% waterproof and resist moisture, steam and everyday cleaning without sealing."
-      },
-      {
-        "q": "What is the standard sheet size?",
-        "a": "Each sheet measures 48.03 in × 9.51 ft (1.22 × 2.90 m) with 3 mm (0.118 in) thickness, covering 38.08 sq ft (3.54 m²)."
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "slug": "inteligencia-artificial-construccion-remodelacion",
-    "title": "Mira tu remodelación antes de empezar: así está cambiando la IA los proyectos del hogar",
-    "title_en": "See your remodel before you start: how AI is changing home projects",
-    "category": "Avances Building Tech",
-    "category_en": "Building Tech Updates",
-    "date": "2026-10-22",
-    "author": "Building Tech",
-    "relatedLine": "laminas",
-    "image": "/raster/blog/inteligencia-artificial-construccion-remodelacion-portada-unitec.webp",
-    "excerpt": "Toma una foto de tu espacio, elige un acabado y míralo instalado en segundos con estimado de cantidad, desperdicio y costo gracias a Building App.",
-    "excerpt_en": "Snap a photo of your space, pick a finish and see it installed in seconds with an estimate of quantity, waste and cost powered by Building App.",
-    "content": "<h2>La IA dejó de ser una promesa para el sector constructor</h2><p>Durante años, remodelar o especificar acabados fue una apuesta: se elegía un material en un catálogo y solo al final de la obra se confirmaba cómo lucía en el espacio. Hoy la inteligencia artificial cambia ese orden por completo.</p><p>Según estudios recientes del sector en Estados Unidos y Latinoamérica, más de la mitad de las constructoras y estudios de diseño ya incorporan herramientas de IA en planeación visual y atención comercial. El reto real está en usar herramientas conectadas con productos y dimensiones reales.</p><figure><img src=\"/raster/blog/inteligencia-artificial-remodelacion-antes-despues-unitec.webp\" alt=\"Pared de sala antes y después de proyectar un panel con Building IA App\" loading=\"lazy\" /><figcaption>Visualiza, personaliza y cotiza antes de construir: proyección realista con Building IA App y el respaldo técnico de Building Innovation.</figcaption></figure><h2>Building IA App: su espacio en pantalla antes de iniciar obra</h2><p>Nacida dentro de <strong>Building Tech</strong> —la unidad tecnológica de Building Innovation y UNITEC USA Design—, <strong>Building IA App</strong> permite tomar una foto de cualquier ambiente y proyectar nuestros acabados reales de PVC, WPC y SPC en segundos.</p><figure><img src=\"/raster/blog/inteligencia-artificial-remodelacion-app-building-innovation.webp\" alt=\"Pantalla de selección de materiales de Building IA App\" loading=\"lazy\" /><figcaption>Building IA App: explora materiales reales, visualiza en tu muro y calcula cantidades y desperdicio estimado.</figcaption></figure><ul><li>Descargue la aplicación y cree su usuario.</li><li>Explore las colecciones de materiales reales de Building Innovation.</li><li>Tome una fotografía de la pared o piso que desea renovar.</li><li>Visualice el material aplicado y obtenga una estimación de cantidad y desperdicio.</li></ul><h2>Asistente virtual con IA 24/7: respuestas al instante</h2><p>Complementando la app, nuestro <a href=\"/unidades/building-tech\">asistente virtual con IA</a> atiende consultas técnicas, medidas y recomendaciones en tiempo real desde cualquier página del sitio web, conectando oportunidades calificadas directamente con asesores humanos.</p><figure><img src=\"/raster/blog/asistente-virtual-ia-chatbot-unitec.webp\" alt=\"Conversación con el asistente virtual con IA de Building Tech\" loading=\"lazy\" /><figcaption>Atención inmediata 24/7 para distribuidores, arquitectos, constructores y clientes finales en 10 países.</figcaption></figure><p>¿Quiere implementar esta tecnología en su propia empresa de retail o distribución mayorista? Conozca más en <a href=\"/unidades/building-tech\">Building Tech</a> o <a href=\"/contacto\">agende una demo personalizada</a>.</p>",
-    "faqs": [
-      {
-        "q": "¿Qué es Building IA App?",
-        "a": "Es la aplicación móvil desarrollada por Building Tech que proyecta materiales reales de acabado sobre fotografías del espacio del usuario y estima cantidades y desperdicio aproximado."
-      },
-      {
-        "q": "¿El asistente virtual con IA también está disponible para otras empresas?",
-        "a": "Sí. Building Tech ofrece asistentes virtuales con IA, apps y desarrollos a la medida para compañías de retail, comercio y distribución mayorista."
-      },
-      {
-        "q": "¿Cómo puedo probar el asistente ahora mismo?",
-        "a": "Puede hacer clic en el botón Asistente IA en la esquina inferior derecha de esta página o visitar la sección Building Tech."
-      }
-    ],
-    "content_en": "<h2>Seeing the finish before spending a dollar</h2><p>For years, remodeling meant guessing from a tiny sample and hoping the finished wall matched expectations. Artificial intelligence flips that process: now homeowners, architects and designers see realistic previews on a photo of their actual room in seconds.</p><h2>How Building App works</h2><ol><li>Download the app and create an account.</li><li>Explore more than 500 architectural materials across 14 collections.</li><li>Take a photo of your wall, floor or facade.</li><li>See the finish installed in real time, plus an estimate of material quantity, waste and approximate cost.</li></ol><p>Combined with our 24/7 AI Virtual Assistant, buyers go from inspiration to a ready-to-close quote without waiting.</p>",
-    "faqs_en": [
-      {
-        "q": "Who is Building App built for?",
-        "a": "Homeowners, architects, designers and sales teams who want realistic previews and instant material estimates before buying."
-      },
-      {
-        "q": "Does it also calculate material quantities?",
-        "a": "Yes. It estimates the quantity needed, waste allowance and approximate budget in seconds."
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "slug": "building-innovation-lanza-building-tech",
-    "title": "Building Innovation lanza Building Tech",
-    "title_en": "Building Innovation launches Building Tech",
-    "category": "Noticias",
-    "category_en": "News",
-    "date": "2026-11-02",
-    "author": "Building Innovation",
-    "relatedLine": "paneles-wpc",
-    "image": "/raster/blog/asistente-virtual-ia-chatbot-unitec.webp",
-    "excerpt": "Presentamos nuestra unidad de inteligencia artificial: asistentes virtuales 24/7, aplicaciones móviles y software a la medida nacidos y probados en nuestra propia operación.",
-    "excerpt_en": "Introducing our AI business unit: 24/7 virtual assistants, mobile apps and custom software built and proven inside our own operation first.",
-    "content": "<h2>Tecnología que nació resolviendo retos reales en 10 países</h2><p>En Building Innovation gestionamos más de 500 referencias constructivas en 10 países de las Américas desde nuestra sede en Doral, Miami. En el día a día enfrentamos los mismos retos de cualquier empresa comercial: clientes pidiendo información fuera de horario, equipos comerciales respondiendo preguntas repetidas y compradores que querían ver el acabado instalado antes de invertir.</p><h2>Tres formas de vender más con IA</h2><ul><li><strong>Asistentes virtuales con IA 24/7:</strong> Expertos en tu portafolio que responden en segundos, orientan al comprador y conectan clientes listos para cerrar con un asesor humano.</li><li><strong>Aplicaciones móviles como Building IA App:</strong> Montajes realistas en tiempo real sobre la foto del espacio del cliente con cálculo de cantidad, desperdicio y costo.</li><li><strong>Desarrollos a la medida:</strong> Software diseñado según la forma en que vende cada negocio retail, comercial o mayorista.</li></ul><p>Hoy estas herramientas operan todos los días en UNITEC USA Design y Building Innovation, y están listas para impulsar las ventas de tu empresa.</p>",
-    "content_en": "<h2>Technology born inside a 10-country commercial operation</h2><p>At Building Innovation, we manage more than 500 building material products across 10 countries from our headquarters in Doral, Miami. Every day we faced the same challenges as any growing business: customers asking questions at midnight, teams overloaded with repeat inquiries and buyers wanting to see the finish in their space before investing.</p><h2>Three ways to sell more with AI</h2><ul><li><strong>24/7 AI Virtual Assistants:</strong> Portfolio experts on your website that answer in seconds, guide buyers and connect ready-to-buy leads with your sales advisors.</li><li><strong>Mobile Apps like Building IA App:</strong> Real-time product previews on a photo of the customer’s space with quantity, waste and cost estimates.</li><li><strong>Custom Development:</strong> Tailored AI software built around the exact way your retail, commercial or wholesale company sells.</li></ul><p>Proven every day at UNITEC USA Design and Building Innovation, Building Tech is now available to help your business sell while you sleep.</p>",
-    "faqs": [
-      {
-        "q": "¿Para qué tipo de empresas está pensado Building Tech?",
-        "a": "Para empresas de retail, comercio, venta mayorista y construcción cuyos clientes necesitan respuestas rápidas y visualizar antes de comprar."
-      },
-      {
-        "q": "¿Puedo agendar una demostración con mis propios productos?",
-        "a": "Sí. Agenda una demo gratis con nuestro equipo y te mostramos cómo funciona adaptado a tu catálogo."
+        "q": "¿Cuántos metros cuadrados cubre cada lámina?",
+        "a": "La medida estándar de 1.22 × 2.90 m cubre 3.54 m² (38.08 sq ft) por lámina."
       }
     ],
     "faqs_en": [
       {
-        "q": "Which industries is Building Tech built for?",
-        "a": "Retail, commercial, wholesale and construction businesses whose customers need fast answers and want to see products before buying."
+        "q": "Can PVC marble sheets be installed inside bathrooms and wet zones?",
+        "a": "Yes. They are 100% waterproof and handle steam and daily cleaning when joints and trims are properly sealed."
       },
       {
-        "q": "Can I book a demo using my own product catalog?",
-        "a": "Yes. Book a free demo and we will show you how our AI assistant and visual tools work with your products."
+        "q": "How much wall area does one sheet cover?",
+        "a": "A standard 48.03 in × 9.51 ft (1.22 × 2.90 m) sheet covers 38.08 sq ft (3.54 m²)."
       }
     ]
   },
   {
     "id": 2,
-    "slug": "wpc-espacios-exteriores-guia",
-    "title": "Deck WPC vs. madera: lo que debes saber",
-    "title_en": "WPC decking vs. wood: what you need to know",
-    "category": "Guías de producto",
-    "category_en": "Product Guides",
-    "date": "2026-08-29",
+    "slug": "building-innovation-lanza-building-ai",
+    "title": "Building Innovation lanza Building AI en Web y Apple App Store",
+    "title_en": "Building Innovation launches Building AI on Web and Apple App Store",
+    "category": "Noticias",
+    "category_en": "News",
+    "date": "2026-11-20",
     "author": "Building Innovation",
-    "relatedLine": "pisos-deck",
-    "image": "/raster/exterior.webp",
-    "excerpt": "Compara durabilidad, mantenimiento, resistencia al agua y costo a largo plazo entre pisos deck WPC y la madera tradicional para terrazas y piscinas.",
-    "excerpt_en": "Compare durability, maintenance, water resistance and long-term cost between WPC decking and traditional wood for terraces and pool decks.",
-    "content": "<h2>Desempeño exterior sin el desgaste de la madera tratada</h2><p>El WPC de exterior combina fibra vegetal y polímeros estabilizados contra radiación solar, humedad y cambios térmicos.</p><h3>Seguridad en terrazas y piscinas</h3><p>Los pisos deck WPC de Building Innovation son antideslizantes, no se astillan al caminar descalzo y evitan el lijado y sellado anual que exige la madera natural.</p><h3>Fachadas ventiladas con listones WPC exterior</h3><p>Ideales para proyectos comerciales, hoteles y viviendas contemporáneas que buscan volumen arquitectónico y alta resistencia a la intemperie.</p>",
+    "relatedLine": "paneles-wpc",
+    "image": "/raster/bi/bi-building-ai-visualizer.webp",
+    "excerpt": "Nuestra unidad tecnológica ya opera en buildingapp.us y Apple App Store con visualizador de acabados, cálculo de cantidades y asistente comercial 24/7.",
+    "excerpt_en": "Our commerce technology unit is now live on buildingapp.us and the Apple App Store with room finish previews, material estimators and a 24/7 sales assistant.",
+    "content": "<h2>Herramientas creadas desde la operación real</h2><p>Desde nuestra sede en Doral, Miami, atendemos más de 500 referencias constructivas en 10 países. En el trabajo diario vimos dos frenos constantes para distribuidores, arquitectos y compradores: responder consultas técnicas fuera de horario y ayudar al cliente a imaginar cómo se verá un material antes de pedirlo.</p><h2>Qué incluye el ecosistema Building AI</h2><ul><li><strong>Building AI App:</strong> Disponible en <a href=\"https://buildingapp.us/\" target=\"_blank\" rel=\"noopener noreferrer\">buildingapp.us</a> y en <a href=\"https://apps.apple.com/us/app/building-innovation-ai/id6814202053\" target=\"_blank\" rel=\"noopener noreferrer\">Apple App Store</a> (con versión Google Play en despliegue). Permite subir una foto del espacio, probar acabados reales y estimar material y desperdicio.</li><li><strong>Asistente Virtual 24/7:</strong> Responde medidas métricas e imperiales, colecciones y canaliza cotizaciones directo a un asesor humano.</li><li><strong>Desarrollos a la medida:</strong> Adaptamos esta misma arquitectura para empresas de retail, comercio y venta mayorista.</li></ul>",
+    "content_en": "<h2>Built inside a live 10-country distribution operation</h2><p>Operating from Doral, Miami with more than 500 architectural SKUs across 10 countries taught us two practical lessons: buyers want accurate product answers after hours, and homeowners and designers decide much faster when they can see a finish on their own wall first.</p><h2>What Building AI delivers today</h2><ul><li><strong>Building AI App:</strong> Live on the web at <a href=\"https://buildingapp.us/\" target=\"_blank\" rel=\"noopener noreferrer\">buildingapp.us</a> and on the <a href=\"https://apps.apple.com/us/app/building-innovation-ai/id6814202053\" target=\"_blank\" rel=\"noopener noreferrer\">Apple App Store</a> (with Google Play rollout underway). Upload a photo, preview catalog finishes and calculate quantities plus waste in seconds.</li><li><strong>24/7 Virtual Assistant:</strong> Answers metric and imperial spec questions around the clock and hands qualified quotes straight to advisors.</li><li><strong>Custom Software:</strong> We deploy this same practical commerce stack for retail, commercial and wholesale businesses.</li></ul>",
     "faqs": [
       {
-        "q": "¿El deck WPC se pudre en zonas húmedas o junto a piscinas?",
-        "a": "No, está formulado para exterior con baja absorción de humedad y alta resistencia frente a lluvia y salpicaduras de piscina."
-      }
-    ],
-    "content_en": "<h2>Warm wood aesthetics without sanding, staining or splinters</h2><p>Outdoor terraces and pool areas punish traditional timber with sun, rain, chlorine and humidity. Within months, natural wood demands sanding, sealing and staining. WPC (Wood Plastic Composite) decking combines recovered wood fibers and polymers to keep a warm architectural look for 15 to 25 years with zero maintenance.</p><h2>Key advantages of WPC decking</h2><ul><li><strong>Zero splinters or rot:</strong> Safe barefoot around pool decks and patios.</li><li><strong>100% waterproof & pest-resistant:</strong> No warping, termites or fungal decay.</li><li><strong>Fast hidden-clip installation:</strong> Clean lines and lower labor time.</li></ul>",
-    "faqs_en": [
-      {
-        "q": "Does WPC decking require annual sealing or staining?",
-        "a": "No. WPC decking needs zero painting, staining or sealing—just routine cleaning with water and mild soap."
+        "q": "¿Dónde puedo usar Building AI App hoy mismo?",
+        "a": "Directamente en cualquier navegador en buildingapp.us y en iPhone descargando Building Innovation AI desde Apple App Store."
       },
       {
-        "q": "Is WPC decking suitable around swimming pools?",
-        "a": "Yes. Its slip-resistant, splinter-free, 100% moisture-resistant surface makes it ideal for pool decks and outdoor terraces."
+        "q": "¿Otras empresas pueden implementar Building AI con su propio catálogo?",
+        "a": "Sí. Nuestro equipo configura el asistente y las herramientas visuales con tus referencias y reglas comerciales."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Where can I access Building AI App today?",
+        "a": "Directly in any browser at buildingapp.us and on iPhone by downloading Building Innovation AI on the Apple App Store."
+      },
+      {
+        "q": "Can other retail or wholesale businesses deploy Building AI for their own catalog?",
+        "a": "Yes. Book a demo with our team and we will walk through how Building AI connects to your SKU catalog and sales desk."
       }
     ]
   },
   {
     "id": 3,
-    "slug": "importar-materiales-construccion-miami-latam",
-    "title": "¿FOB o CIF? Guía simple para quienes importan por primera vez",
-    "title_en": "FOB or CIF? A simple guide for first-time importers",
+    "slug": "wpc-espacios-exteriores-guia",
+    "title": "Deck WPC vs. madera natural: mantenimiento, durabilidad y desempeño en piscina",
+    "title_en": "WPC decking vs. natural wood: real maintenance, lifespan and poolside performance",
     "category": "Guías de producto",
     "category_en": "Product Guides",
-    "date": "2026-09-18",
-    "author": "Building Innovation Logística",
-    "relatedLine": "laminas",
-    "image": "/raster/containers.webp",
-    "excerpt": "Entiende la diferencia entre comprar FOB o CIF, cómo combinar varias líneas en un mismo contenedor y qué esperar en tiempos de entrega.",
-    "excerpt_en": "Understand the difference between FOB and CIF shipping terms, how to mix product lines in one container and what to expect on delivery timelines.",
-    "content": "<h2>Consolidación de contenedores mixtos para distribuidores</h2><p>Desde nuestra operación en Doral, Miami, acompañamos a distribuidores mayoristas y constructoras en Estados Unidos, México, Centroamérica, el Caribe y Sudamérica para optimizar sus importaciones.</p><h3>Mezcla inteligente de portafolio</h3><p>Uno de los mayores beneficios de trabajar con Building Innovation es combinar láminas mármol PVC, paneles WPC, pisos SPC y cubiertas UPVC en un mismo contenedor de 20 o 40 pies, maximizando volumen sin inmovilizar capital en una sola línea.</p><h3>Términos FOB y CIF con entrega estimada de 10 semanas</h3><p>Gestionamos auditorías en origen bajo estándares ISO 9001 y te asesoramos en documentación de exportación bajo modalidad FOB o CIF hasta tu puerto de destino.</p>",
+    "date": "2026-11-16",
+    "author": "Building Innovation",
+    "relatedLine": "pisos-deck",
+    "image": "/raster/bi/bi-wpc-outdoor-deck.webp",
+    "excerpt": "Compara durabilidad, resistencia al agua, astillas y costo total a 10 años entre pisos deck WPC y la madera tradicional.",
+    "excerpt_en": "Compare lifespan, water resistance, bare-foot safety and 10-year ownership cost between composite WPC decking and traditional timber.",
+    "content": "<h2>La realidad del exterior en climas soleados y húmedos</h2><p>En terrazas, balcones y bordes de piscina, la madera natural exige lijado, sellado y aceitado cada 6 a 12 meses para evitar grietas, hongos y astillas. El deck WPC (Wood Plastic Composite) combina fibras recuperadas con polímeros de alta densidad para ofrecer la calidez visual de la madera sin ese ciclo constante de mantenimiento.</p><h2>Claves técnicas al especificar deck WPC</h2><ul><li><strong>Seguro para caminar descalzo:</strong> Superficie antideslizante que no se astilla ni se pudre.</li><li><strong>Fijación oculta con clips:</strong> Deja juntas de dilatación uniformes y un acabado arquitectónico limpio.</li><li><strong>Ahorro real a largo plazo:</strong> Aunque la inversión inicial puede ser similar a una madera dura tratada, elimina años de barnices y mano de obra.</li></ul>",
+    "content_en": "<h2>What sun, rain and pool water actually do to outdoor decks</h2><p>In coastal and sunny climates, natural wood decks demand sanding, staining and sealing every 6 to 12 months to fight splitting, warping and rot. Composite WPC decking pairs recovered wood fibers with high-density polymers to keep a warm timber aesthetic without yearly refinishing.</p><h2>Key points when specifying WPC decking</h2><ul><li><strong>Barefoot-safe poolside performance:</strong> Slip-resistant grooved profiles that never splinter or rot.</li><li><strong>Hidden-clip installation:</strong> Creates consistent expansion spacing and a clean, fastener-free surface.</li><li><strong>Lower 10-year cost:</strong> Eliminates recurring sealers, stains and annual maintenance labor.</li></ul>",
     "faqs": [
       {
-        "q": "¿Cuál es el tiempo estimado de entrega en contenedor?",
-        "a": "El tiempo estimado de entrega al puerto de destino bajo modalidades FOB o CIF es de aproximadamente 10 semanas."
+        "q": "¿El deck WPC necesita barniz o sellador cada año?",
+        "a": "No. Solo requiere limpieza periódica con agua y jabón neutro."
       },
       {
-        "q": "¿Puedo combinar varios productos en un solo contenedor?",
-        "a": "Sí, puedes mezclar colecciones de paredes, pisos, decks y cubiertas para optimizar el volumen de carga."
+        "q": "¿Sirve para bordes de piscina con agua salada o cloro?",
+        "a": "Sí. Es 100 % resistente a humedad, hongos, termitas y salpicaduras frecuentes."
       }
     ],
-    "content_en": "<h2>Importing by the container is simpler than you think</h2><p>Distributors and wholesalers across North America and Latin America lower their unit cost by importing full containers audited at the factory source. Understanding FOB and CIF helps you choose the right logistics setup from day one.</p><h2>FOB vs. CIF in plain language</h2><ul><li><strong>FOB (Free On Board):</strong> Goods are delivered inspected and loaded onto the vessel at the port of origin; you manage ocean freight and insurance with your preferred forwarder.</li><li><strong>CIF (Cost, Insurance and Freight):</strong> Your quote includes product cost, marine insurance and ocean freight all the way to your destination port.</li></ul><p>With Building Innovation, you can mix multiple product lines in a single container, with estimated delivery to the destination port in about 10 weeks and a dedicated advisor guiding every step.</p>",
     "faqs_en": [
       {
-        "q": "Can I combine different product collections in one container?",
-        "a": "Yes. We allow mixed containers so you can stock walls, WPC panels, SPC flooring, decking and accessories in a single shipment."
+        "q": "Does WPC decking need annual staining or sealing?",
+        "a": "No. Routine washing with water and mild soap is all it requires."
       },
       {
-        "q": "What is the estimated delivery time?",
-        "a": "Estimated delivery to the destination port is about 10 weeks, with source quality audits before shipping."
-      }
-    ]
-  },
-  {
-    "id": 7,
-    "slug": "paneles-wpc-interior-ideas-tendencias",
-    "title": "6 ideas con paneles WPC ranurados más allá del muro principal",
-    "title_en": "6 ideas for fluted WPC panels beyond the accent wall",
-    "category": "Tendencias de diseño",
-    "category_en": "Design Trends",
-    "date": "2026-10-08",
-    "author": "Building Innovation",
-    "relatedLine": "paneles-wpc",
-    "image": "/raster/blog/panel-wpc-interior-portada-unitec.webp",
-    "excerpt": "Cabeceros, barras comerciales, puertas ocultas, islas de cocina y cielos arquitectónicos: nuevas formas de aplicar paneles WPC de interior.",
-    "excerpt_en": "Headboards, reception bars, hidden doors, kitchen islands and architectural ceilings: fresh ways to apply indoor fluted WPC panels.",
-    "content": "<h2>Más allá de la pared vertical de siempre</h2><p>La calidez de la madera sigue siendo uno de los acabados más solicitados, pero los diseñadores buscan aplicaciones más creativas que rompan la repetición visual.</p><h2>Qué es el WPC y sus ventajas en obra</h2><p>El WPC (compuesto de madera y polímeros) entrega textura cálida de madera sin sufrir hinchazón por humedad, ataque de termitas ni necesidad de barnices periódicos.</p><h2>Aplicaciones arquitectónicas destacadas</h2><ul><li><strong>En cielo raso:</strong> aporta profundidad acústica y estética en salas y lobbies.</li><li><strong>En islas de cocina y barras comerciales:</strong> resiste limpieza y tráfico diario.</li><li><strong>Combinado con láminas de mármol PVC:</strong> equilibra la frialdad elegante de la piedra con la calidez amaderada.</li></ul><figure><img src=\"/raster/blog/panel-wpc-interior-cielo-raso-unitec.webp\" alt=\"Cielo raso en paneles WPC tipo madera\" loading=\"lazy\" /><figcaption>Cielo raso y muro en continuidad arquitectónica con paneles WPC de interior.</figcaption></figure><figure><img src=\"/raster/blog/panel-wpc-interior-recepcion-marmol-unitec.webp\" alt=\"Recepción moderna combinando paneles WPC y mármol PVC\" loading=\"lazy\" /><figcaption>Recepción corporativa integrando textura amaderada WPC y mostrador tipo mármol.</figcaption></figure><figure><img src=\"/raster/blog/panel-wpc-interior-instalacion-unitec.webp\" alt=\"Instalación rápida de paneles WPC con sistema de encaje\" loading=\"lazy\" /><figcaption>Sistema modular de encaje y adhesivo que reduce drásticamente el tiempo de obra.</figcaption></figure>",
-    "faqs": [
-      {
-        "q": "¿Los paneles WPC sirven para techos interiores?",
-        "a": "Sí, gracias a su ligereza y sistema de encaje macho-hembra se instalan frecuentemente en cielos rasos y pérgolas cubiertas."
-      },
-      {
-        "q": "¿Necesitan barniz o pintura después de instalados?",
-        "a": "No, vienen con acabado de fábrica y solo requieren limpieza periódica con paño seco o ligeramente húmedo."
-      }
-    ],
-    "content_en": "<h2>Beyond the TV wall: six high-impact applications</h2><p>Indoor fluted WPC panels bring the warmth of wood without warping, moisture issues or pests. Interior designers are now taking them far beyond the living-room TV wall:</p><ol><li><strong>Curved reception desks and restaurant bars</strong></li><li><strong>Floor-to-ceiling bedroom headboards with warm LED strips</strong></li><li><strong>Flush concealed doors blended into slatted corridors</strong></li><li><strong>Kitchen island bases resistant to scuffs and humidity</strong></li><li><strong>Architectural ceiling coffers and soffits</strong></li><li><strong>Home office backdrops paired with acoustic panels</strong></li></ol>",
-    "faqs_en": [
-      {
-        "q": "Do indoor WPC panels warp in humid climates?",
-        "a": "No. Unlike solid timber or MDF, WPC panels resist humidity, pests and warping with zero painting or varnish."
-      }
-    ]
-  },
-  {
-    "id": 1,
-    "slug": "ventajas-pvc-construccion-moderna",
-    "title": "Ventajas del PVC arquitectónico frente a acabados tradicionales",
-    "title_en": "Advantages of Architectural PVC Over Traditional Wall & Ceiling Finishes",
-    "category": "Guías de producto",
-    "category_en": "Product Guides",
-    "date": "2026-08-12",
-    "author": "Building Innovation",
-    "relatedLine": "paredes",
-    "image": "/raster/interior.webp",
-    "excerpt": "Por qué constructores y remodeladores eligen cielos rasos y revestimientos en PVC por su rapidez, resistencia al agua y ahorro en obra.",
-    "excerpt_en": "Why builders and remodelers choose PVC ceilings and wall cladding for installation speed, moisture immunity, and lower lifecycle costs.",
-    "content": "<h2>Eficiencia real en obra y remodelación</h2><p>El PVC arquitectónico combina ligereza, estabilidad dimensional e inmunidad frente a la humedad.</p><ul><li><strong>Cero corrosión ni hongos:</strong> ideal para zonas costeras y climas húmedos.</li><li><strong>Obra limpia:</strong> reduce polvo, escombros y tiempo de mano de obra.</li><li><strong>Aislamiento y estética:</strong> amplia gama de acabados blancos, amaderados y marmolizados.</li></ul>",
-    "faqs": [
-      {
-        "q": "¿Los acabados en PVC son ignífugos?",
-        "a": "Nuestras líneas cuentan con comportamiento autoextinguible y baja propagación de llama."
+        "q": "Can WPC decking be used around saltwater or chlorinated pools?",
+        "a": "Yes. Its composite core resists moisture, rot, insects and frequent splashes."
       }
     ]
   },
   {
     "id": 4,
-    "slug": "tendencias-diseno-interiores-paneles-spc",
-    "title": "Pisos SPC de núcleo rígido: especificaciones clave para alto tráfico",
-    "title_en": "Rigid Core SPC Flooring: Key Specs for High-Traffic Commercial Spaces",
+    "slug": "importar-materiales-construccion-miami-latam",
+    "title": "¿FOB o CIF? Guía práctica para quienes importan contenedores por primera vez",
+    "title_en": "FOB or CIF? A straightforward guide for first-time container importers",
     "category": "Guías de producto",
     "category_en": "Product Guides",
-    "date": "2026-07-19",
-    "author": "Building Innovation Diseño",
-    "relatedLine": "pisos",
-    "image": "/raster/top.jpg",
-    "excerpt": "Estabilidad dimensional, sistema click de instalación rápida e impermeabilidad 100% en pisos SPC para oficinas, locales y viviendas.",
-    "excerpt_en": "Dimensional stability, fast click-lock installation, and 100% waterproofing in SPC flooring for offices, retail, and homes.",
-    "content": "<h2>¿Qué hace superior al piso SPC?</h2><p>Su núcleo compuesto de piedra y polímeros ofrece una densidad superior frente al vinilo convencional, evitando deformaciones por cambios de temperatura o humedad.</p><p>Gracias a su sistema click, permite renovar locales comerciales y habitaciones en cuestión de horas sin demoler el piso existente.</p>",
+    "date": "2026-11-12",
+    "author": "Building Innovation",
+    "relatedLine": "laminas",
+    "image": "/raster/containers.webp",
+    "excerpt": "Qué cubre cada término logístico, cómo combinar varias colecciones en un solo contenedor y cómo planear tiempos de entrega de ~10 semanas.",
+    "excerpt_en": "What each shipping term covers, how to combine multiple product lines in one container and how to plan around the ~10-week delivery window.",
+    "content": "<h2>Importar por contenedor no tiene que ser complicado</h2><p>Para distribuidores, ferreterías y constructoras en Norteamérica y Latinoamérica, comprar por contenedor reduce de forma importante el costo por unidad y permite acceder a las colecciones completas directamente desde fábricas auditadas bajo ISO 9001.</p><h2>Diferencia directa entre FOB y CIF</h2><ul><li><strong>FOB (Free On Board):</strong> Entregamos la mercancía auditada y cargada en el buque en puerto de origen; tú coordinas flete marítimo y seguro con tu agente de carga habitual.</li><li><strong>CIF (Cost, Insurance and Freight):</strong> La cotización incluye el valor del producto, el seguro marítimo y el flete hasta tu puerto de destino.</li></ul><p>Con Building Innovation puedes mezclar múltiples colecciones (láminas mármol, paneles WPC, pisos SPC, decks y zócalos) en un mismo contenedor, con tiempo estimado de llegada a puerto de unas 10 semanas.</p>",
+    "content_en": "<h2>Container importing without the jargon</h2><p>For regional distributors, showroom owners and builders across the Americas, buying by the container lowers landed unit cost and unlocks full collections straight from ISO 9001 audited partner factories.</p><h2>FOB vs. CIF in plain terms</h2><ul><li><strong>FOB (Free On Board):</strong> We inspect and load your container onto the vessel at the port of origin; you book ocean freight and insurance through your preferred forwarder.</li><li><strong>CIF (Cost, Insurance and Freight):</strong> Your quotation covers product cost, marine insurance and ocean freight straight to your destination port.</li></ul><p>With Building Innovation you can consolidate multiple product lines—PVC marble sheets, WPC panels, SPC flooring, decking and trim—in a single container, with estimated delivery to the destination port in roughly 10 weeks.</p>",
     "faqs": [
       {
-        "q": "¿El piso SPC se puede instalar sobre baldosa existente?",
-        "a": "Sí, siempre que la superficie base esté firme, limpia y nivelada según las tolerancias de la ficha técnica."
+        "q": "¿Puedo mezclar diferentes colecciones en un solo contenedor?",
+        "a": "Sí. Estructuramos contenedores mixtos de 20 y 40 pies según la rotación de tu mercado."
+      },
+      {
+        "q": "¿Cuál es el tiempo estimado de entrega?",
+        "a": "Aproximadamente 10 semanas hasta el puerto de destino, incluyendo auditoría previa al despacho."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Can I mix different collections in one container?",
+        "a": "Yes. We consolidate mixed 20ft and 40ft containers tailored to your local market demand."
+      },
+      {
+        "q": "How long does container delivery take?",
+        "a": "Estimated transit and production lead time to your destination port is roughly 10 weeks, including pre-shipment inspection."
       }
     ]
   },
   {
     "id": 5,
-    "slug": "proyectos-acabados-sin-obra-humeda",
-    "title": "Renovación hotelera y comercial sin cerrar operación durante semanas",
-    "title_en": "Hospitality & Retail Renovation Without Weeks of Downtime",
-    "category": "Proyectos",
-    "category_en": "Projects",
-    "date": "2026-06-30",
-    "author": "Building Innovation Proyectos",
-    "relatedLine": "laminas",
-    "image": "/raster/blog/lamina-marmol-pvc-restaurante-recepcion-unitec.webp",
-    "excerpt": "Cómo combinar láminas de mármol PVC, paneles acústicos y WPC permite remodelar restaurantes, oficinas y hoteles en tiempo récord.",
-    "excerpt_en": "How combining PVC marble sheets, acoustic slat panels, and WPC lets restaurants, offices, and hotels remodel in record time.",
-    "content": "<h2>Renovación seca en espacios de alto tráfico</h2><p>En restaurantes, clínicas, lobbies y locales comerciales, cada día cerrado representa ventas perdidas. Nuestros sistemas modulares de pared y cielo raso reducen los tiempos de intervención al mínimo.</p><p>Con el apoyo de nuestros asesores en Doral y nuestra red de distribuidores, cada proyecto recibe recomendación de línea, ficha técnica y logística coordinada.</p>",
+    "slug": "paneles-wpc-interior-ideas-tendencias",
+    "title": "6 ideas prácticas con paneles WPC ranurados más allá del muro principal",
+    "title_en": "6 practical ways to use fluted WPC panels beyond the TV accent wall",
+    "category": "Tendencias de diseño",
+    "category_en": "Design Trends",
+    "date": "2026-11-08",
+    "author": "Building Innovation",
+    "relatedLine": "paneles-wpc",
+    "image": "/raster/bi/bi-wpc-fluted-interior.webp",
+    "excerpt": "Recepciones, cabeceros, puertas ocultas, barras de cocina y cielos arquitectónicos: cómo sacarle provecho al WPC de interior.",
+    "excerpt_en": "Reception counters, headboards, concealed doors, kitchen islands and architectural ceilings: six high-impact uses for indoor WPC panels.",
+    "content": "<h2>Mucho más que el fondo del televisor</h2><p>Los paneles WPC de interior entregan el ritmo vertical y la calidez de la madera sin deformarse con la humedad ni atraer plagas. Arquitectos y remodeladores hoy los aplican en seis zonas clave:</p><ol><li><strong>Barras comerciales y mostradores de recepción</strong> combinados con lámina mármol PVC e iluminación lineal cálida.</li><li><strong>Cabeceros de piso a techo</strong> en dormitorios principales con perfiles de aluminio y luz indirecta.</li><li><strong>Puertas ocultas integradas</strong> que mantienen continuidad visual en pasillos.</li><li><strong>Frentes de islas de cocina</strong> resistentes a roces y salpicaduras.</li><li><strong>Cielos rasos y plafones decorativos</strong> que enmarcan zonas de comedor o salas.</li><li><strong>Fondos de oficinas y estudios</strong> que mejoran presencia visual en videollamadas.</li></ol>",
+    "content_en": "<h2>Six architectural applications beyond the living-room TV wall</h2><p>Indoor fluted WPC panels bring warm vertical timber texture without warping, humidity damage or pests. Designers and contractors are now putting them to work across six practical zones:</p><ol><li><strong>Reception desks and hospitality bars</strong> paired with PVC marble sheets and warm recessed LED strips.</li><li><strong>Floor-to-ceiling bedroom headboards</strong> framed with clean matte trims.</li><li><strong>Concealed flush doors</strong> blended seamlessly into slatted hallway walls.</li><li><strong>Kitchen island wraps</strong> that handle scuffs and everyday moisture.</li><li><strong>Architectural ceiling coffers</strong> defining dining rooms and open lounges.</li><li><strong>Executive office backdrops</strong> that elevate brand presence without heavy millwork.</li></ol>",
     "faqs": [
       {
-        "q": "¿Ofrecen acompañamiento técnico para proyectos comerciales?",
-        "a": "Sí, nuestro equipo comercial asesora a arquitectos, constructores y propietarios desde la selección de muestras hasta el suministro."
+        "q": "¿Los paneles WPC de interior se deforman con la humedad?",
+        "a": "No. A diferencia del MDF o la madera sin tratar, el WPC resiste humedad y plagas sin requerir barniz."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Do indoor WPC panels warp in humid climates?",
+        "a": "No. Unlike MDF or untreated timber, WPC resists moisture and pests with zero varnish required."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "inteligencia-artificial-construccion-remodelacion",
+    "title": "Visualizar antes de pedir: cómo Building AI App reduce errores y dudas en obra",
+    "title_en": "Previewing finishes before ordering: how Building AI App cuts material guesswork",
+    "category": "Avances Building AI",
+    "category_en": "Building AI Updates",
+    "date": "2026-11-04",
+    "author": "Building AI",
+    "relatedLine": "laminas",
+    "image": "/raster/bi/bi-building-ai-visualizer.webp",
+    "excerpt": "Cómo una foto del espacio y un cálculo inmediato de material y desperdicio agilizan la aprobación del cliente en remodelaciones.",
+    "excerpt_en": "How a quick room photo paired with instant material and waste calculations helps homeowners and designers approve finishes faster.",
+    "content": "<h2>Decisiones de acabado más rápidas y sin sorpresas</h2><p>Elegir un tono de madera o una veta de mármol a partir de una muestra pequeña siempre genera dudas sobre cómo reaccionará con la luz real del espacio. Building AI App elimina esa incertidumbre en cinco pasos simples: abres <a href=\"https://buildingapp.us/\" target=\"_blank\" rel=\"noopener noreferrer\">buildingapp.us</a> o la app en Apple App Store, subes una foto de tu muro, pruebas acabados reales del catálogo y obtienes un estimado de cantidad y desperdicio.</p><h2>Beneficio directo para showrooms y asesores</h2><p>Para tiendas de acabados y contratistas, mostrar el antes y después durante la misma visita acorta el ciclo de cotización y reduce devoluciones por cambios de última hora.</p>",
+    "content_en": "<h2>Faster finish approvals with fewer surprises on site</h2><p>Picking a marble vein or wood tone from a hand-sized swatch makes it hard to picture how the full wall will look under real room lighting. Building AI App removes that guesswork: open <a href=\"https://buildingapp.us/\" target=\"_blank\" rel=\"noopener noreferrer\">buildingapp.us</a> or download the iOS app on the Apple App Store, upload a photo of your room, compare real catalog finishes and review an immediate quantity and waste estimate.</p><h2>Why showrooms and contractors rely on visual previews</h2><p>Showing a realistic preview during the first consultation shortens quote turnaround and prevents costly last-minute finish changes.</p>",
+    "faqs": [
+      {
+        "q": "¿Building AI App calcula también el desperdicio aproximado?",
+        "a": "Sí. Además del montaje visual, entrega un estimado de cantidad de material, desperdicio y presupuesto aproximado."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Does Building AI App estimate waste allowance as well?",
+        "a": "Yes. Along with the visual preview, it calculates material count, waste allowance and approximate budget."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "paneles-acusticos-oficinas-restaurantes",
+    "title": "Paneles acústicos de listones: cómo reducir el eco en oficinas, estudios y restaurantes",
+    "title_en": "Acoustic slat panels for offices, studios and restaurants: cutting echo cleanly",
+    "category": "Guías de producto",
+    "category_en": "Product Guides",
+    "date": "2026-10-28",
+    "author": "Building Innovation",
+    "relatedLine": "paredes",
+    "image": "/raster/bi/bi-wpc-office-lobby.webp",
+    "excerpt": "Cómo funcionan los listones con respaldo de fieltro acústico y en qué muros conviene instalarlos para mejorar el confort sonoro.",
+    "excerpt_en": "How felt-backed wood-slat panels absorb reverberation and where to place them for immediate acoustic comfort in commercial spaces.",
+    "content": "<h2>Estética arquitectónica y confort acústico en un solo panel</h2><p>Las oficinas abiertas, salas de juntas y restaurantes modernos suelen combinar vidrio, pisos duros y techos altos que multiplican la reverberación. Los paneles acústicos de listones combinan un respaldo de fieltro fonoabsorbente con listones decorativos que rompen las ondas sonoras y elevan el diseño del ambiente.</p><h2>Recomendaciones rápidas de instalación</h2><ul><li>Cubrir al menos una pared principal o el 25–30 % de la superficie reflectante de la sala.</li><li>Fijar con adhesivo de montaje o tornillos discretos a través del fieltro negro.</li><li>Combinar con tiras LED cálidas entre listones para destacar la profundidad.</li></ul>",
+    "content_en": "<h2>Architectural warmth and noise control in a single panel</h2><p>Modern open offices, conference rooms and dining spaces rely heavily on glass and hard flooring, creating uncomfortable echo. Felt-backed acoustic slat panels dampen sound reflections while delivering clean timber millwork aesthetics.</p><h2>Practical placement tips</h2><ul><li>Cover at least one primary wall or 25–30% of reflective wall area in meeting rooms.</li><li>Install cleanly with construction adhesive or black screws tucked into the acoustic felt backing.</li><li>Pair with warm linear LED accents to highlight slat depth in lobbies and studios.</li></ul>",
+    "faqs": [
+      {
+        "q": "¿Se pueden cortar los paneles acústicos alrededor de enchufes o interruptores?",
+        "a": "Sí. Se recortan fácilmente con sierra de diente fino y bisturí industrial sobre el respaldo de fieltro."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Can acoustic slat panels be cut around outlets and switches?",
+        "a": "Yes. Trim slats with a fine-tooth saw and cut the felt backing cleanly with a sharp utility knife."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "tendencias-diseno-interiores-paneles-spc",
+    "title": "Pisos SPC de núcleo rígido: qué revisar antes de instalar en zonas de alto tráfico",
+    "title_en": "Rigid core SPC flooring: wear layers, click locks and subfloor prep for high traffic",
+    "category": "Guías de producto",
+    "category_en": "Product Guides",
+    "date": "2026-10-21",
+    "author": "Building Innovation",
+    "relatedLine": "pisos",
+    "image": "/raster/interior.webp",
+    "excerpt": "Guía técnica para especificar pisos SPC impermeables en locales comerciales, oficinas y viviendas sin errores de nivelación.",
+    "excerpt_en": "A practical checklist for specifying waterproof SPC click flooring in retail stores, offices and residences without subfloor headaches.",
+    "content": "<h2>Por qué el núcleo piedra-polímero (SPC) domina el tráfico comercial</h2><p>El piso SPC (Stone Plastic Composite) combina polvo de piedra caliza con polímeros estabilizados, logrando una tabla rígida, 100 % impermeable y dimensionalmente estable frente a cambios de temperatura.</p><h2>Tres puntos clave para una instalación impecable</h2><ul><li><strong>Nivelación del sustrato:</strong> Verificar que no existan desniveles superiores a 2 mm en 2 metros lineales.</li><li><strong>Junta perimetral:</strong> Dejar 6 a 8 mm de dilatación oculta bajo zócalos SPC coordinados.</li><li><strong>Sistema click sin pegantes:</strong> Permite habilitar el espacio el mismo día sin olores ni tiempos de curado.</li></ul>",
+    "content_en": "<h2>Why stone-polymer core (SPC) flooring holds up in commercial spaces</h2><p>SPC (Stone Plastic Composite) blends limestone powder with stabilized polymers into a dense, 100% waterproof plank that resists dents, humidity and seasonal expansion.</p><h2>Three installation essentials</h2><ul><li><strong>Flat subfloor:</strong> Verify deviations stay within 2 mm over a 2-meter span before clicking planks together.</li><li><strong>Perimeter expansion gap:</strong> Leave a 6–8 mm gap hidden cleanly beneath matching SPC baseboards.</li><li><strong>Dry click-lock system:</strong> Rooms open to foot traffic immediately with zero adhesive cure time.</li></ul>",
+    "faqs": [
+      {
+        "q": "¿Se puede instalar piso SPC sobre cerámica existente?",
+        "a": "Sí, siempre que la superficie esté firme, seca y con las juntas niveladas."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Can SPC flooring be installed directly over existing ceramic tile?",
+        "a": "Yes, provided the existing tile is solid, dry, clean and grout lines are leveled."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "cubiertas-upvc-termoacusticas-bodegas-casas",
+    "title": "Cubiertas UPVC termoacústicas: menos calor y menos ruido de lluvia en bodegas y viviendas",
+    "title_en": "Thermo-acoustic UPVC roofing: lowering indoor heat and rain noise in coastal climates",
+    "category": "Guías de producto",
+    "category_en": "Product Guides",
+    "date": "2026-10-14",
+    "author": "Building Innovation",
+    "relatedLine": "cubiertas-upvc",
+    "image": "/raster/top.jpg",
+    "excerpt": "Por qué las tejas UPVC onduladas y tipo colonial superan al zinc tradicional en corrosión, temperatura interior y durabilidad.",
+    "excerpt_en": "Why corrugated and Spanish-tile UPVC roofing outperforms bare metal sheets in coastal corrosion resistance, indoor heat and acoustic comfort.",
+    "content": "<h2>Adiós al óxido y al ruido ensordecedor bajo lluvia</h2><p>En zonas costeras, bodegas industriales y casas campestres, las cubiertas metálicas tradicionales se oxidan con el salitre y transmiten tanto calor solar como ruido de lluvia. Las cubiertas UPVC multicapa ofrecen aislamiento térmico y acústico superior con protección UV integrada.</p><h2>Aplicaciones principales</h2><ul><li>Bodegas comerciales, parques logísticos y talleres.</li><li>Viviendas residenciales con teja UPVC tipo colonial terracota.</li><li>Terrazas y pérgolas con láminas translúcidas opal para iluminación natural.</li></ul>",
+    "content_en": "<h2>Built for salt air, intense sun and heavy tropical rain</h2><p>In coastal regions and industrial warehouses, bare metal sheets corrode quickly while radiating solar heat and amplifying rain noise. Multi-layer UPVC roofing delivers integrated UV protection, corrosion immunity and noticeably quieter interiors.</p><h2>Where UPVC roofing shines</h2><ul><li>Commercial warehouses, logistics bays and workshops.</li><li>Residential roofs using Spanish-tile terracotta UPVC profiles.</li><li>Covered patios combining opaque sheets with translucent opal skylights.</li></ul>",
+    "faqs": [
+      {
+        "q": "¿Las cubiertas UPVC se oxidan cerca del mar?",
+        "a": "No. El UPVC es inmune a la corrosión salina y a ambientes químicos industriales."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Does UPVC roofing rust in coastal environments?",
+        "a": "No. UPVC is completely immune to salt-air corrosion and industrial chemical fumes."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "renovacion-banos-humedad-marmol-pvc",
+    "title": "Remodelación de baños en un fin de semana: soluciones impermeables sin demoler cerámica",
+    "title_en": "Weekend bathroom upgrades: waterproof wall finishes without tearing out old tile",
+    "category": "Proyectos",
+    "category_en": "Projects",
+    "date": "2026-10-08",
+    "author": "Building Innovation",
+    "relatedLine": "laminas",
+    "image": "/raster/bi/bi-marble-bathroom.webp",
+    "excerpt": "Cómo renovar duchas y muros de baño con láminas de mármol PVC y perfiles sellados en menos de 48 horas.",
+    "excerpt_en": "How contractors upgrade dated bathrooms in under 48 hours using waterproof PVC marble sheets and sealed perimeter trims.",
+    "content": "<h2>Renovación sin escombros ni semanas sin baño</h2><p>Demoler enchapes antiguos genera polvo, ruido, contenedores de escombros y varios días de obra húmeda. Cuando la cerámica existente está firme, las láminas de mármol PVC pueden instalarse directamente encima usando adhesivo de montaje, perfiles H/L y silicona neutra en perímetros.</p><h2>Resultado en proyectos residenciales y hoteleros</h2><p>Menos juntas visibles significan menos acumulación de moho y limpieza en segundos, logrando una apariencia de spa contemporáneo en una fracción del tiempo tradicional.</p>",
+    "content_en": "<h2>Clean bathroom turnarounds without demolition dust</h2><p>Tearing out old bathroom tile means jackhammers, debris haul-away and days without a working shower. When existing tile is sound and level, waterproof PVC marble sheets bond directly over the surface with mounting adhesive, anodized trims and neutral-cure silicone.</p><h2>Why hotels and homeowners love the result</h2><p>Fewer grout joints mean dramatically less mildew and effortless cleaning—turning dated rooms into modern suites over a single weekend.</p>",
+    "faqs": [
+      {
+        "q": "¿Qué sellador debo usar en las uniones de la ducha?",
+        "a": "Silicona neutra antihongos junto con perfiles de aluminio o PVC en esquinas y remates."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "What sealant should be used around shower seams?",
+        "a": "Use neutral-cure, mildew-resistant silicone paired with corner and edge trim profiles."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "proyectos-acabados-sin-obra-humeda",
+    "title": "Renovación de restaurantes y hoteles sin cerrar operación durante semanas",
+    "title_en": "Hospitality & restaurant renovations without shutting down service for weeks",
+    "category": "Proyectos",
+    "category_en": "Projects",
+    "date": "2026-10-01",
+    "author": "Building Innovation",
+    "relatedLine": "laminas",
+    "image": "/raster/bi/bi-marble-hospitality.webp",
+    "excerpt": "Cómo combinar láminas de mármol PVC, paneles WPC y pisos SPC en turnos nocturnos para renovar barras y lobbies sin perder facturación.",
+    "excerpt_en": "Combining PVC marble sheets, fluted WPC panels and SPC flooring in overnight shifts to refresh lobbies and bars without losing revenue.",
+    "content": "<h2>Cada día cerrado cuesta ventas</h2><p>Para restaurantes, hoteles y locales comerciales, el mayor costo de una remodelación suele ser el lucro cesante mientras el local permanece cerrado. Los sistemas secos de Building Innovation permiten intervenir barras, muros de recepción y salones en jornadas nocturnas sin olores de pintura ni polvo de cemento.</p><h2>Combinación ganadora en hospitalidad</h2><p>Láminas de mármol PVC retroiluminadas en la barra, columnas en paneles WPC ranurados de madera cálida y pisos SPC de alto tráfico: una transformación completa en días en lugar de semanas.</p>",
+    "content_en": "<h2>Every closed day costs revenue</h2><p>For restaurants, hotels and retail stores, downtime is often the largest hidden expense of a remodel. Building Innovation dry-install systems let crews refresh bars, reception walls and dining lounges during overnight shifts with no wet plaster dust or paint fumes.</p><h2>A proven hospitality pairing</h2><p>Backlit PVC marble sheets on the service counter, warm walnut fluted WPC columns and commercial SPC flooring deliver a full brand refresh in days instead of weeks.</p>",
+    "faqs": [
+      {
+        "q": "¿Los materiales resisten limpieza diaria de restaurantes y hoteles?",
+        "a": "Sí. Tanto las láminas PVC como los paneles WPC y pisos SPC son lavables e impermeables."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Do these finishes withstand daily commercial cleaning?",
+        "a": "Yes. PVC marble sheets, WPC panels and SPC flooring are washable, non-porous and moisture-resistant."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "mezcla-contenedores-distribuidores-americas",
+    "title": "Cómo arman su primer contenedor mixto los distribuidores en las Américas",
+    "title_en": "How regional distributors build a profitable mixed 40ft container across 14 collections",
+    "category": "Noticias",
+    "category_en": "News",
+    "date": "2026-09-24",
+    "author": "Building Innovation",
+    "relatedLine": "paneles-wpc",
+    "image": "/raster/bi/bi-wpc-living-ceiling.webp",
+    "excerpt": "Distribución recomendada de inventario entre líneas de alta rotación (mármol PVC, WPC, SPC) y complementos para maximizar margen.",
+    "excerpt_en": "A practical container-mix strategy balancing fast-moving marble sheets, WPC panels, SPC flooring and finishing trims to maximize showroom margin.",
+    "content": "<h2>Equilibrio entre rotación rápida y venta completa de proyecto</h2><p>Uno de los errores más comunes al importar acabados por primera vez es llenar todo el contenedor con un solo producto y dejar por fuera zócalos, perfiles y pegantes. Los distribuidores más rentables de nuestra red en 10 países arman contenedores mixtos que permiten al cliente comprar la solución completa en una sola visita.</p><h2>Mezcla sugerida para abrir línea</h2><ul><li><strong>40 % Láminas de mármol PVC</strong> en vetas blancas, crema y tonos oscuros de alta demanda.</li><li><strong>35 % Paneles WPC de interior y paneles acústicos</strong> en maderas cálidas (roble, nogal, teca).</li><li><strong>15 % Pisos SPC o líneas de exterior (deck y fachadas WPC)</strong> según el clima local.</li><li><strong>10 % Complementos obligatorios:</strong> zócalos SPC, cintas, perfiles y pegantes de instalación.</li></ul>",
+    "content_en": "<h2>Balancing fast movers with complete-project accessories</h2><p>A common mistake for first-time importers is filling an entire container with one SKU while skipping matching baseboards, trims and adhesives. Top-performing distributors across our 10-country network consolidate mixed containers so contractors can buy the complete wall or floor system in one stop.</p><h2>A proven starter container mix</h2><ul><li><strong>40% PVC Marble Sheets</strong> across high-demand white, warm cream and dramatic dark veins.</li><li><strong>35% Indoor WPC & Acoustic Slat Panels</strong> in warm oak, walnut and teak tones.</li><li><strong>15% SPC Flooring or Exterior WPC Decking</strong> tailored to local climate demand.</li><li><strong>10% Essential Finishing Accessories:</strong> matching SPC baseboards, mounting adhesives, tapes and trim profiles.</li></ul>",
+    "faqs": [
+      {
+        "q": "¿El Programa de Aliados incluye kits de muestras para el showroom?",
+        "a": "Sí. Los aliados estratégicos reciben kit de muestras, capacitación comercial y prioridad en nuevas colecciones."
+      }
+    ],
+    "faqs_en": [
+      {
+        "q": "Does the Partner Program include showroom sample kits?",
+        "a": "Yes. Strategic partners receive product sample kits, sales training and priority access to new collections."
       }
     ]
   }

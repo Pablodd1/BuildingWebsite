@@ -9,10 +9,12 @@ import {
   Clock,
   Droplets,
   Flame,
+  Globe,
   MessageCircle,
   Phone,
   Recycle,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Zap,
 } from 'lucide-react';
@@ -22,16 +24,16 @@ import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 const FEATURE_ICONS = [Clock, Droplets, Sparkles, Flame, Recycle, Zap];
 
 const LINE_IMAGES = {
-  'laminas-marmol': '/raster/blog/lamina-marmol-pvc-portada-unitec.webp',
-  'paneles-wpc': '/raster/blog/panel-wpc-interior-portada-unitec.webp',
+  'laminas-marmol': '/raster/bi/bi-marble-feature-wall.webp',
+  'paneles-wpc': '/raster/bi/bi-wpc-fluted-interior.webp',
   'paneles-acusticos': '/raster/interior.webp',
-  'paneles-3d': '/raster/blog/panel-wpc-interior-recepcion-marmol-unitec.webp',
-  'pisos-spc': '/raster/blog/inteligencia-artificial-remodelacion-antes-despues-unitec.webp',
-  'cielo-raso': '/raster/blog/panel-wpc-interior-cielo-raso-unitec.webp',
+  'paneles-3d': '/raster/bi/bi-wpc-office-lobby.webp',
+  'pisos-spc': '/raster/bi/bi-marble-hospitality.webp',
+  'cielo-raso': '/raster/bi/bi-wpc-living-ceiling.webp',
   jardines: '/raster/exterior.webp',
   complementos: '/raster/product.jpg',
   'paneles-wpc-exterior': '/raster/exterior.webp',
-  'pisos-deck': '/raster/top.jpg',
+  'pisos-deck': '/raster/bi/bi-wpc-outdoor-deck.webp',
   'cubiertas-upvc': '/raster/containers.webp',
 };
 
@@ -39,6 +41,7 @@ export default function BuildingInnovationClient() {
   const { bi, isEs } = useLanguage();
   const b = bi.biPage;
   const advisorWaHref = getWhatsappLink(bi.common.waAdvisorPrefill);
+  const apps = siteSettings.apps || {};
 
   const buildLineHref = (line) => {
     const params = new URLSearchParams();
@@ -50,13 +53,13 @@ export default function BuildingInnovationClient() {
   return (
     <main className="w-full">
       {/* 1. Banner Principal (Video) */}
-      <section className="relative min-h-[540px] flex items-center text-white bg-[#142d3d] overflow-hidden">
+      <section className="relative min-h-[550px] flex items-center text-white bg-[#142d3d] overflow-hidden">
         <video
           autoPlay
           muted
           loop
           playsInline
-          poster="/raster/blog/lamina-marmol-pvc-portada-unitec.webp"
+          poster="/raster/bi/bi-marble-feature-wall.webp"
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
@@ -65,7 +68,7 @@ export default function BuildingInnovationClient() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, rgba(16,31,41,0.92) 0%, rgba(20,45,61,0.74) 60%, rgba(20,45,61,0.35) 100%)',
+              'linear-gradient(95deg, rgba(16,31,41,0.92) 0%, rgba(20,45,61,0.74) 60%, rgba(20,45,61,0.38) 100%)',
           }}
         />
         <div className="bi-wrap relative z-10 py-20">
@@ -110,11 +113,13 @@ export default function BuildingInnovationClient() {
             </h2>
             <p className="text-[#66737c] leading-relaxed">{b.whatP1}</p>
             <p className="text-[#66737c] leading-relaxed">{b.whatP2}</p>
-            <p className="text-[#17242e] font-medium leading-relaxed">{b.whatP3}</p>
+            <p className="text-[#17242e] font-medium leading-relaxed border-l-2 border-[#d68a50] pl-4">
+              {b.whatP3}
+            </p>
           </div>
-          <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.1)]">
+          <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)]">
             <Image
-              src="/raster/blog/lamina-marmol-pvc-vs-marmol-real-unitec.webp"
+              src="/raster/bi/bi-marble-feature-wall.webp"
               alt={b.whatTitle}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -183,7 +188,7 @@ export default function BuildingInnovationClient() {
                 <div>
                   <div className="relative h-40 w-full rounded-[14px] overflow-hidden mb-3.5 bg-[#142d3d]">
                     <Image
-                      src={LINE_IMAGES[line.imageKey] || '/raster/exterior.webp'}
+                      src={LINE_IMAGES[line.imageKey] || '/raster/bi/bi-wpc-outdoor-deck.webp'}
                       alt={line.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 33vw"
@@ -406,7 +411,7 @@ export default function BuildingInnovationClient() {
           </div>
 
           {/* 9. Calidad y Respaldo */}
-          <div className="rounded-[22px] bg-[#142d3d] text-white p-8 sm:p-10 space-y-5">
+          <div className="rounded-[22px] bg-[#142d3d] bi-arch-grid text-white p-8 sm:p-10 space-y-5">
             <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#d68a50] flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
             </div>
@@ -461,22 +466,42 @@ export default function BuildingInnovationClient() {
         </div>
       </section>
 
-      {/* 11. Building IA App */}
-      <section className="py-16 bg-white">
+      {/* 11. Building AI App */}
+      <section className="py-18 bg-white">
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
             <span className="bi-eyebrow">{b.appTeaserEyebrow}</span>
             <h2 className="font-heading font-extrabold text-3xl text-[#17242e]">{b.appTeaserTitle}</h2>
             <p className="text-[#66737c] leading-relaxed">{b.appTeaserDesc}</p>
-            <Link href="/unidades/building-tech" className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white">
-              <span>{b.appTeaserCta}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a
+                href={apps.web_app_url || 'https://buildingapp.us/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+              >
+                <Globe className="w-4 h-4" />
+                <span>{b.appTeaserWebCta}</span>
+              </a>
+              <a
+                href={apps.apple_app_store_url || 'https://apps.apple.com/us/app/building-innovation-ai/id6814202053'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white"
+              >
+                <Smartphone className="w-4 h-4" />
+                <span>Apple App Store</span>
+              </a>
+              <Link href="/unidades/building-ai" className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]">
+                <span>{b.appTeaserCta}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-          <div className="relative h-72 rounded-[22px] overflow-hidden shadow-lg">
+          <div className="relative h-76 rounded-[24px] overflow-hidden shadow-lg">
             <Image
-              src="/raster/blog/inteligencia-artificial-remodelacion-app-building-innovation.webp"
-              alt="Building IA App"
+              src="/raster/bi/bi-building-ai-visualizer.webp"
+              alt="Building AI App"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -486,7 +511,7 @@ export default function BuildingInnovationClient() {
       </section>
 
       {/* 12. Cierre */}
-      <section className="py-16 bg-[#142d3d] text-white">
+      <section className="py-16 bg-[#142d3d] bi-arch-grid text-white">
         <div className="bi-wrap flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <h2 className="font-heading font-extrabold text-3xl text-white">{b.closingTitle}</h2>

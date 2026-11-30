@@ -4,6 +4,8 @@ const EN_SLUG_REWRITES = {
   '/business-units': '/unidades',
   '/business-units/building-innovation': '/unidades/building-innovation',
   '/business-units/building-tech': '/unidades/building-tech',
+  '/business-units/building-ai': '/unidades/building-tech',
+  '/unidades/building-ai': '/unidades/building-tech',
   '/catalog': '/catalogo',
   '/contact': '/contacto',
   '/privacy': '/policies',
@@ -63,7 +65,28 @@ export function middleware(request) {
     return response;
   }
 
-  return NextResponse.next();
+  // Unprefixed clean aliases (e.g. /unidades/building-ai or /business-units)
+  const cleanPath =
+    pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  if (EN_SLUG_REWRITES[cleanPath]) {
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = EN_SLUG_REWRITES[cleanPath];
+    const requestHeaders = new Headers(request.headers);
+    const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value;
+    requestHeaders.set('x-locale', cookieLocale === 'es' ? 'es' : 'en');
+    return NextResponse.rewrite(rewriteUrl, {
+      request: { headers: requestHeaders },
+    });
+  }
+
+  // Default English-first on unprefixed routes unless user explicitly switched cookie to 'es'
+  const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value;
+  const resolvedLocale = cookieLocale === 'es' ? 'es' : 'en';
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-locale', resolvedLocale);
+  return NextResponse.next({
+    request: { headers: requestHeaders },
+  });
 }
 
 export const config = {
