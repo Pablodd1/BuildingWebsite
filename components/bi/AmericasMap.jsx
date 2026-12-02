@@ -2,13 +2,16 @@
 
 import { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import americasCountries from '../../static_data/americas_countries.json';
 import { useLanguage } from '../../utils/LanguageContext';
 
 const COUNTRY_PINS = [
   {
     id: 'us',
+    iso: 'US',
     es: 'Estados Unidos',
     en: 'United States',
+    cityLabel: 'Doral, Miami (HQ)',
     roleEs: 'Sede & Showroom · Doral, Miami',
     roleEn: 'Headquarters & Showroom · Doral, Miami',
     coordsLabel: '25.81° N · 80.32° W',
@@ -18,8 +21,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'mx',
+    iso: 'MX',
     es: 'México',
     en: 'Mexico',
+    cityLabel: 'México',
     roleEs: 'Red Comercial Activa',
     roleEn: 'Active Distribution Network',
     coordsLabel: '19.43° N · 99.13° W',
@@ -28,8 +33,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'gt',
+    iso: 'GT',
     es: 'Guatemala',
     en: 'Guatemala',
+    cityLabel: 'Guatemala',
     roleEs: 'Distribución & Proyectos',
     roleEn: 'Distribution & Projects',
     coordsLabel: '14.63° N · 90.51° W',
@@ -38,8 +45,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'sv',
+    iso: 'SV',
     es: 'El Salvador',
     en: 'El Salvador',
+    cityLabel: 'El Salvador',
     roleEs: 'Distribución & Proyectos',
     roleEn: 'Distribution & Projects',
     coordsLabel: '13.69° N · 89.22° W',
@@ -48,8 +57,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'hn',
+    iso: 'HN',
     es: 'Honduras',
     en: 'Honduras',
+    cityLabel: 'Honduras',
     roleEs: 'Distribución & Proyectos',
     roleEn: 'Distribution & Projects',
     coordsLabel: '14.07° N · 87.19° W',
@@ -58,8 +69,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'do',
+    iso: 'DO',
     es: 'República Dominicana',
     en: 'Dominican Republic',
+    cityLabel: 'Rep. Dominicana',
     roleEs: 'Hub Caribe',
     roleEn: 'Caribbean Trade Hub',
     coordsLabel: '18.49° N · 69.93° W',
@@ -68,8 +81,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'co',
+    iso: 'CO',
     es: 'Colombia',
     en: 'Colombia',
+    cityLabel: 'Medellín (Showroom)',
     roleEs: 'Showroom Aliado · Medellín',
     roleEn: 'Partner Showroom · Medellín',
     coordsLabel: '6.24° N · 75.58° W',
@@ -79,8 +94,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 've',
+    iso: 'VE',
     es: 'Venezuela',
     en: 'Venezuela',
+    cityLabel: 'Venezuela',
     roleEs: 'Red Comercial Activa',
     roleEn: 'Active Distribution Network',
     coordsLabel: '10.48° N · 66.90° W',
@@ -89,8 +106,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'ec',
+    iso: 'EC',
     es: 'Ecuador',
     en: 'Ecuador',
+    cityLabel: 'Ecuador',
     roleEs: 'Distribución & Proyectos',
     roleEn: 'Distribution & Projects',
     coordsLabel: '0.18° S · 78.47° W',
@@ -99,8 +118,10 @@ const COUNTRY_PINS = [
   },
   {
     id: 'pe',
+    iso: 'PE',
     es: 'Perú',
     en: 'Peru',
+    cityLabel: 'Perú',
     roleEs: 'Distribución & Proyectos',
     roleEn: 'Distribution & Projects',
     coordsLabel: '12.05° S · 77.04° W',
@@ -109,46 +130,58 @@ const COUNTRY_PINS = [
   },
 ];
 
-// Stylized Americas continent polygons [lon, lat] for crisp architectural dot-matrix projection
-const AMERICAS_POLYS = [
-  // North America + Mexico + Central America
-  [
-    [-165, 65], [-135, 70], [-95, 70], [-60, 52], [-66, 44], [-75, 36],
-    [-80, 25], [-83, 29], [-90, 29], [-97, 26], [-96, 19], [-90, 21],
-    [-87, 21], [-88, 16], [-83, 15], [-83, 10], [-78, 8], [-82, 8],
-    [-85, 11], [-92, 14], [-105, 19], [-110, 24], [-115, 31], [-124, 40],
-    [-125, 49], [-140, 59], [-165, 62],
-  ],
-  // Caribbean (Cuba / Hispaniola / DR footprint)
-  [[-84, 22], [-74, 20], [-68, 18.2], [-72, 19.6], [-80, 23]],
-  // South America
-  [
-    [-78, 9], [-72, 12], [-62, 10.5], [-50, 1], [-35, -6], [-39, -18],
-    [-46, -24], [-53, -33], [-64, -42], [-68, -54], [-74, -52], [-73, -38],
-    [-71, -20], [-77, -12], [-81, -5], [-79, 2], [-78, 9],
-  ],
-];
+const ACTIVE_ISO_SET = new Set(COUNTRY_PINS.map((p) => p.iso));
 
-function pointInPoly(lon, lat, poly) {
+function pointInRing(lon, lat, ring) {
   let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i][0];
-    const yi = poly[i][1];
-    const xj = poly[j][0];
-    const yj = poly[j][1];
-    const intersect = yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-9) + xi;
-    if (intersect) inside = !inside;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0];
+    const yi = ring[i][1];
+    const xj = ring[j][0];
+    const yj = ring[j][1];
+    if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-12) + xi) {
+      inside = !inside;
+    }
   }
   return inside;
 }
 
+function findAmericasCountryAt(lon, lat) {
+  for (const feat of americasCountries) {
+    if (feat.iso === 'GL') continue;
+    const polys = feat.type === 'Polygon' ? [feat.coordinates] : feat.coordinates;
+    for (const poly of polys) {
+      if (pointInRing(lon, lat, poly[0])) {
+        let inHole = false;
+        for (let h = 1; h < poly.length; h++) {
+          if (pointInRing(lon, lat, poly[h])) {
+            inHole = true;
+            break;
+          }
+        }
+        if (!inHole) return feat.iso;
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Exact spherical projection centered on (lat=0, lon=0) facing +Z:
+ *   x = R * cos(lat) * sin(lon)
+ *   y = R * sin(lat)
+ *   z = R * cos(lat) * cos(lon)
+ * Nested groups: spinGroup.rotation.y = -lonRad inside tiltGroup.rotation.x = +latRad
+ * brings ANY (lat, lon) dead-center to +Z with North straight up (+Y).
+ */
 function latLonToVec3(lat, lon, radius) {
-  const phi = THREE.MathUtils.degToRad(90 - lat);
-  const theta = THREE.MathUtils.degToRad(lon + 180);
+  const latR = THREE.MathUtils.degToRad(lat);
+  const lonR = THREE.MathUtils.degToRad(lon);
+  const cosLat = Math.cos(latR);
   return new THREE.Vector3(
-    -radius * Math.sin(phi) * Math.cos(theta),
-    radius * Math.cos(phi),
-    radius * Math.sin(phi) * Math.sin(theta)
+    radius * cosLat * Math.sin(lonR),
+    radius * Math.sin(latR),
+    radius * cosLat * Math.cos(lonR)
   );
 }
 
@@ -158,6 +191,10 @@ export default function AmericasMap() {
   const [isDragging, setIsDragging] = useState(false);
 
   const canvasWrapRef = useRef(null);
+  const hqLabelRef = useRef(null);
+  const showroomLabelRef = useRef(null);
+  const activeLabelRef = useRef(null);
+
   const selectedIdRef = useRef('us');
   selectedIdRef.current = selectedId;
 
@@ -169,207 +206,301 @@ export default function AmericasMap() {
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
     } catch {
       return;
     }
 
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 430;
+    const height = container.clientHeight || 450;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 5.15);
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
+    camera.position.set(0, 0, 5.1);
 
-    const globeGroup = new THREE.Group();
-    scene.add(globeGroup);
+    const tiltGroup = new THREE.Group();
+    const spinGroup = new THREE.Group();
+    tiltGroup.add(spinGroup);
+    scene.add(tiltGroup);
 
-    const GLOBE_R = 1.62;
+    const GLOBE_R = 1.68;
 
-    // 1. Minimalist Obsidian-Navy Matte Globe Core
+    // 1. Matte Architectural Midnight-Slate Globe Sphere
     const sphereGeo = new THREE.SphereGeometry(GLOBE_R, 64, 64);
     const sphereMat = new THREE.MeshBasicMaterial({
-      color: 0x0f212e,
+      color: 0x0d1f2c,
       transparent: true,
-      opacity: 0.96,
+      opacity: 0.98,
     });
-    const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
-    globeGroup.add(sphereMesh);
+    spinGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
-    // Subtle Atmospheric Outer Horizon Halo
-    const haloGeo = new THREE.SphereGeometry(GLOBE_R * 1.035, 48, 48);
+    // Rim Aura
+    const haloGeo = new THREE.SphereGeometry(GLOBE_R * 1.032, 48, 48);
     const haloMat = new THREE.MeshBasicMaterial({
       color: 0xd68a50,
       transparent: true,
       opacity: 0.08,
       side: THREE.BackSide,
     });
-    globeGroup.add(new THREE.Mesh(haloGeo, haloMat));
+    spinGroup.add(new THREE.Mesh(haloGeo, haloMat));
 
-    // 2. Ultra-fine Architectural Latitude/Longitude Graticule
+    // 2. Subtle Architectural Graticule restricted to Americas Meridians (-170°W to -30°W)
     const gratMat = new THREE.LineBasicMaterial({
-      color: 0xd68a50,
+      color: 0x5c8fa8,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.14,
     });
-    for (let lat = -60; lat <= 60; lat += 30) {
+    for (let lat = -50; lat <= 70; lat += 20) {
       const pts = [];
-      for (let lon = -180; lon <= 180; lon += 6) {
+      for (let lon = -165; lon <= -30; lon += 4) {
         pts.push(latLonToVec3(lat, lon, GLOBE_R * 1.003));
       }
-      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gratMat));
+      spinGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gratMat));
     }
-    for (let lon = -180; lon < 180; lon += 30) {
+    for (let lon = -150; lon <= -30; lon += 20) {
       const pts = [];
-      for (let lat = -85; lat <= 85; lat += 5) {
+      for (let lat = -56; lat <= 72; lat += 4) {
         pts.push(latLonToVec3(lat, lon, GLOBE_R * 1.003));
       }
-      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gratMat));
+      spinGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gratMat));
     }
 
-    // 3. Crisp 3D Architectural Dot-Matrix Continents (Americas highlighted in warm champagne/silver)
-    const dotPositions = [];
-    const dotColors = [];
-    const americasColor = new THREE.Color(0xe7c7a4);
-    const ambientColor = new THREE.Color(0x28475c);
-
-    const N = 3400;
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = goldenAngle * i;
-      const x = Math.cos(theta) * rAtY;
-      const z = Math.sin(theta) * rAtY;
-
-      const lat = THREE.MathUtils.radToDeg(Math.asin(y));
-      const lon = THREE.MathUtils.radToDeg(Math.atan2(z, -x)) - 180;
-      const normLon = ((lon + 540) % 360) - 180;
-
-      const isAmericas = AMERICAS_POLYS.some((poly) => pointInPoly(normLon, lat, poly));
-      if (!isAmericas && i % 3 !== 0) continue;
-
-      const vec = latLonToVec3(lat, normLon, isAmericas ? GLOBE_R * 1.012 : GLOBE_R * 1.006);
-      dotPositions.push(vec.x, vec.y, vec.z);
-      const col = isAmericas ? americasColor : ambientColor;
-      dotColors.push(col.r, col.g, col.b);
-    }
-
-    const dotGeo = new THREE.BufferGeometry();
-    dotGeo.setAttribute('position', new THREE.Float32BufferAttribute(dotPositions, 3));
-    dotGeo.setAttribute('color', new THREE.Float32BufferAttribute(dotColors, 3));
-    const dotMat = new THREE.PointsMaterial({
-      size: 0.026,
-      vertexColors: true,
+    // 3. Truthful Natural Earth 110m Country Borders (Americas ONLY — no other continents!)
+    const countryBorderGroups = {};
+    const contextBorderMat = new THREE.LineBasicMaterial({
+      color: 0x527a92,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.42,
     });
-    globeGroup.add(new THREE.Points(dotGeo, dotMat));
 
-    // 4. Country Pin Beacons + Elevated 3D Copper Logistics Arcs from Miami HQ
+    americasCountries.forEach((feat) => {
+      if (feat.iso === 'GL') return; // Keep focus tightly on Americas corridor
+      const isTarget = ACTIVE_ISO_SET.has(feat.iso);
+      const mat = isTarget
+        ? new THREE.LineBasicMaterial({
+            color: 0xe3be96,
+            transparent: true,
+            opacity: 0.78,
+          })
+        : contextBorderMat;
+
+      const polys = feat.type === 'Polygon' ? [feat.coordinates] : feat.coordinates;
+      polys.forEach((poly) => {
+        const ring = poly[0];
+        if (!ring || ring.length < 3) return;
+        // Skip extreme far-east wrap fragments (> +160 lon)
+        if (ring.some(([lon]) => lon > 0)) return;
+        const pts = ring.map(([lon, lat]) =>
+          latLonToVec3(lat, lon, GLOBE_R * (isTarget ? 1.008 : 1.004))
+        );
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+        spinGroup.add(line);
+      });
+
+      if (isTarget) {
+        countryBorderGroups[feat.iso] = mat;
+      }
+    });
+
+    // 4. High-Density Equal-Area Spherical Dot Matrix Strictly Inside Real Americas Polygons
+    const americasPtsPos = [];
+    const activePtsByIso = {};
+    COUNTRY_PINS.forEach((p) => {
+      activePtsByIso[p.iso] = [];
+    });
+
+    const addSample = (lat, lon, activeOnly = false) => {
+      const hitIso = findAmericasCountryAt(lon, lat);
+      if (!hitIso) return;
+      const isTarget = ACTIVE_ISO_SET.has(hitIso);
+      if (activeOnly && !isTarget) return;
+      const vec = latLonToVec3(lat, lon, GLOBE_R * (isTarget ? 1.009 : 1.005));
+      if (isTarget) {
+        activePtsByIso[hitIso].push(vec.x, vec.y, vec.z);
+      } else {
+        americasPtsPos.push(vec.x, vec.y, vec.z);
+      }
+    };
+
+    for (let lat = -56; lat <= 72; lat += 1.15) {
+      const stepLon = 1.15 / Math.max(0.22, Math.cos((lat * Math.PI) / 180));
+      for (let lon = -168; lon <= -34; lon += stepLon) {
+        addSample(lat, lon, false);
+      }
+    }
+
+    // Extra precision fill inside Central America & Caribbean so GT, SV, HN, DO render crisply
+    for (let lat = 12; lat <= 21; lat += 0.38) {
+      for (let lon = -93; lon <= -68; lon += 0.38) {
+        addSample(lat, lon, true);
+      }
+    }
+
+    // Non-target Americas landmass dots (e.g. Canada, Brazil, Argentina, etc.)
+    const contextDotGeo = new THREE.BufferGeometry();
+    contextDotGeo.setAttribute('position', new THREE.Float32BufferAttribute(americasPtsPos, 3));
+    spinGroup.add(
+      new THREE.Points(
+        contextDotGeo,
+        new THREE.PointsMaterial({
+          size: 0.017,
+          color: 0x3b637c,
+          transparent: true,
+          opacity: 0.65,
+        })
+      )
+    );
+
+    // Individual Points layers per active country so the hovered/selected country highlights dynamically
+    const countryDotMats = {};
+    Object.entries(activePtsByIso).forEach(([iso, arr]) => {
+      if (arr.length === 0) return;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+      const mat = new THREE.PointsMaterial({
+        size: 0.022,
+        color: 0xd9b896,
+        transparent: true,
+        opacity: 0.85,
+      });
+      spinGroup.add(new THREE.Points(geo, mat));
+      countryDotMats[iso] = mat;
+    });
+
+    // 5. Truthful City/Country Beacons + Elevated 3D Copper Logistics Arcs from Miami HQ
     const hqPin = COUNTRY_PINS[0];
-    const hqPos = latLonToVec3(hqPin.lat, hqPin.lon, GLOBE_R * 1.022);
+    const hqPos = latLonToVec3(hqPin.lat, hqPin.lon, GLOBE_R * 1.018);
     const pinMeshes = {};
+    const clickableTargets = [];
     const arcPackets = [];
 
     COUNTRY_PINS.forEach((pin) => {
-      const pos = latLonToVec3(pin.lat, pin.lon, GLOBE_R * 1.024);
-      const beaconGeo = new THREE.SphereGeometry(pin.highlight ? 0.036 : 0.024, 16, 16);
+      const pos = latLonToVec3(pin.lat, pin.lon, GLOBE_R * 1.022);
+      const beaconGeo = new THREE.SphereGeometry(pin.highlight ? 0.032 : 0.023, 18, 18);
       const beaconMat = new THREE.MeshBasicMaterial({
         color: pin.highlight === 'hq' ? 0xd68a50 : 0xffffff,
       });
       const beacon = new THREE.Mesh(beaconGeo, beaconMat);
       beacon.position.copy(pos);
-      globeGroup.add(beacon);
+      beacon.userData = { pinId: pin.id };
+      spinGroup.add(beacon);
+      clickableTargets.push(beacon);
 
-      // Minimal ring halo around pin
-      const ringGeo = new THREE.RingGeometry(0.044, 0.056, 24);
+      // Subtle architectural surface reticle ring
+      const ringGeo = new THREE.RingGeometry(0.04, 0.052, 28);
       const ringMat = new THREE.MeshBasicMaterial({
         color: pin.highlight === 'hq' ? 0xd68a50 : 0xe7c7a4,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: pin.highlight ? 0.85 : 0.4,
+        opacity: pin.highlight ? 0.88 : 0.45,
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.position.copy(pos);
       ring.lookAt(pos.clone().multiplyScalar(2));
-      globeGroup.add(ring);
+      spinGroup.add(ring);
 
       pinMeshes[pin.id] = { beacon, ring, pos, pin };
 
       if (pin.id !== 'us') {
         const mid = hqPos.clone().add(pos).multiplyScalar(0.5);
         const dist = hqPos.distanceTo(pos);
-        mid.normalize().multiplyScalar(GLOBE_R + 0.14 + dist * 0.24);
+        mid.normalize().multiplyScalar(GLOBE_R + 0.1 + dist * 0.22);
         const curve = new THREE.QuadraticBezierCurve3(hqPos, mid, pos);
-        const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
+        const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
         const arcMat = new THREE.LineBasicMaterial({
           color: pin.highlight === 'showroom' ? 0xd68a50 : 0x6ea0ba,
           transparent: true,
-          opacity: pin.highlight === 'showroom' ? 0.72 : 0.24,
+          opacity: pin.highlight === 'showroom' ? 0.72 : 0.26,
         });
-        globeGroup.add(new THREE.Line(arcGeo, arcMat));
+        spinGroup.add(new THREE.Line(arcGeo, arcMat));
 
-        const pulseGeo = new THREE.SphereGeometry(0.016, 10, 10);
+        const pulseGeo = new THREE.SphereGeometry(0.015, 10, 10);
         const pulseMat = new THREE.MeshBasicMaterial({
           color: 0xe7a570,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.92,
         });
         const pulse = new THREE.Mesh(pulseGeo, pulseMat);
-        globeGroup.add(pulse);
-        arcPackets.push({ curve, pulse, speed: 0.22 + (pin.id.charCodeAt(0) % 5) * 0.04, t: Math.random(), arcMat, id: pin.id });
+        spinGroup.add(pulse);
+        arcPackets.push({
+          curve,
+          pulse,
+          speed: 0.2 + (pin.id.charCodeAt(0) % 4) * 0.04,
+          t: Math.random(),
+          arcMat,
+          id: pin.id,
+        });
       }
     });
 
-    // Helper: compute target Euler rotation so selected country faces viewer smoothly
-    const getTargetRot = (pin) => {
-      // Because latLonToVec3 puts lon=-180 at +X, center Americas cleanly toward +Z:
-      const targetRotY = THREE.MathUtils.degToRad(-pin.lon - 90);
-      const targetRotX = THREE.MathUtils.degToRad(pin.lat * 0.45);
-      return { x: targetRotX, y: targetRotY };
+    // Exact target orientation centering selected country (slightly blended toward Americas hub -80°W, 14°N so continent stays framed!)
+    const getTargetAngles = (pin) => {
+      const targetLon = pin.lon * 0.65 + -80 * 0.35;
+      const targetLat = pin.lat * 0.65 + 12 * 0.35;
+      return {
+        spinY: -THREE.MathUtils.degToRad(targetLon),
+        tiltX: THREE.MathUtils.degToRad(targetLat),
+      };
     };
 
-    const initialTarget = getTargetRot(hqPin);
-    globeGroup.rotation.set(initialTarget.x, initialTarget.y, 0);
+    const startAngles = getTargetAngles(hqPin);
+    spinGroup.rotation.y = startAngles.spinY;
+    tiltGroup.rotation.x = startAngles.tiltX;
 
-    // Interactive pointer drag state (no scroll hijack)
+    // Interactive Pointer Drag + Click-to-Select Raycasting
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
     let pointerDown = false;
+    let movedDist = 0;
     let lastX = 0;
     let lastY = 0;
-    let dragOffsetX = 0;
-    let dragOffsetY = 0;
-    let dragTimeout = null;
+    let dragSpinOffset = 0;
+    let dragTiltOffset = 0;
 
     const el = renderer.domElement;
     const onDown = (e) => {
       pointerDown = true;
+      movedDist = 0;
       setIsDragging(true);
       lastX = e.clientX;
       lastY = e.clientY;
-      if (dragTimeout) clearTimeout(dragTimeout);
     };
     const onMove = (e) => {
       if (!pointerDown) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
+      movedDist += Math.hypot(dx, dy);
       lastX = e.clientX;
       lastY = e.clientY;
-      dragOffsetY += dx * 0.006;
-      dragOffsetX = THREE.MathUtils.clamp(dragOffsetX + dy * 0.005, -0.55, 0.55);
+      dragSpinOffset += dx * 0.006;
+      dragTiltOffset = THREE.MathUtils.clamp(dragTiltOffset + dy * 0.005, -0.65, 0.65);
     };
-    const onUp = () => {
+    const onUp = (e) => {
       if (!pointerDown) return;
       pointerDown = false;
       setIsDragging(false);
-      dragTimeout = setTimeout(() => {
-        dragOffsetX *= 0.2;
-        dragOffsetY *= 0.2;
-      }, 2800);
+
+      // Clean tap/click without drag -> raycast 3D pins on globe
+      if (movedDist < 6) {
+        const rect = el.getBoundingClientRect();
+        pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObjects(clickableTargets, false);
+        if (hits.length > 0 && hits[0].object.userData?.pinId) {
+          dragSpinOffset = 0;
+          dragTiltOffset = 0;
+          setSelectedId(hits[0].object.userData.pinId);
+        }
+      }
     };
 
     el.addEventListener('pointerdown', onDown);
@@ -379,12 +510,29 @@ export default function AmericasMap() {
     const onResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
-      const h = container.clientHeight || 430;
+      const h = container.clientHeight || 450;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
+
+    const projectLabel = (pinObj, domEl) => {
+      if (!domEl || !pinObj) return;
+      const worldPos = pinObj.pos.clone().applyMatrix4(spinGroup.matrixWorld);
+      const facingCamera = worldPos.z > 0.25;
+      if (!facingCamera) {
+        domEl.style.opacity = '0';
+        return;
+      }
+      const ndc = worldPos.project(camera);
+      const w = container.clientWidth || 560;
+      const h = container.clientHeight || 450;
+      const px = (ndc.x * 0.5 + 0.5) * w;
+      const py = (-ndc.y * 0.5 + 0.5) * h;
+      domEl.style.transform = `translate(${px}px, ${py}px) translate(10px, -50%)`;
+      domEl.style.opacity = '1';
+    };
 
     let rafId;
     const clock = new THREE.Clock();
@@ -394,26 +542,39 @@ export default function AmericasMap() {
       const dt = Math.min(clock.getDelta(), 0.05);
 
       const sel = COUNTRY_PINS.find((p) => p.id === selectedIdRef.current) || hqPin;
-      const baseRot = getTargetRot(sel);
-      const idleSway = pointerDown ? 0 : Math.sin(elapsed * 0.35) * 0.06;
+      const base = getTargetAngles(sel);
+      const sway = pointerDown ? 0 : Math.sin(elapsed * 0.3) * 0.035;
 
       if (!pointerDown) {
-        dragOffsetX = THREE.MathUtils.lerp(dragOffsetX, 0, 0.02);
-        dragOffsetY = THREE.MathUtils.lerp(dragOffsetY, 0, 0.02);
+        dragSpinOffset = THREE.MathUtils.lerp(dragSpinOffset, 0, 0.015);
+        dragTiltOffset = THREE.MathUtils.lerp(dragTiltOffset, 0, 0.015);
       }
 
-      globeGroup.rotation.y = THREE.MathUtils.lerp(
-        globeGroup.rotation.y,
-        baseRot.y + dragOffsetY + idleSway,
-        0.075
+      spinGroup.rotation.y = THREE.MathUtils.lerp(
+        spinGroup.rotation.y,
+        base.spinY + dragSpinOffset + sway,
+        0.08
       );
-      globeGroup.rotation.x = THREE.MathUtils.lerp(
-        globeGroup.rotation.x,
-        baseRot.x + dragOffsetX,
-        0.075
+      tiltGroup.rotation.x = THREE.MathUtils.lerp(
+        tiltGroup.rotation.x,
+        base.tiltX + dragTiltOffset,
+        0.08
       );
 
-      // Pulse active country pin & ring
+      // Update country polygon highlight brightness
+      Object.entries(countryBorderGroups).forEach(([iso, mat]) => {
+        const isSel = iso === sel.iso;
+        mat.color.setHex(isSel ? 0xd68a50 : 0xe3be96);
+        mat.opacity = isSel ? 0.98 : 0.48;
+      });
+      Object.entries(countryDotMats).forEach(([iso, mat]) => {
+        const isSel = iso === sel.iso;
+        mat.color.setHex(isSel ? 0xf2b578 : 0xbad0dd);
+        mat.size = isSel ? 0.026 : 0.019;
+        mat.opacity = isSel ? 0.96 : 0.72;
+      });
+
+      // Pulse beacons
       Object.values(pinMeshes).forEach(({ beacon, ring, pin }) => {
         const isActive = pin.id === sel.id;
         const scale = isActive ? 1.45 + Math.sin(elapsed * 4) * 0.2 : pin.highlight ? 1.15 : 0.95;
@@ -421,19 +582,28 @@ export default function AmericasMap() {
         beacon.material.color.setHex(
           isActive ? 0xd68a50 : pin.highlight === 'hq' ? 0xe7a570 : 0xffffff
         );
-        ring.scale.setScalar(isActive ? 1.55 + Math.sin(elapsed * 3.5) * 0.22 : 1);
-        ring.material.opacity = isActive ? 0.95 : pin.highlight ? 0.55 : 0.22;
+        ring.scale.setScalar(isActive ? 1.55 + Math.sin(elapsed * 3.5) * 0.2 : 1);
+        ring.material.opacity = isActive ? 0.95 : pin.highlight ? 0.55 : 0.25;
       });
 
-      // Animate glowing cargo/trade packets along 3D arcs
+      // Animate cargo/trade route packets
       arcPackets.forEach((pkt) => {
         const activeArc = pkt.id === sel.id;
-        pkt.t = (pkt.t + (dt || 0.016) * (activeArc ? 0.45 : pkt.speed)) % 1;
+        pkt.t = (pkt.t + (dt || 0.016) * (activeArc ? 0.48 : pkt.speed)) % 1;
         pkt.pulse.position.copy(pkt.curve.getPoint(pkt.t));
         pkt.pulse.scale.setScalar(activeArc ? 1.55 : 0.9);
-        pkt.arcMat.opacity = activeArc ? 0.88 : pkt.id === 'co' ? 0.55 : 0.2;
+        pkt.arcMat.opacity = activeArc ? 0.9 : pkt.id === 'co' ? 0.52 : 0.22;
         pkt.arcMat.color.setHex(activeArc ? 0xd68a50 : pkt.id === 'co' ? 0xe7a570 : 0x5c8fa8);
       });
+
+      spinGroup.updateMatrixWorld(true);
+      projectLabel(pinMeshes.us, hqLabelRef.current);
+      projectLabel(pinMeshes.co, showroomLabelRef.current);
+      if (sel.id !== 'us' && sel.id !== 'co') {
+        projectLabel(pinMeshes[sel.id], activeLabelRef.current);
+      } else if (activeLabelRef.current) {
+        activeLabelRef.current.style.opacity = '0';
+      }
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
@@ -443,7 +613,6 @@ export default function AmericasMap() {
 
     return () => {
       cancelAnimationFrame(rafId);
-      if (dragTimeout) clearTimeout(dragTimeout);
       el.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
@@ -454,20 +623,20 @@ export default function AmericasMap() {
 
   return (
     <div className="rounded-[28px] bg-[#101f29] border border-white/10 p-4 sm:p-6 shadow-[0_28px_70px_rgba(10,22,30,0.28)] text-white">
-      <div className="grid grid-cols-1 lg:grid-cols-[1.22fr_0.78fr] gap-6 items-stretch">
-        {/* Interactive 3D Architectural Globe Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.24fr_0.76fr] gap-6 items-stretch">
+        {/* Interactive 3D Architectural Americas Globe Stage */}
         <div
-          className="relative min-h-[380px] sm:min-h-[450px] rounded-[22px] overflow-hidden border border-white/10 flex flex-col justify-between"
+          className="relative min-h-[400px] sm:min-h-[460px] rounded-[22px] overflow-hidden border border-white/10 flex flex-col justify-between"
           style={{
             background:
-              'radial-gradient(circle at 50% 45%, #19364a 0%, #0d1d28 65%, #09141c 100%)',
+              'radial-gradient(circle at 50% 45%, #163245 0%, #0d1d28 68%, #09141c 100%)',
           }}
         >
           {/* Minimalist Architectural Top Telemetry HUD */}
-          <div className="relative z-10 flex items-center justify-between gap-3 px-5 pt-4 pointer-events-none">
+          <div className="relative z-20 flex items-center justify-between gap-3 px-5 pt-4 pointer-events-none">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono uppercase tracking-[0.18em] text-[#e7a570]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#d68a50] animate-pulse" />
-              <span>{isEs ? '10 Países · Red 3D' : '10 Countries · 3D Atlas'}</span>
+              <span>{isEs ? 'América · 10 Países' : 'The Americas · 10 Countries'}</span>
             </div>
             <span className="text-[11px] font-mono text-[#9cb0bc]">{activePin.coordsLabel}</span>
           </div>
@@ -478,12 +647,37 @@ export default function AmericasMap() {
             className={`absolute inset-0 w-full h-full touch-none select-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
-            aria-label={isEs ? 'Globo 3D interactivo de las Américas' : 'Interactive 3D Globe of the Americas'}
+            aria-label={isEs ? 'Globo 3D interactivo de América' : 'Interactive 3D Globe of the Americas'}
           />
 
-          {/* Bottom Floating Minimalist Active Location Pill */}
-          <div className="relative z-10 flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pointer-events-none">
-            <div className="rounded-2xl bg-[#0a1720]/80 backdrop-blur-md border border-white/12 px-4 py-2.5">
+          {/* Dynamic Screen-Projected Architectural Pin Tags */}
+          <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+            <div
+              ref={hqLabelRef}
+              className="absolute top-0 left-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-[#d68a50] text-white text-[10px] font-bold whitespace-nowrap shadow-md"
+              style={{ opacity: 0 }}
+            >
+              Doral, Miami (HQ)
+            </div>
+            <div
+              ref={showroomLabelRef}
+              className="absolute top-0 left-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-white text-[#142d3d] text-[10px] font-bold whitespace-nowrap shadow-md"
+              style={{ opacity: 0 }}
+            >
+              Medellín (Showroom)
+            </div>
+            <div
+              ref={activeLabelRef}
+              className="absolute top-0 left-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-[#142d3d]/95 border border-[#d68a50] text-[#e7a570] text-[10px] font-bold whitespace-nowrap shadow-md"
+              style={{ opacity: 0 }}
+            >
+              {isEs ? activePin.es : activePin.en}
+            </div>
+          </div>
+
+          {/* Bottom Floating Active Country Detail */}
+          <div className="relative z-20 flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pointer-events-none">
+            <div className="rounded-2xl bg-[#0a1720]/85 backdrop-blur-md border border-white/12 px-4 py-2.5">
               <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#d68a50]">
                 {isEs ? activePin.roleEs : activePin.roleEn}
               </p>
@@ -492,12 +686,12 @@ export default function AmericasMap() {
               </p>
             </div>
             <span className="text-[10px] uppercase tracking-[0.18em] text-[#8aa1af] font-semibold bg-[#0a1720]/65 px-3 py-1.5 rounded-full border border-white/10">
-              {isEs ? 'Arrastra para rotar en 3D' : 'Drag to orbit 3D'}
+              {isEs ? 'Arrastra o haz clic en un pin' : 'Drag or click any 3D pin'}
             </span>
           </div>
         </div>
 
-        {/* Right Side: Minimalist Country Matrix + HQ & Showroom Cards */}
+        {/* Right Side: 10 Country Matrix + HQ & Showroom Cards */}
         <div className="flex flex-col justify-between gap-4">
           <div className="grid grid-cols-2 gap-2">
             {COUNTRY_PINS.map((pin) => {

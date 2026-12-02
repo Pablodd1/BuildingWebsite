@@ -1,4 +1,4 @@
-import { headers, cookies } from 'next/headers';
+import { headers } from 'next/headers';
 import { siteSettings } from './siteSettings';
 import seoOverrides from '../static_data/seo_overrides.json';
 
@@ -9,10 +9,7 @@ export async function getRequestLocale() {
   try {
     const h = await headers();
     const hdrLoc = h.get('x-locale');
-    if (hdrLoc === 'en' || hdrLoc === 'es') return hdrLoc;
-    const c = await cookies();
-    const cookieLoc = c.get('NEXT_LOCALE')?.value;
-    if (cookieLoc === 'en' || cookieLoc === 'es') return cookieLoc;
+    if (hdrLoc === 'es' || hdrLoc === 'en') return hdrLoc;
   } catch {
     // Static generation fallback
   }
@@ -62,7 +59,7 @@ export async function buildPageMetadata({
       languages: {
         en: enUrl,
         es: esUrl,
-        'x-default': enUrl,
+        'x-default': `${BASE_URL}${normalizedPath}`,
       },
     },
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },

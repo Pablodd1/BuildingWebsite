@@ -99,6 +99,7 @@ const requiredAssets = [
   'public/videos/hero-video.mp4',
   'public/catalogs/catalogo-building-latam-es.pdf',
   'public/catalogs/product-catalog-usa-en.pdf',
+  'static_data/americas_countries.json',
   'public/raster/interior.webp',
   'public/raster/exterior.webp',
   'public/raster/containers.webp',

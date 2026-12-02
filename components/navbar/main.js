@@ -20,7 +20,8 @@ export default function NavBar() {
     switchLanguage(targetLang);
     const current = pathname || '/';
     const stripped = current.replace(/^\/(es|en)(?=\/|$)/, '') || '/';
-    const nextPath = `/${targetLang}${stripped === '/' ? '/' : stripped}`;
+    const nextPath =
+      targetLang === 'en' ? stripped : `/es${stripped === '/' ? '/' : stripped}`;
     router.push(nextPath);
   };
 
