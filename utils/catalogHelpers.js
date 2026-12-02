@@ -57,7 +57,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Paredes',
     title_en: 'Walls',
-    image: '/raster/bi/bi-wpc-office-lobby.webp',
+    image: '/raster/products/14123302.webp',
     match: (p) =>
       p.collection === 'INTERIOR' &&
       (p.category === 'PAREDES' || p.category === 'CIELO RASO PVC' || p.category === 'ILUMINACION'),
@@ -67,7 +67,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Láminas',
     title_en: 'Sheets',
-    image: '/raster/bi/bi-marble-feature-wall.webp',
+    image: '/raster/products/14121202.webp',
     match: (p) => p.collection === 'INTERIOR' && p.category === 'LAMINAS',
   },
   {
@@ -75,7 +75,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Paneles WPC',
     title_en: 'WPC Panels',
-    image: '/raster/bi/bi-wpc-fluted-interior.webp',
+    image: '/raster/products/14124925.webp',
     match: (p) =>
       p.collection === 'INTERIOR' &&
       (p.category === 'PANELES WPC Y ANGULOS' || p.category === 'LISTONES'),
@@ -85,7 +85,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Pisos',
     title_en: 'Flooring',
-    image: '/raster/bi/bi-marble-hospitality.webp',
+    image: '/raster/products/14112211.webp',
     match: (p) => p.collection === 'INTERIOR' && p.category === 'PISOS',
   },
   {
@@ -93,7 +93,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Zócalos',
     title_en: 'Baseboards',
-    image: '/raster/product.jpg',
+    image: '/raster/products/14112413.webp',
     match: (p) => p.category === 'ZOCALOS',
   },
   {
@@ -101,7 +101,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Cintas',
     title_en: 'Tapes',
-    image: '/raster/interior.webp',
+    image: '/raster/products/14201201.webp',
     match: (p) => p.category === 'CINTAS',
   },
   {
@@ -109,7 +109,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Pegantes',
     title_en: 'Adhesives',
-    image: '/raster/product.jpg',
+    image: '/raster/products/14212102.webp',
     match: (p) => p.category === 'PEGANTES',
   },
   {
@@ -117,7 +117,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Interior',
     title_es: 'Jardines artificiales',
     title_en: 'Artificial Gardens',
-    image: '/raster/exterior.webp',
+    image: '/raster/products/14124205.webp',
     match: (p) => p.category === 'JARDINES ARTIFICIALES',
   },
   {
@@ -125,7 +125,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Exterior',
     title_es: 'Listones WPC',
     title_en: 'WPC Slats',
-    image: '/raster/exterior.webp',
+    image: '/raster/products/14123001.webp',
     match: (p) => p.collection === 'EXTERIOR' && p.subcategory === 'LISTONES WPC EXTERIOR',
   },
   {
@@ -133,7 +133,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Exterior',
     title_es: 'Paneles WPC',
     title_en: 'WPC Panels',
-    image: '/raster/top.jpg',
+    image: '/raster/products/14122205.webp',
     match: (p) =>
       p.collection === 'EXTERIOR' &&
       ['PANELES WPC EXTERIOR', 'FACHADA DECK', 'FACHADA EXTERIOR PVC', 'POLIFACHADA'].includes(
@@ -145,7 +145,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Exterior',
     title_es: 'Pisos deck',
     title_en: 'Decking',
-    image: '/raster/bi/bi-wpc-outdoor-deck.webp',
+    image: '/raster/products/14113002.webp',
     match: (p) => p.subcategory === 'PISOS DECK',
   },
   {
@@ -153,7 +153,7 @@ export const CATALOG_COLLECTIONS = [
     scope: 'Exterior',
     title_es: 'Cubiertas UPVC',
     title_en: 'UPVC Roofing',
-    image: '/raster/containers.webp',
+    image: '/raster/products/14081101.webp',
     match: (p) => p.category === 'CUBIERTAS UPVC',
   },
 ];

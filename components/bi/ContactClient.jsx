@@ -9,14 +9,17 @@ import {
   Facebook,
   Instagram,
   Mail,
-  MapPin,
   MessageCircle,
   Phone,
   Send,
-  UserCheck,
 } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
+import {
+  IconAdvisorDrafting,
+  IconArchitecturalSlab,
+  IconContainerFrame,
+} from './BrandIcons';
 
 const TikTokIcon = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -172,8 +175,10 @@ export default function ContactClient() {
             {siteSettings.advisors.map((adv) => (
               <div key={adv.id} className="bi-card p-6 flex flex-col justify-between">
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#f6e7da] text-[#d68a50] flex items-center justify-center mb-4">
-                    <UserCheck className="w-5 h-5" />
+                  <div className="mb-4">
+                    <IconContainerFrame>
+                      <IconAdvisorDrafting />
+                    </IconContainerFrame>
                   </div>
                   <h3 className="font-heading font-bold text-lg text-[#17242e]">{adv.name}</h3>
                   <p className="text-xs font-semibold text-[#245b77] mt-1">
@@ -328,7 +333,9 @@ export default function ContactClient() {
             </h2>
             <div className="bi-card p-6 space-y-3 bg-[#f4f1eb]/70">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#d68a50] shrink-0 mt-0.5" />
+                <span className="mt-0.5 shrink-0 scale-75">
+                  <IconArchitecturalSlab />
+                </span>
                 <div>
                   <p className="font-bold text-[#17242e] text-sm">{c.showroomAddress}</p>
                 </div>

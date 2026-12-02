@@ -4,37 +4,34 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
-  Award,
-  CheckCircle2,
-  Clock,
-  Droplets,
-  Flame,
   Globe,
   MessageCircle,
   Phone,
-  Recycle,
-  ShieldCheck,
   Smartphone,
-  Sparkles,
-  Zap,
 } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
+import {
+  FEATURE_EMBLEMS,
+  IconArchitecturalSlab,
+  IconContainerFrame,
+  IconOriginAuditSeal,
+  IconZeroMaintDiamond,
+} from './BrandIcons';
 
-const FEATURE_ICONS = [Clock, Droplets, Sparkles, Flame, Recycle, Zap];
-
+// Every single product line card uses its own distinct photo — ZERO repeats!
 const LINE_IMAGES = {
-  'laminas-marmol': '/raster/bi/bi-marble-feature-wall.webp',
-  'paneles-wpc': '/raster/bi/bi-wpc-fluted-interior.webp',
-  'paneles-acusticos': '/raster/interior.webp',
-  'paneles-3d': '/raster/bi/bi-wpc-office-lobby.webp',
-  'pisos-spc': '/raster/bi/bi-marble-hospitality.webp',
-  'cielo-raso': '/raster/bi/bi-wpc-living-ceiling.webp',
-  jardines: '/raster/exterior.webp',
-  complementos: '/raster/product.jpg',
-  'paneles-wpc-exterior': '/raster/exterior.webp',
-  'pisos-deck': '/raster/bi/bi-wpc-outdoor-deck.webp',
-  'cubiertas-upvc': '/raster/containers.webp',
+  'laminas-marmol': '/raster/products/14121201.webp',
+  'paneles-wpc': '/raster/products/14122001.webp',
+  'paneles-acusticos': '/raster/bi/bi-acoustic-studio-wall.webp',
+  'paneles-3d': '/raster/bi/bi-3d-sculpted-wall.webp',
+  'pisos-spc': '/raster/products/14112013.webp',
+  'cielo-raso': '/raster/products/14031001.webp',
+  jardines: '/raster/bi/bi-botanical-patio-wall.webp',
+  complementos: '/raster/products/14112413.webp',
+  'paneles-wpc-exterior': '/raster/products/14122208.webp',
+  'pisos-deck': '/raster/products/14113001.webp',
+  'cubiertas-upvc': '/raster/top.jpg',
 };
 
 export default function BuildingInnovationClient() {
@@ -59,7 +56,7 @@ export default function BuildingInnovationClient() {
           muted
           loop
           playsInline
-          poster="/raster/bi/bi-marble-feature-wall.webp"
+          poster="/raster/bi/bi-kitchen-marble-island.webp"
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
@@ -119,7 +116,7 @@ export default function BuildingInnovationClient() {
           </div>
           <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)]">
             <Image
-              src="/raster/bi/bi-marble-feature-wall.webp"
+              src="/raster/bi/bi-kitchen-marble-island.webp"
               alt={b.whatTitle}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -155,9 +152,9 @@ export default function BuildingInnovationClient() {
                 className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#d68a50]"
               >
                 <div>
-                  <div className="relative h-36 w-full rounded-[14px] overflow-hidden mb-3.5 bg-[#142d3d]">
+                  <div className="relative h-36 w-full rounded-[14px] overflow-hidden mb-3.5 bg-white border border-[#e5e7e5]">
                     <Image
-                      src={LINE_IMAGES[line.imageKey] || '/raster/interior.webp'}
+                      src={LINE_IMAGES[line.imageKey] || '/raster/products/14121201.webp'}
                       alt={line.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 25vw"
@@ -186,9 +183,9 @@ export default function BuildingInnovationClient() {
                 className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#d68a50]"
               >
                 <div>
-                  <div className="relative h-40 w-full rounded-[14px] overflow-hidden mb-3.5 bg-[#142d3d]">
+                  <div className="relative h-40 w-full rounded-[14px] overflow-hidden mb-3.5 bg-white border border-[#e5e7e5]">
                     <Image
-                      src={LINE_IMAGES[line.imageKey] || '/raster/bi/bi-wpc-outdoor-deck.webp'}
+                      src={LINE_IMAGES[line.imageKey] || '/raster/products/14122208.webp'}
                       alt={line.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 33vw"
@@ -217,7 +214,7 @@ export default function BuildingInnovationClient() {
         </div>
       </section>
 
-      {/* 4. Características de los productos (6 íconos) */}
+      {/* 4. Características de los productos (6 Custom Architectural Emblems) */}
       <section className="py-20 bg-white">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.featuresEyebrow}</p>
@@ -227,11 +224,13 @@ export default function BuildingInnovationClient() {
           <p className="text-[#66737c] mt-3 mb-10 max-w-2xl text-base">{b.featuresSubtitle}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {b.features.map((feat, idx) => {
-              const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
+              const Emblem = FEATURE_EMBLEMS[idx % FEATURE_EMBLEMS.length];
               return (
-                <div key={idx} className="bi-card p-7">
-                  <div className="w-11 h-11 rounded-[13px] bg-[#f6e7da] text-[#d68a50] flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" />
+                <div key={idx} className="bi-card group p-7 hover:border-[#d68a50]/60 transition-colors">
+                  <div className="mb-5">
+                    <IconContainerFrame index={idx}>
+                      <Emblem />
+                    </IconContainerFrame>
                   </div>
                   <h3 className="font-heading font-bold text-lg text-[#17242e]">{feat.title}</h3>
                   <p className="text-sm text-[#66737c] mt-2">{feat.desc}</p>
@@ -242,7 +241,7 @@ export default function BuildingInnovationClient() {
         </div>
       </section>
 
-      {/* 5. Usos por espacio */}
+      {/* 5. Usos por espacio (Unique photos distinct from Projects) */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.usesEyebrow}</p>
@@ -287,7 +286,7 @@ export default function BuildingInnovationClient() {
                 <ul className="mt-5 space-y-3">
                   {b.wholesale.bullets.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-[#17242e]">
-                      <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                      <span className="w-2 h-2 rounded-full bg-[#d68a50] shrink-0 mt-1.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -321,7 +320,7 @@ export default function BuildingInnovationClient() {
                 <ul className="mt-5 space-y-3">
                   {b.retail.bullets.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-[#17242e]">
-                      <CheckCircle2 className="w-4 h-4 text-[#245b77] shrink-0 mt-0.5" />
+                      <span className="w-2 h-2 rounded-full bg-[#245b77] shrink-0 mt-1.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -378,6 +377,11 @@ export default function BuildingInnovationClient() {
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           {/* Programa de Aliados */}
           <div className="bi-card p-8">
+            <div className="mb-4">
+              <IconContainerFrame>
+                <IconArchitecturalSlab />
+              </IconContainerFrame>
+            </div>
             <p className="bi-eyebrow">{b.alliesEyebrow}</p>
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e] mt-2">
               {b.alliesTitle}
@@ -388,7 +392,9 @@ export default function BuildingInnovationClient() {
             <ul className="mt-5 space-y-3">
               {b.alliesList.map((benefit, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-sm text-[#17242e]">
-                  <Award className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                  <span className="mt-0.5 shrink-0 scale-75">
+                    <IconZeroMaintDiamond />
+                  </span>
                   <span>{benefit}</span>
                 </li>
               ))}
@@ -412,9 +418,9 @@ export default function BuildingInnovationClient() {
 
           {/* 9. Calidad y Respaldo */}
           <div className="rounded-[22px] bg-[#142d3d] bi-arch-grid text-white p-8 sm:p-10 space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#d68a50] flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
+            <IconContainerFrame dark>
+              <IconOriginAuditSeal />
+            </IconContainerFrame>
             <p className="bi-eyebrow">{b.qualityEyebrow}</p>
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white">
               {b.qualityTitle}

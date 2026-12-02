@@ -368,12 +368,12 @@ export const biDictionary = {
         {
           group: 'In business',
           items: 'Offices · Hotels · Restaurants · Retail stores',
-          image: '/raster/bi/bi-marble-hospitality.webp',
+          image: '/raster/bi/bi-wpc-office-lobby.webp',
         },
         {
           group: 'Outdoors',
           items: 'Facades · Terraces · Pool areas',
-          image: '/raster/bi/bi-wpc-outdoor-deck.webp',
+          image: '/raster/bi/bi-rooftop-terrace-lounge.webp',
         },
       ],
       segmentsEyebrow: 'For Wholesalers & Project Buyers',
@@ -455,7 +455,7 @@ export const biDictionary = {
           type: 'Residential Bathroom',
           location: 'Doral, Miami',
           product: 'PVC Marble Sheet',
-          image: '/raster/bi/bi-marble-bathroom.webp',
+          image: '/raster/bi/bi-hotel-shower-suite.webp',
         },
         {
           title: 'Living Room & Architectural Ceiling',
@@ -1133,12 +1133,12 @@ export const biDictionary = {
         {
           group: 'En tu negocio',
           items: 'Oficinas · Hoteles · Restaurantes · Locales comerciales',
-          image: '/raster/bi/bi-marble-hospitality.webp',
+          image: '/raster/bi/bi-wpc-office-lobby.webp',
         },
         {
           group: 'Al aire libre',
           items: 'Fachadas · Terrazas · Zonas de piscina',
-          image: '/raster/bi/bi-wpc-outdoor-deck.webp',
+          image: '/raster/bi/bi-rooftop-terrace-lounge.webp',
         },
       ],
       segmentsEyebrow: 'Para mayoristas y para cliente final',
@@ -1220,7 +1220,7 @@ export const biDictionary = {
           type: 'Baño residencial',
           location: 'Doral, Miami',
           product: 'Lámina de mármol PVC',
-          image: '/raster/bi/bi-marble-bathroom.webp',
+          image: '/raster/bi/bi-hotel-shower-suite.webp',
         },
         {
           title: 'Sala y cielo raso arquitectónico',

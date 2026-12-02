@@ -3,26 +3,24 @@
 import Image from 'next/image';
 import {
   ArrowUpRight,
-  BarChart3,
   Bot,
-  Building2,
-  CheckCircle2,
-  Clock,
-  Code2,
   Globe,
   Mail,
   MessageCircle,
   Smartphone,
   Sparkles,
-  TrendingUp,
-  Users,
 } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 import { openBuildingAssistant } from '../ui/VirtualFrontDesk';
-
-const SERVICE_ICONS = [Bot, Smartphone, Code2];
-const BENEFIT_ICONS = [Clock, TrendingUp, Users, Sparkles, BarChart3];
+import {
+  IconArchitecturalSlab,
+  IconBuildingAINeural,
+  IconContainerFrame,
+  IconZeroMaintDiamond,
+  TECH_BENEFIT_EMBLEMS,
+  TECH_SERVICE_EMBLEMS,
+} from './BrandIcons';
 
 export default function BuildingTechClient() {
   const { bi, isEs } = useLanguage();
@@ -51,7 +49,7 @@ export default function BuildingTechClient() {
           muted
           loop
           playsInline
-          poster="/raster/bi/bi-building-ai-visualizer.webp"
+          poster="/raster/bi/bi-units-ai-hero.webp"
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
@@ -126,7 +124,7 @@ export default function BuildingTechClient() {
           </div>
           <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)]">
             <Image
-              src="/raster/bi/bi-building-ai-visualizer.webp"
+              src="/raster/bi/bi-units-ai-hero.webp"
               alt={t.whatTitle}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -136,7 +134,7 @@ export default function BuildingTechClient() {
         </div>
       </section>
 
-      {/* 3. Lo que hacemos (3 tarjetas) */}
+      {/* 3. Lo que hacemos (3 Custom Emblems) */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{t.servicesEyebrow}</p>
@@ -145,11 +143,13 @@ export default function BuildingTechClient() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {t.services.map((srv, idx) => {
-              const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
+              const Emblem = TECH_SERVICE_EMBLEMS[idx % TECH_SERVICE_EMBLEMS.length];
               return (
-                <div key={idx} className="bi-card p-7">
-                  <div className="w-12 h-12 rounded-2xl bg-[#f6e7da] text-[#d68a50] flex items-center justify-center mb-5">
-                    <Icon className="w-6 h-6" />
+                <div key={idx} className="bi-card group p-7 hover:border-[#d68a50]/60 transition-colors">
+                  <div className="mb-5">
+                    <IconContainerFrame index={idx}>
+                      <Emblem />
+                    </IconContainerFrame>
                   </div>
                   <h3 className="font-heading font-bold text-xl text-[#17242e]">{srv.title}</h3>
                   <p className="text-sm text-[#66737c] leading-relaxed mt-2.5">{srv.desc}</p>
@@ -172,7 +172,9 @@ export default function BuildingTechClient() {
             <ul className="space-y-2.5">
               {t.botFunctions.map((fn, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-sm text-[#17242e]">
-                  <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                  <span className="mt-0.5 shrink-0 scale-75">
+                    <IconZeroMaintDiamond />
+                  </span>
                   <span>{fn}</span>
                 </li>
               ))}
@@ -191,7 +193,7 @@ export default function BuildingTechClient() {
             <div className="bi-card p-6 bg-[#f4f1eb]/70">
               <div className="relative h-64 w-full rounded-[16px] overflow-hidden mb-5">
                 <Image
-                  src="/raster/bi/bi-wpc-office-lobby.webp"
+                  src="/raster/bi/bi-ai-concierge-desk.webp"
                   alt={t.botTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -268,7 +270,7 @@ export default function BuildingTechClient() {
                 <ul className="space-y-2.5">
                   {t.appWhatList.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#17242e]">
-                      <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#d68a50] shrink-0 mt-1.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -366,7 +368,7 @@ export default function BuildingTechClient() {
         </div>
       </section>
 
-      {/* 7. Beneficios + 8. Sectores */}
+      {/* 7. Beneficios (5 Custom Architectural Emblems) + 8. Sectores */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{t.benefitsEyebrow}</p>
@@ -375,11 +377,13 @@ export default function BuildingTechClient() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {t.benefits.map((ben, idx) => {
-              const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
+              const Emblem = TECH_BENEFIT_EMBLEMS[idx % TECH_BENEFIT_EMBLEMS.length];
               return (
-                <div key={idx} className="bi-card p-6">
-                  <div className="w-10 h-10 rounded-xl bg-[#f6e7da] text-[#d68a50] flex items-center justify-center mb-3.5">
-                    <Icon className="w-5 h-5" />
+                <div key={idx} className="bi-card group p-6 hover:border-[#d68a50]/60 transition-colors">
+                  <div className="mb-4">
+                    <IconContainerFrame index={idx}>
+                      <Emblem />
+                    </IconContainerFrame>
                   </div>
                   <h3 className="font-heading font-bold text-base text-[#17242e]">{ben.title}</h3>
                   <p className="text-xs text-[#66737c] mt-2 leading-relaxed">{ben.desc}</p>
@@ -413,7 +417,7 @@ export default function BuildingTechClient() {
         </div>
       </section>
 
-      {/* 9. Clientes en producción (100% Building Innovation — sin logos de UNITEC) */}
+      {/* 9. Clientes en producción (100% Building Innovation — custom glyphs) */}
       <section className="py-20 bg-white">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{t.clientsEyebrow}</p>
@@ -424,9 +428,9 @@ export default function BuildingTechClient() {
             {t.clients.map((cl, idx) => (
               <div key={idx} className="bi-card p-8 space-y-4 border-t-4 border-t-[#d68a50]">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-[#142d3d] text-[#e7a570] flex items-center justify-center">
-                    <Building2 className="w-5 h-5" />
-                  </div>
+                  <IconContainerFrame>
+                    {idx === 0 ? <IconArchitecturalSlab /> : <IconBuildingAINeural />}
+                  </IconContainerFrame>
                   <span className="px-3 py-1 rounded-full bg-[#f4f1eb] text-[#245b77] text-xs font-bold uppercase tracking-wider">
                     {cl.badge}
                   </span>

@@ -6,24 +6,24 @@ import Image from 'next/image';
 import {
   ArrowRight,
   ArrowUpRight,
-  Award,
   Bot,
-  CheckCircle2,
-  Clock,
-  Cpu,
   Globe,
-  Layers,
   Mail,
   MessageCircle,
   Phone,
-  ShieldCheck,
   Smartphone,
-  Sparkles,
-  Users,
 } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 import AmericasMap from './AmericasMap';
+import {
+  IconArchitecturalSlab,
+  IconBuildingAINeural,
+  IconContainerFrame,
+  IconOriginAuditSeal,
+  IconZeroMaintDiamond,
+  WHY_US_ICONS,
+} from './BrandIcons';
 
 function AnimatedCounter({ value, suffix = '' }) {
   const [display, setDisplay] = useState(value);
@@ -65,8 +65,6 @@ function AnimatedCounter({ value, suffix = '' }) {
     </span>
   );
 }
-
-const VALUE_ICONS = [Sparkles, ShieldCheck, Layers, Cpu, Clock, Users];
 
 export default function HomeClient({ blogs = [] }) {
   const { bi, isEs } = useLanguage();
@@ -140,8 +138,8 @@ export default function HomeClient({ blogs = [] }) {
             </div>
           </div>
 
-          <div className="hidden lg:flex items-center gap-3 absolute right-6 bottom-8 bg-[#101f29]/85 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-full text-xs font-semibold text-[#e3e8eb]">
-            <Award className="w-4 h-4 text-[#d68a50]" />
+          <div className="hidden lg:flex items-center gap-2.5 absolute right-6 bottom-8 bg-[#101f29]/85 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-full text-xs font-semibold text-[#e3e8eb]">
+            <span className="w-2 h-2 rounded-full bg-[#d68a50]" />
             <span>{h.hero.badge}</span>
           </div>
         </div>
@@ -172,7 +170,7 @@ export default function HomeClient({ blogs = [] }) {
               </div>
             </div>
 
-            {/* Dual editorial visuals: Clean Materials + Clean Building AI */}
+            {/* Dual unique editorial visuals: Marble Foyer + AI Studio Overhead */}
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] group">
                 <Image
@@ -190,8 +188,8 @@ export default function HomeClient({ blogs = [] }) {
               </div>
               <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] mt-7 group">
                 <Image
-                  src="/raster/bi/bi-building-ai-visualizer.webp"
-                  alt="Building AI — Room Visualizer & Commerce Tools"
+                  src="/raster/bi/bi-home-ai-studio.webp"
+                  alt="Building AI — Studio Design & Technology"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -225,7 +223,7 @@ export default function HomeClient({ blogs = [] }) {
         </div>
       </section>
 
-      {/* 4. Nuestras Unidades de Negocio (Equilibrio 50/50) */}
+      {/* 4. Nuestras Unidades de Negocio (Equilibrio 50/50 con imágenes distintas) */}
       <section className="py-22 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <div className="mb-10">
@@ -280,7 +278,7 @@ export default function HomeClient({ blogs = [] }) {
               <div>
                 <div className="relative h-64 w-full rounded-[18px] overflow-hidden mb-6 bg-[#142d3d]">
                   <Image
-                    src="/raster/bi/bi-building-ai-visualizer.webp"
+                    src="/raster/bi/bi-home-ai-device.webp"
                     alt={h.units.tech.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -393,7 +391,7 @@ export default function HomeClient({ blogs = [] }) {
         </div>
       </section>
 
-      {/* 6. Presencia Geográfica (10 Países) */}
+      {/* 6. Presencia Geográfica (3D Interactive Americas Globe) */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap">
           <div className="max-w-4xl mb-10">
@@ -412,7 +410,7 @@ export default function HomeClient({ blogs = [] }) {
         </div>
       </section>
 
-      {/* 7. Por Qué Elegirnos (6 Íconos) */}
+      {/* 7. Por Qué Elegirnos (6 Custom Architectural Drafting Emblems) */}
       <section className="py-20 bg-white">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{h.whyUs.eyebrow}</p>
@@ -421,11 +419,16 @@ export default function HomeClient({ blogs = [] }) {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {h.whyUs.items.map((item, idx) => {
-              const Icon = VALUE_ICONS[idx % VALUE_ICONS.length];
+              const Emblem = WHY_US_ICONS[idx % WHY_US_ICONS.length];
               return (
-                <div key={idx} className="bi-card p-7 hover:border-[#d68a50]/50 transition-colors">
-                  <div className="w-11 h-11 rounded-[13px] bg-[#f6e7da] text-[#d68a50] flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" />
+                <div
+                  key={idx}
+                  className="bi-card group p-7 hover:border-[#d68a50]/60 transition-colors"
+                >
+                  <div className="mb-5">
+                    <IconContainerFrame index={idx}>
+                      <Emblem />
+                    </IconContainerFrame>
                   </div>
                   <h3 className="font-heading font-bold text-lg text-[#17242e]">
                     {item.title}
@@ -448,7 +451,7 @@ export default function HomeClient({ blogs = [] }) {
             {h.clients.title}
           </h2>
 
-          {/* Brand & Ecosystem Strip (100% Building Innovation — zero UNITEC logos) */}
+          {/* Brand & Ecosystem Strip (100% Building Innovation — custom architectural glyphs) */}
           <div className="overflow-hidden rounded-[20px] bg-white border border-[#e5e7e5] py-6 px-4 mb-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#66737c] text-center mb-4">
               {h.clients.logosLabel}
@@ -462,19 +465,19 @@ export default function HomeClient({ blogs = [] }) {
                   </span>
                 </div>,
                 <div key={`ai-${dup}`} className="flex items-center gap-2 px-6 opacity-90">
-                  <Bot className="w-5 h-5 text-[#d68a50]" />
+                  <IconBuildingAINeural />
                   <span className="font-heading font-extrabold text-base text-[#245b77] whitespace-nowrap">
                     BUILDING AI
                   </span>
                 </div>,
                 <div key={`app-${dup}`} className="flex items-center gap-2 px-6 opacity-90">
-                  <Globe className="w-5 h-5 text-[#d68a50]" />
+                  <IconArchitecturalSlab />
                   <span className="font-heading font-extrabold text-sm text-[#142d3d] whitespace-nowrap">
                     BUILDINGAPP.US
                   </span>
                 </div>,
                 <div key={`iso-${dup}`} className="flex items-center gap-2 px-6 opacity-80">
-                  <ShieldCheck className="w-5 h-5 text-[#278d62]" />
+                  <IconOriginAuditSeal />
                   <span className="font-heading font-bold text-sm text-[#17242e] whitespace-nowrap">
                     ISO 9001 CERTIFIED QUALITY
                   </span>
@@ -493,7 +496,9 @@ export default function HomeClient({ blogs = [] }) {
                 key={idx}
                 className="bg-white rounded-2xl border border-[#e5e7e5] px-5 py-4 flex items-center gap-3 font-semibold text-sm text-[#17242e]"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0" />
+                <span className="w-7 h-7 rounded-lg bg-[#faf8f4] border border-[#142d3d]/10 flex items-center justify-center shrink-0">
+                  <IconZeroMaintDiamond />
+                </span>
                 <span>{profile}</span>
               </div>
             ))}

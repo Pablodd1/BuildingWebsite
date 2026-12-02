@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, CheckCircle2, Globe, MessageCircle } from 'lucide-react';
+import { ArrowRight, Globe, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
+import { IconZeroMaintDiamond } from './BrandIcons';
 
 export default function UnitsClient() {
   const { bi } = useLanguage();
@@ -19,7 +20,7 @@ export default function UnitsClient() {
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[430px]">
           <div className="relative min-h-[220px] lg:min-h-[430px]">
             <Image
-              src="/raster/bi/bi-marble-feature-wall.webp"
+              src="/raster/bi/bi-units-materials-hero.webp"
               alt={u.biTitle}
               fill
               priority
@@ -33,14 +34,14 @@ export default function UnitsClient() {
           </div>
           <div className="relative min-h-[220px] lg:min-h-[430px]">
             <Image
-              src="/raster/bi/bi-building-ai-visualizer.webp"
+              src="/raster/bi/bi-units-ai-hero.webp"
               alt={u.techTitle}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-[#142d3d]/60" />
+            <div className="absolute inset-0 bg-[#142d3d]/55" />
             <span className="absolute bottom-5 right-6 px-3.5 py-1 rounded-full bg-[#d68a50]/90 text-white text-xs font-bold uppercase tracking-wider">
               {u.rightBadge}
             </span>
@@ -66,7 +67,7 @@ export default function UnitsClient() {
         </div>
       </section>
 
-      {/* 3 & 4. Tarjetas de las dos unidades */}
+      {/* 3 & 4. Tarjetas de las dos unidades (Distinct images) */}
       <section className="py-16 bg-[#f4f1eb]">
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-2 gap-7">
           {/* Tarjeta Building Innovation */}
@@ -74,7 +75,7 @@ export default function UnitsClient() {
             <div>
               <div className="relative h-60 w-full rounded-[18px] overflow-hidden mb-6">
                 <Image
-                  src="/raster/bi/bi-wpc-fluted-interior.webp"
+                  src="/raster/bi/bi-wpc-living-ceiling.webp"
                   alt={u.biTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -90,7 +91,9 @@ export default function UnitsClient() {
               <ul className="mt-5 space-y-2.5">
                 {u.biPoints.map((pt, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-sm font-medium text-[#17242e]">
-                    <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                    <span className="mt-0.5 shrink-0 scale-75">
+                      <IconZeroMaintDiamond />
+                    </span>
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -119,7 +122,7 @@ export default function UnitsClient() {
             <div>
               <div className="relative h-60 w-full rounded-[18px] overflow-hidden mb-6">
                 <Image
-                  src="/raster/bi/bi-building-ai-visualizer.webp"
+                  src="/raster/bi/bi-ai-concierge-desk.webp"
                   alt={u.techTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -135,7 +138,9 @@ export default function UnitsClient() {
               <ul className="mt-5 space-y-2.5">
                 {u.techPoints.map((pt, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-sm font-medium text-[#17242e]">
-                    <CheckCircle2 className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                    <span className="mt-0.5 shrink-0 scale-75">
+                      <IconZeroMaintDiamond />
+                    </span>
                     <span>{pt}</span>
                   </li>
                 ))}

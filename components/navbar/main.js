@@ -115,7 +115,7 @@ export default function NavBar() {
                     <Link href="/unidades/building-innovation" className="block group">
                       <div className="relative h-24 w-full rounded-[10px] overflow-hidden mb-2.5 bg-[#142d3d]">
                         <Image
-                          src="/raster/interior.webp"
+                          src="/raster/bi/bi-units-materials-hero.webp"
                           alt={bi.nav.biCardTitle}
                           fill
                           sizes="210px"
@@ -143,7 +143,7 @@ export default function NavBar() {
                     <Link href="/unidades/building-ai" className="block group">
                       <div className="relative h-24 w-full rounded-[10px] overflow-hidden mb-2.5 bg-[#142d3d]">
                         <Image
-                          src="/raster/bi/bi-building-ai-visualizer.webp"
+                          src="/raster/bi/bi-home-ai-studio.webp"
                           alt={bi.nav.techCardTitle}
                           fill
                           sizes="210px"

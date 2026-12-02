@@ -112,10 +112,29 @@ const requiredAssets = [
   'public/raster/bi/bi-marble-hospitality.webp',
   'public/raster/bi/bi-wpc-living-ceiling.webp',
   'public/raster/bi/bi-wpc-office-lobby.webp',
+  'public/raster/bi/bi-home-ai-studio.webp',
+  'public/raster/bi/bi-home-ai-device.webp',
+  'public/raster/bi/bi-units-materials-hero.webp',
+  'public/raster/bi/bi-units-ai-hero.webp',
+  'public/raster/bi/bi-kitchen-marble-island.webp',
+  'public/raster/bi/bi-acoustic-studio-wall.webp',
+  'public/raster/bi/bi-3d-sculpted-wall.webp',
+  'public/raster/bi/bi-hotel-shower-suite.webp',
+  'public/raster/bi/bi-botanical-patio-wall.webp',
+  'public/raster/bi/bi-rooftop-terrace-lounge.webp',
+  'public/raster/bi/bi-ai-concierge-desk.webp',
 ];
 const missingAssets = requiredAssets.filter((rel) => !fs.existsSync(path.join(ROOT, rel)));
 if (missingAssets.length) fail(`Missing local assets: ${missingAssets.join(', ')}`);
 else pass(`All ${requiredAssets.length} required local media/PDF assets verified on disk`);
+
+const blogsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'static_data', 'blogs_es.json'), 'utf8'));
+const blogImgSet = new Set(blogsData.map((b) => b.image));
+if (blogImgSet.size !== blogsData.length) {
+  fail(`Duplicate images detected across blog articles (${blogImgSet.size}/${blogsData.length} unique)`);
+} else {
+  pass(`All ${blogsData.length} blog articles have unique non-repeating images`);
+}
 
 const unitecImgLeaks = [];
 for (const f of walk(path.join(ROOT, 'components'), ['.js', '.jsx']).concat([
