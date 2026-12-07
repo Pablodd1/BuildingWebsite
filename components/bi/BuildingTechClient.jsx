@@ -30,30 +30,41 @@ export default function BuildingTechClient() {
 
   const demoWaUrl = getWhatsappLink(
     isEs
-      ? 'Hola Building AI, quiero agendar una demo gratis de sus herramientas para mi empresa.'
-      : 'Hello Building AI, I would like to book a free demo of your tools for my business.'
+      ? 'Hola Building IA, quiero agendar una demo gratis de sus herramientas para mi empresa.'
+      : 'Hello Building IA, I would like to book a free demo of your tools for my business.'
   );
 
   const customWaUrl = getWhatsappLink(
     isEs
-      ? 'Hola Building AI, quiero contarles mi proyecto de desarrollo a la medida.'
-      : 'Hello Building AI, I want to tell you about my custom software project.'
+      ? 'Hola Building IA, quiero contarles mi proyecto de desarrollo a la medida.'
+      : 'Hello Building IA, I want to tell you about my custom software project.'
   );
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal (Video + Architectural Grid) */}
+      {/* 1. Banner Principal (Building IA Studio Visual + Video Slot) */}
       <section className="relative min-h-[580px] flex items-center text-white bg-[#142d3d] overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/raster/bi/bi-units-ai-hero.webp"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/videos/hero-video.mp4" type="video/mp4" />
-        </video>
+        {siteSettings.videos?.ia_hero ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/raster/bi/bi-ia-hero-studio.webp"
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src={siteSettings.videos.ia_hero} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            src="/raster/bi/bi-ia-hero-studio.webp"
+            alt="Building IA — Studio & Visualizer Technology"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover animate-bi-kenburns"
+          />
+        )}
         <div
           className="absolute inset-0"
           style={{
@@ -87,7 +98,7 @@ export default function BuildingTechClient() {
               </a>
               <button
                 type="button"
-                onClick={openBuildingAssistant}
+                onClick={() => openBuildingAssistant(isEs ? 'es' : 'en')}
                 className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white cursor-pointer shadow-lg"
               >
                 <Bot className="w-4 h-4" />
@@ -108,7 +119,7 @@ export default function BuildingTechClient() {
         </div>
       </section>
 
-      {/* 2. Qué es Building AI */}
+      {/* 2. Qué es Building IA */}
       <section className="py-20 bg-white">
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -181,7 +192,7 @@ export default function BuildingTechClient() {
             </ul>
             <button
               type="button"
-              onClick={openBuildingAssistant}
+              onClick={() => openBuildingAssistant(isEs ? 'es' : 'en')}
               className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white cursor-pointer"
             >
               <Bot className="w-4 h-4" />
@@ -206,16 +217,29 @@ export default function BuildingTechClient() {
                     <span className="w-2 h-2 rounded-full bg-[#278d62] animate-pulse" />
                     <span>{bi.assistant.onlineBadge}</span>
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-[#66737c]">
-                    EN · ES
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => openBuildingAssistant('es')}
+                      className="px-2 py-0.5 rounded-full bg-[#f4f1eb] hover:bg-[#142d3d] hover:text-white text-[#142d3d] text-[10px] font-bold transition-colors cursor-pointer"
+                    >
+                      Español
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openBuildingAssistant('en')}
+                      className="px-2 py-0.5 rounded-full bg-[#f4f1eb] hover:bg-[#142d3d] hover:text-white text-[#142d3d] text-[10px] font-bold transition-colors cursor-pointer"
+                    >
+                      English
+                    </button>
+                  </div>
                 </div>
                 <p className="text-sm text-[#17242e] bg-[#f4f1eb] rounded-xl px-4 py-3 font-medium">
                   {bi.assistant.openLabel}
                 </p>
                 <button
                   type="button"
-                  onClick={openBuildingAssistant}
+                  onClick={() => openBuildingAssistant(isEs ? 'es' : 'en')}
                   className="w-full bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white cursor-pointer"
                 >
                   <Bot className="w-4 h-4" />
@@ -227,14 +251,14 @@ export default function BuildingTechClient() {
         </div>
       </section>
 
-      {/* 5. Producto Estrella #2: Building AI App (Web, Apple App Store & Google Play) */}
+      {/* 5. Producto Estrella #2: Building App (Web & Apple App Store) */}
       <section className="py-20 bg-[#f4f1eb]">
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 order-2 lg:order-1 space-y-5">
             <div className="relative h-[400px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] border border-[#e5e7e5]">
               <Image
                 src="/raster/bi/bi-building-ai-visualizer.webp"
-                alt="Building AI App — buildingapp.us"
+                alt="Building App — buildingapp.us"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover"
@@ -295,8 +319,8 @@ export default function BuildingTechClient() {
               </div>
             </div>
 
-            {/* Verified App Platforms: buildingapp.us + Apple App Store + Google Play */}
-            <div className="rounded-2xl bg-[#142d3d] text-white p-5 space-y-4">
+            {/* Verified App Platforms: buildingapp.us + Apple App Store */}
+            <div className="rounded-2xl bg-[#142d3d] text-white p-5">
               <div className="flex flex-wrap gap-3">
                 <a
                   href={apps.web_app_url || 'https://buildingapp.us/'}
@@ -317,17 +341,7 @@ export default function BuildingTechClient() {
                   <Smartphone className="w-4 h-4" />
                   <span>{t.appStoreBtn}</span>
                 </a>
-                <a
-                  href={apps.google_play_url || 'https://buildingapp.us/'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bi-pill-btn bi-glass-pill text-white hover:bg-white/20"
-                >
-                  <Smartphone className="w-4 h-4" />
-                  <span>{t.playStoreBtn}</span>
-                </a>
               </div>
-              <p className="text-xs text-[#d4dce1]">{t.playStoreNote}</p>
             </div>
           </div>
         </div>
@@ -470,7 +484,7 @@ export default function BuildingTechClient() {
             </a>
             <a
               href={`mailto:${siteSettings.public_email}?subject=${encodeURIComponent(
-                '[Web - Building Innovation] Building AI Demo'
+                '[Web - Building Innovation] Building IA Demo'
               )}`}
               className="bi-pill-btn bg-white/15 hover:bg-white/25 text-white border border-white/20"
             >

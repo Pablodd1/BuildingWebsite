@@ -5,12 +5,12 @@ import BlogListClient from '../../components/bi/BlogListClient';
 export async function generateMetadata() {
   return buildPageMetadata({
     path: '/blog/',
-    title_es: 'Blog | Tendencias, Productos y Building Tech',
-    title_en: 'Blog | Design Trends, Product Guides & Building Tech',
+    title_es: 'Blog | Tendencias, Productos y Building IA',
+    title_en: 'Blog | Design Trends, Product Guides & Building IA',
     description_es:
-      'Noticias, avances de Building Tech (IA), tendencias de diseño interior, guías de PVC/WPC/SPC y proyectos de Building Innovation.',
+      'Noticias, avances de Building IA, tendencias de diseño interior, guías de PVC/WPC/SPC y proyectos de Building Innovation.',
     description_en:
-      'News, Building Tech AI updates, architectural design trends, PVC/WPC/SPC guides, and project insights from Building Innovation.',
+      'News, Building IA updates, architectural design trends, PVC/WPC/SPC guides, and project insights from Building Innovation.',
   });
 }
 

@@ -131,6 +131,29 @@ h1, h2, h3, h4, h5, h6 {
   animation-play-state: paused;
 }
 
+@keyframes biKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-bi-kenburns {
+  animation: biKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bi-kenburns {
+    animation: none;
+  }
+}
+
 /* Blog rich content typography */
 .bi-prose h2 {
   font-family: var(--font-manrope), sans-serif;

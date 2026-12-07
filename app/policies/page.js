@@ -29,7 +29,7 @@ export default function PoliciesPage() {
               Responsable del tratamiento
             </h2>
             <p>
-              <strong>{siteSettings.brand_name}</strong>, con sede en {siteSettings.doral_address}, es responsable del tratamiento responsable y seguro de los datos suministrados a través de nuestros formularios digitales, canales de atención comercial y herramientas de Building Tech.
+              <strong>{siteSettings.brand_name}</strong>, con sede en {siteSettings.doral_address}, es responsable del tratamiento responsable y seguro de los datos suministrados a través de nuestros formularios digitales, canales de atención comercial y herramientas de Building IA.
             </p>
           </section>
 
@@ -39,7 +39,7 @@ export default function PoliciesPage() {
             </h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>Responder cotizaciones de materiales arquitectónicos y solicitudes de distribución.</li>
-              <li>Coordinar demostraciones y evaluaciones de herramientas tecnológicas de Building Tech.</li>
+              <li>Coordinar demostraciones y evaluaciones de herramientas tecnológicas de Building IA.</li>
               <li>Enviar catálogos técnicos, fichas y boletines mensuales cuando el usuario se suscribe voluntariamente.</li>
               <li>Dar seguimiento comercial vía correo electrónico, llamada o WhatsApp corporativo.</li>
             </ul>

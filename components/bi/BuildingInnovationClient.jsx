@@ -31,7 +31,7 @@ const LINE_IMAGES = {
   complementos: '/raster/products/14112413.webp',
   'paneles-wpc-exterior': '/raster/products/14122208.webp',
   'pisos-deck': '/raster/products/14113001.webp',
-  'cubiertas-upvc': '/raster/top.jpg',
+  'cubiertas-upvc': '/raster/bi/bi-upvc-roofing.webp',
 };
 
 export default function BuildingInnovationClient() {
@@ -49,18 +49,29 @@ export default function BuildingInnovationClient() {
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal (Video) */}
+      {/* 1. Banner Principal (Architectural Backdrop + Video Slot) */}
       <section className="relative min-h-[550px] flex items-center text-white bg-[#142d3d] overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/raster/bi/bi-kitchen-marble-island.webp"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/videos/hero-video.mp4" type="video/mp4" />
-        </video>
+        {siteSettings.videos?.bi_hero ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/raster/bi/bi-kitchen-marble-island.webp"
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src={siteSettings.videos.bi_hero} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            src="/raster/bi/bi-kitchen-marble-island.webp"
+            alt="Building Innovation — Architectural Materials Showcase"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover animate-bi-kenburns"
+          />
+        )}
         <div
           className="absolute inset-0"
           style={{
@@ -472,7 +483,7 @@ export default function BuildingInnovationClient() {
         </div>
       </section>
 
-      {/* 11. Building AI App */}
+      {/* 11. Building App */}
       <section className="py-18 bg-white">
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
@@ -498,7 +509,7 @@ export default function BuildingInnovationClient() {
                 <Smartphone className="w-4 h-4" />
                 <span>Apple App Store</span>
               </a>
-              <Link href="/unidades/building-ai" className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]">
+              <Link href="/unidades/building-ia" className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]">
                 <span>{b.appTeaserCta}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -507,7 +518,7 @@ export default function BuildingInnovationClient() {
           <div className="relative h-76 rounded-[24px] overflow-hidden shadow-lg">
             <Image
               src="/raster/bi/bi-building-ai-visualizer.webp"
-              alt="Building AI App"
+              alt="Building App"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"

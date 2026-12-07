@@ -3,8 +3,7 @@
 ## Identity
 - Brand: Building Innovation (filial of UNITEC USA Design)
 - Tagline: We design the future.
-- Headquarters: 6120 NW 74th Ave, Doral, Miami, FL 33166, USA
-- Partner Showroom: Medellín, Colombia
+- Headquarters & Showroom: 6120 NW 74th Ave, Doral, Miami, FL 33166, USA
 - Footprint (10 Countries): United States, Mexico, Guatemala, El Salvador, Honduras, Dominican Republic, Colombia, Ecuador, Peru, Venezuela.
 
 ## Strategic Unit 1: Building Innovation (Architectural Materials)
@@ -12,13 +11,13 @@
 - Interior Lines: PVC Marble Sheets, Interior WPC Wall Panels, Acoustic Slat Panels, 3D & PS Decorative Wall Panels, SPC Rigid Core Flooring, PVC Ceiling Panels, Artificial Green Walls, Baseboards, Tapes & Adhesives.
 - Exterior Lines: Exterior WPC Cladding & Battens, WPC Outdoor Decking, UPVC Thermo-Acoustic Roofing, Architectural Facades.
 - Technical Properties: 15–25 year lifespan, 100% waterproof, fire-retardant, zero maintenance, recyclable content, rapid installation.
-- Wholesale Logistics: Mixed-SKU container consolidation (20ft & 40ft), FOB or CIF shipping terms, ~10 weeks estimated port delivery, ISO 9001 factory audits in China and Latin America.
+- Wholesale Logistics: Mixed-SKU container consolidation (20ft & 40ft), FOB or CIF shipping terms, ~10 weeks estimated port delivery, partner factories meeting ISO 9001 quality standards across China and Latin America.
 - Catalog Policy: Public catalog displays metric (cm/m/mm) and imperial (in/ft) specifications plus downloadable PDF technical sheets without public pricing or shopping cart; quotes are issued directly by commercial advisors or the 24/7 AI Assistant.
 
-## Strategic Unit 2: Building Tech (AI Commerce & Construction Tech)
-- Mission: Builds AI virtual assistants, mobile visualizer apps, and custom AI software for retail, commercial, and wholesale businesses—field-tested first inside UNITEC USA Design and Building Innovation.
+## Strategic Unit 2: Building IA (AI Commerce & Construction Tech)
+- Mission: Builds AI virtual assistants, Building App visualizer (https://buildingapp.us/ & Apple App Store), and custom AI software for retail, commercial, and wholesale businesses—field-tested first inside UNITEC USA Design and Building Innovation.
 - Flagship 1 — AI Virtual Assistant 24/7: Answers catalog specs, recommends compatible products, and hands off qualified leads to human sales advisors.
-- Flagship 2 — Building IA App: Projects real architectural finishes onto customer room photos and estimates required quantity, waste allowance, and approximate budget.
+- Flagship 2 — Building App: Projects real architectural finishes onto customer room photos and estimates required quantity, waste allowance, and approximate budget (available on Web at https://buildingapp.us/ and Apple App Store).
 - Flagship 3 — Custom AI Development: 4-step process (Understand → Design → Build & Launch → Measure & Improve).
 
 ## Commercial Team & Channels

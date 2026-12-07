@@ -117,7 +117,7 @@ export default function UnitsClient() {
             </div>
           </article>
 
-          {/* Tarjeta Building AI */}
+          {/* Tarjeta Building IA */}
           <article className="bi-card p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <div className="relative h-60 w-full rounded-[18px] overflow-hidden mb-6">
@@ -149,7 +149,7 @@ export default function UnitsClient() {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/unidades/building-ai"
+                href="/unidades/building-ia"
                 className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white"
               >
                 <span>{u.techCta}</span>

@@ -11,9 +11,12 @@
   ],
   "apps": {
     "web_app_url": "https://buildingapp.us/",
-    "apple_app_store_url": "https://apps.apple.com/us/app/building-innovation-ai/id6814202053",
-    "google_play_url": "https://buildingapp.us/",
-    "google_play_status": "coming_soon"
+    "apple_app_store_url": "https://apps.apple.com/us/app/building-innovation-ai/id6814202053"
+  },
+  "videos": {
+    "home_hero": null,
+    "bi_hero": null,
+    "ia_hero": null
   },
   "lead_tag": "Web - Building Innovation",
   "primary_phone": "+1 (786) 968-5783",
@@ -28,7 +31,6 @@
   "doral_maps_url": "https://maps.google.com/?q=6120+NW+74th+Ave+Miami+FL+33166",
   "doral_hours_es": "Lun–Vie: 8:00 AM – 6:00 PM EST",
   "doral_hours_en": "Mon–Fri: 8:00 AM – 6:00 PM EST",
-  "medellin_showroom": "Medellín, Colombia (Showroom UNITEC USA Design · C.C. IDEO Itagüí, Local 274)",
   "chatbot_url": "https://unitec-front-desk.vercel.app",
   "chatbot_brand_id": "building",
   "social": {

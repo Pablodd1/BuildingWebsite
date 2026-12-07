@@ -10,7 +10,7 @@ export default function sitemap() {
     { path: '/', freq: 'weekly', priority: 1.0 },
     { path: '/unidades/', freq: 'monthly', priority: 0.9 },
     { path: '/unidades/building-innovation/', freq: 'weekly', priority: 0.95 },
-    { path: '/unidades/building-tech/', freq: 'weekly', priority: 0.95 },
+    { path: '/unidades/building-ia/', freq: 'weekly', priority: 0.95 },
     { path: '/catalogo/', freq: 'weekly', priority: 0.95 },
     { path: '/blog/', freq: 'weekly', priority: 0.85 },
     { path: '/contacto/', freq: 'monthly', priority: 0.85 },

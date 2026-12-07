@@ -5,7 +5,7 @@ import { Lock, Plus, Save, Trash2, Download, FileText, Globe, CheckCircle2 } fro
 
 const BI_CATEGORIES = [
   'Noticias',
-  'Avances Building Tech',
+  'Avances Building IA',
   'Tendencias de diseño',
   'Guías de producto',
   'Proyectos',
@@ -15,7 +15,7 @@ const BI_SEO_ROUTES = [
   '/',
   '/unidades/',
   '/unidades/building-innovation/',
-  '/unidades/building-tech/',
+  '/unidades/building-ia/',
   '/catalogo/',
   '/blog/',
   '/contacto/',

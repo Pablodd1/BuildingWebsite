@@ -33,10 +33,10 @@ export default function TermsPage() {
 
           <section>
             <h2 className="font-heading font-bold text-xl text-[#17242e] mb-2">
-              2. Herramientas de IA y visualizaciones (Building Tech)
+              2. Herramientas de IA y visualizaciones (Building IA)
             </h2>
             <p>
-              Las proyecciones visuales generadas por Building IA App y las orientaciones del asistente virtual con IA ofrecen estimaciones de apoyo para planeación y diseño. Las medidas finales en obra deben verificarse antes de confirmar un pedido.
+              Las proyecciones visuales generadas por Building App y las orientaciones del asistente virtual con IA ofrecen estimaciones de apoyo para planeación y diseño. Las medidas finales en obra deben verificarse antes de confirmar un pedido.
             </p>
           </section>
 
@@ -45,7 +45,7 @@ export default function TermsPage() {
               3. Propiedad intelectual y contacto
             </h2>
             <p>
-              Las marcas Building Innovation, Building Tech y materiales gráficos asociados pertenecen a sus respectivos titulares. Para consultas legales o comerciales escríbenos a{' '}
+              Las marcas Building Innovation, Building IA, Building App y materiales gráficos asociados pertenecen a sus respectivos titulares. Para consultas legales o comerciales escríbenos a{' '}
               <a href={`mailto:${siteSettings.public_email}`} className="text-[#245b77] underline font-semibold">
                 {siteSettings.public_email}
               </a>

@@ -6,9 +6,13 @@ import { Bot, MessageCircle, Phone, X } from 'lucide-react';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 import { useLanguage } from '../../utils/LanguageContext';
 
-export function openBuildingAssistant() {
+export function openBuildingAssistant(preferredLang) {
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('open-bi-assistant'));
+    window.dispatchEvent(
+      new CustomEvent('open-bi-assistant', {
+        detail: preferredLang === 'es' || preferredLang === 'en' ? { lang: preferredLang } : {},
+      })
+    );
   }
 }
 
@@ -17,10 +21,19 @@ export default function VirtualFrontDesk() {
   const [showCatalogPrompt, setShowCatalogPrompt] = useState(false);
   const [dismissedPrompt, setDismissedPrompt] = useState(false);
   const pathname = usePathname();
-  const { bi } = useLanguage();
+  const { bi, language } = useLanguage();
+  const [assistantLang, setAssistantLang] = useState(language === 'es' ? 'es' : 'en');
 
   useEffect(() => {
-    const handleOpen = () => {
+    setAssistantLang(language === 'es' ? 'es' : 'en');
+  }, [language]);
+
+  useEffect(() => {
+    const handleOpen = (ev) => {
+      const requestedLang = ev?.detail?.lang;
+      if (requestedLang === 'es' || requestedLang === 'en') {
+        setAssistantLang(requestedLang);
+      }
       setIsOpen(true);
       setShowCatalogPrompt(false);
     };
@@ -36,25 +49,64 @@ export default function VirtualFrontDesk() {
     }
   }, [pathname, dismissedPrompt, isOpen]);
 
-  const iframeUrl = `${siteSettings.chatbot_url}?embed=true&brandId=${siteSettings.chatbot_brand_id}`;
+  const iframeUrl = `${siteSettings.chatbot_url}?embed=true&brandId=${siteSettings.chatbot_brand_id}&lang=${assistantLang}`;
 
   return (
     <>
       {isOpen && (
-        <div className="fixed bottom-[94px] right-5 w-[400px] h-[680px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-120px)] rounded-[28px] overflow-hidden bg-white shadow-[0_18px_55px_rgba(16,36,50,0.25)] border border-[#e5e7e5] z-[999999]">
-          <button
-            type="button"
-            onClick={() => setIsOpen(false)}
-            aria-label={bi.assistant.closeLabel}
-            className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-[#142d3d] text-white flex items-center justify-center shadow hover:bg-[#d68a50] transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        <div className="fixed bottom-[94px] right-5 w-[400px] h-[680px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-120px)] rounded-[28px] overflow-hidden bg-white shadow-[0_18px_55px_rgba(16,36,50,0.25)] border border-[#e5e7e5] z-[999999] flex flex-col">
+          <div className="bg-[#142d3d] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-[#278d62] animate-pulse shrink-0" />
+              <span className="text-xs font-heading font-extrabold tracking-wide truncate">
+                {bi.assistant.headerTitle}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <div
+                role="group"
+                aria-label={bi.assistant.chooseLang}
+                className="inline-flex items-center rounded-full bg-white/10 p-0.5 text-[10px] font-bold border border-white/15"
+              >
+                <button
+                  type="button"
+                  onClick={() => setAssistantLang('es')}
+                  className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
+                    assistantLang === 'es'
+                      ? 'bg-[#d68a50] text-white'
+                      : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  ES
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAssistantLang('en')}
+                  className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
+                    assistantLang === 'en'
+                      ? 'bg-[#d68a50] text-white'
+                      : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label={bi.assistant.closeLabel}
+                className="w-7 h-7 rounded-full bg-white/10 hover:bg-[#d68a50] text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
           <iframe
+            key={assistantLang}
             src={iframeUrl}
-            title="Building Innovation AI Front Desk Assistant"
+            title="Building Innovation — Building IA Virtual Assistant"
             allow="clipboard-read; clipboard-write; microphone; autoplay"
-            className="w-full h-full border-none bg-white"
+            className="w-full flex-1 border-none bg-white"
           />
         </div>
       )}

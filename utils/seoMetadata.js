@@ -22,7 +22,7 @@ export async function buildPageMetadata({
   title_en,
   description_es,
   description_en,
-  image = '/raster/interior.webp',
+  image = '/raster/bi/bi-home-hero-showcase.webp',
   type = 'website',
   noindex = false,
 }) {

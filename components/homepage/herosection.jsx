@@ -49,26 +49,12 @@ export default function HeroSec() {
             {/* Video Background */}
             <div className="absolute inset-0 w-full h-full z-0">
                 <Image
-                        src="/raster/containes.avif"
+                        src="/raster/bi/bi-home-hero-showcase.webp"
                         alt="Hero background"
                         fill sizes="100vw"
                         priority
                         className="object-cover"
                     />
-                {isVideoLoaded ? (
-                <video preload="none"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    poster="/raster/containes.avif"
-                    className="w-full h-full object-cover relative"
-                >
-                    <source src="/videos/hero-video.mp4" type="video/mp4" />
-                    {/* Fallback for browsers that don't support video */}
-                    
-                </video>
-                ) : null}
                 {/* Overlay to ensure text readability */}
                 <div className="absolute inset-0 bg-black/30 z-10"></div>
             </div>

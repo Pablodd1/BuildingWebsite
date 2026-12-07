@@ -20,7 +20,7 @@ export default function Footer() {
     <footer className="bg-[#101f29] text-white pt-16 pb-10">
       <div className="bi-wrap">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.9fr_1fr_1.45fr] gap-10 pb-12 border-b border-white/15">
-          {/* Column 1: Brand + Tagline + Building AI App Links */}
+          {/* Column 1: Brand + Tagline + Building App Links */}
           <div>
             <Link href="/" className="inline-flex items-center gap-3 mb-4">
               <Image
@@ -60,15 +60,6 @@ export default function Footer() {
               >
                 <Smartphone className="w-3.5 h-3.5" />
                 <span>{bi.common.appStore}</span>
-              </a>
-              <a
-                href={apps.google_play_url || 'https://buildingapp.us/'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#d68a50] text-xs font-bold text-white transition-colors"
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>{bi.common.googlePlay}</span>
               </a>
             </div>
           </div>
@@ -119,7 +110,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/unidades/building-ai" className="hover:text-white transition-colors">
+                <Link href="/unidades/building-ia" className="hover:text-white transition-colors">
                   {bi.nav.techCardTitle}
                 </Link>
               </li>

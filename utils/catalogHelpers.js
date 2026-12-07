@@ -263,7 +263,7 @@ export function sanitizeCatalogProduct(p) {
     colors: colorMeta.keys,
     colorLabelsEs: colorMeta.labelsEs,
     colorLabelsEn: colorMeta.labelsEn,
-    image: p.image || '/raster/interior.webp',
+    image: p.image || '/raster/bi/bi-home-hero-showcase.webp',
     technicalSheetUrl: getTechnicalSheetUrl(p),
   };
 }

@@ -84,13 +84,12 @@ const COUNTRY_PINS = [
     iso: 'CO',
     es: 'Colombia',
     en: 'Colombia',
-    cityLabel: 'Medellín (Showroom)',
-    roleEs: 'Showroom Aliado · Medellín',
-    roleEn: 'Partner Showroom · Medellín',
-    coordsLabel: '6.24° N · 75.58° W',
-    lat: 6.24,
-    lon: -75.58,
-    highlight: 'showroom',
+    cityLabel: 'Colombia',
+    roleEs: 'Red Comercial Activa',
+    roleEn: 'Active Distribution Network',
+    coordsLabel: '4.71° N · 74.07° W',
+    lat: 4.71,
+    lon: -74.07,
   },
   {
     id: 've',
@@ -192,7 +191,6 @@ export default function AmericasMap() {
 
   const canvasWrapRef = useRef(null);
   const hqLabelRef = useRef(null);
-  const showroomLabelRef = useRef(null);
   const activeLabelRef = useRef(null);
 
   const selectedIdRef = useRef('us');
@@ -416,9 +414,9 @@ export default function AmericasMap() {
         const curve = new THREE.QuadraticBezierCurve3(hqPos, mid, pos);
         const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
         const arcMat = new THREE.LineBasicMaterial({
-          color: pin.highlight === 'showroom' ? 0xd68a50 : 0x6ea0ba,
+          color: 0x6ea0ba,
           transparent: true,
-          opacity: pin.highlight === 'showroom' ? 0.72 : 0.26,
+          opacity: 0.26,
         });
         spinGroup.add(new THREE.Line(arcGeo, arcMat));
 
@@ -592,14 +590,13 @@ export default function AmericasMap() {
         pkt.t = (pkt.t + (dt || 0.016) * (activeArc ? 0.48 : pkt.speed)) % 1;
         pkt.pulse.position.copy(pkt.curve.getPoint(pkt.t));
         pkt.pulse.scale.setScalar(activeArc ? 1.55 : 0.9);
-        pkt.arcMat.opacity = activeArc ? 0.9 : pkt.id === 'co' ? 0.52 : 0.22;
-        pkt.arcMat.color.setHex(activeArc ? 0xd68a50 : pkt.id === 'co' ? 0xe7a570 : 0x5c8fa8);
+        pkt.arcMat.opacity = activeArc ? 0.9 : 0.24;
+        pkt.arcMat.color.setHex(activeArc ? 0xd68a50 : 0x5c8fa8);
       });
 
       spinGroup.updateMatrixWorld(true);
       projectLabel(pinMeshes.us, hqLabelRef.current);
-      projectLabel(pinMeshes.co, showroomLabelRef.current);
-      if (sel.id !== 'us' && sel.id !== 'co') {
+      if (sel.id !== 'us') {
         projectLabel(pinMeshes[sel.id], activeLabelRef.current);
       } else if (activeLabelRef.current) {
         activeLabelRef.current.style.opacity = '0';
@@ -658,13 +655,6 @@ export default function AmericasMap() {
               style={{ opacity: 0 }}
             >
               Doral, Miami (HQ)
-            </div>
-            <div
-              ref={showroomLabelRef}
-              className="absolute top-0 left-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-white text-[#142d3d] text-[10px] font-bold whitespace-nowrap shadow-md"
-              style={{ opacity: 0 }}
-            >
-              Medellín (Showroom)
             </div>
             <div
               ref={activeLabelRef}
@@ -737,14 +727,14 @@ export default function AmericasMap() {
 
             <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-4 space-y-1">
               <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] font-bold text-[#e7a570]">
-                <span>{bi.home.presence.showroomLabel}</span>
-                <span className="font-mono text-[#8aa1af]">SR · 02</span>
+                <span>{isEs ? activePin.roleEs : activePin.roleEn}</span>
+                <span className="font-mono text-[#8aa1af]">{activePin.iso}</span>
               </div>
               <p className="font-heading font-bold text-base text-white">
-                {bi.home.presence.showroomTitle}
+                {isEs ? activePin.es : activePin.en}
               </p>
               <p className="text-xs text-[#9cb0bc] leading-relaxed">
-                {bi.home.presence.showroomDesc}
+                {activePin.coordsLabel}
               </p>
             </div>
           </div>

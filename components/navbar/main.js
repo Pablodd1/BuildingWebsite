@@ -139,9 +139,9 @@ export default function NavBar() {
                     </Link>
                   </div>
 
-                  {/* Card 2: Building AI */}
+                  {/* Card 2: Building IA */}
                   <div className="rounded-[14px] bg-[#f4f1eb]/75 hover:bg-[#f4f1eb] p-3 transition-colors flex flex-col justify-between border border-transparent hover:border-[#d68a50]/40">
-                    <Link href="/unidades/building-ai" className="block group">
+                    <Link href="/unidades/building-ia" className="block group">
                       <div className="relative h-24 w-full rounded-[10px] overflow-hidden mb-2.5 bg-[#142d3d]">
                         <Image
                           src="/raster/bi/bi-home-ai-studio.webp"

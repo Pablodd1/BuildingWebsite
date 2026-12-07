@@ -75,18 +75,29 @@ export default function HomeClient({ blogs = [] }) {
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal (Video Loop) */}
+      {/* 1. Banner Principal (Architectural Hero + Video Slot) */}
       <section className="relative min-h-[640px] lg:min-h-[690px] flex items-center text-white overflow-hidden bg-[#142d3d]">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/raster/bi/bi-marble-feature-wall.webp"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/videos/hero-video.mp4" type="video/mp4" />
-        </video>
+        {siteSettings.videos?.home_hero ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/raster/bi/bi-home-hero-showcase.webp"
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src={siteSettings.videos.home_hero} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            src="/raster/bi/bi-home-hero-showcase.webp"
+            alt="Building Innovation — Architectural Finishes & Building IA"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover animate-bi-kenburns"
+          />
+        )}
         <div
           className="absolute inset-0"
           style={{
@@ -189,14 +200,14 @@ export default function HomeClient({ blogs = [] }) {
               <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] mt-7 group">
                 <Image
                   src="/raster/bi/bi-home-ai-studio.webp"
-                  alt="Building AI — Studio Design & Technology"
+                  alt="Building IA — Studio Design & Technology"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 via-[#101f29]/40 to-transparent p-5">
                   <span className="text-xs font-bold text-white uppercase tracking-wider">
-                    Building AI
+                    Building IA
                   </span>
                 </div>
               </div>
@@ -273,7 +284,7 @@ export default function HomeClient({ blogs = [] }) {
               </div>
             </article>
 
-            {/* Card Building AI */}
+            {/* Card Building IA */}
             <article className="bi-card p-6 sm:p-8 flex flex-col justify-between group">
               <div>
                 <div className="relative h-64 w-full rounded-[18px] overflow-hidden mb-6 bg-[#142d3d]">
@@ -297,7 +308,7 @@ export default function HomeClient({ blogs = [] }) {
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
-                  href="/unidades/building-ai"
+                  href="/unidades/building-ia"
                   className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white"
                 >
                   <span>{h.units.tech.cta}</span>
@@ -316,7 +327,7 @@ export default function HomeClient({ blogs = [] }) {
             </article>
           </div>
 
-          {/* App Store + Google Play + Web App Quick Strip */}
+          {/* Apple App Store + Web App Quick Strip */}
           <div className="mt-8 rounded-[22px] bg-[#142d3d] text-white p-6 sm:p-7 bi-arch-grid flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-[#d68a50]/20 border border-[#d68a50]/40 text-[#e7a570] flex items-center justify-center shrink-0">
@@ -324,7 +335,7 @@ export default function HomeClient({ blogs = [] }) {
               </div>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#e7a570]">
-                  Building AI App
+                  Building App
                 </p>
                 <p className="font-heading font-bold text-lg text-white">
                   {isEs
@@ -351,15 +362,6 @@ export default function HomeClient({ blogs = [] }) {
               >
                 <Smartphone className="w-4 h-4" />
                 <span>Apple App Store</span>
-              </a>
-              <a
-                href={apps.google_play_url || 'https://buildingapp.us/'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bi-pill-btn bi-glass-pill text-white hover:bg-white/20 text-xs"
-              >
-                <Smartphone className="w-4 h-4" />
-                <span>Google Play</span>
               </a>
             </div>
           </div>
@@ -467,7 +469,7 @@ export default function HomeClient({ blogs = [] }) {
                 <div key={`ai-${dup}`} className="flex items-center gap-2 px-6 opacity-90">
                   <IconBuildingAINeural />
                   <span className="font-heading font-extrabold text-base text-[#245b77] whitespace-nowrap">
-                    BUILDING AI
+                    BUILDING IA
                   </span>
                 </div>,
                 <div key={`app-${dup}`} className="flex items-center gap-2 px-6 opacity-90">
@@ -479,7 +481,7 @@ export default function HomeClient({ blogs = [] }) {
                 <div key={`iso-${dup}`} className="flex items-center gap-2 px-6 opacity-80">
                   <IconOriginAuditSeal />
                   <span className="font-heading font-bold text-sm text-[#17242e] whitespace-nowrap">
-                    ISO 9001 CERTIFIED QUALITY
+                    {h.clients.isoBadge}
                   </span>
                 </div>,
               ])}

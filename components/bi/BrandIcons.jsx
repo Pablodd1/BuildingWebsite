@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Custom architectural drafting glyphs for Building Innovation & Building AI.
+ * Custom architectural drafting glyphs for Building Innovation & Building IA.
  * Thin-stroke 1.35px geometric linework in architectural navy (#142d3d) and brushed copper (#d68a50).
  */
 

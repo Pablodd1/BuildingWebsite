@@ -189,7 +189,7 @@ export default function BlogListClient({ blogs = [] }) {
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#d68a50] mb-2">
                 <Mail className="w-4 h-4" />
-                <span>Newsletter</span>
+                <span>{b.newsletterBadge}</span>
               </div>
               <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e]">
                 {b.subscribeTitle}

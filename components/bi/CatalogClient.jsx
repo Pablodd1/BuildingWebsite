@@ -511,7 +511,7 @@ export default function CatalogClient({ products = [], lineCounts = [] }) {
                 className="bi-pill-btn border border-[#142d3d]/25 text-[#142d3d] hover:bg-[#f4f1eb] flex-1"
               >
                 <FileText className="w-4 h-4 shrink-0" />
-                <span className="truncate">{isEs ? 'Catalog (EN · PDF)' : 'Catálogo (ES · PDF)'}</span>
+                <span className="truncate">{c.otherLangPdf}</span>
               </a>
             </div>
           </div>
