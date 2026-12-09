@@ -71,7 +71,7 @@ export default function BuildingEditorialAdminPage() {
       date: new Date().toISOString().slice(0, 10),
       author: 'Building Innovation',
       relatedLine: 'laminas-marmol',
-      image: '/raster/interior.webp',
+      image: '/raster/bi/bi-home-hero-showcase.webp',
       excerpt: 'Resumen de dos líneas para tarjetas y SEO.',
       excerpt_en: 'Two-line summary for cards and SEO.',
       content: '<h2>Subtítulo principal</h2><p>Escribe aquí el contenido del artículo...</p>',

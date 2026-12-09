@@ -96,6 +96,9 @@ if (!objMatch) {
 // 4. Verify critical local public assets exist on disk and ZERO UNITEC image paths remain
 const requiredAssets = [
   'public/logo.png',
+  'public/videos/bi-home-hero.mp4',
+  'public/videos/bi-materials-hero.mp4',
+  'public/videos/bi-ia-hero.mp4',
   'public/catalogs/catalogo-building-latam-es.pdf',
   'public/catalogs/product-catalog-usa-en.pdf',
   'static_data/americas_countries.json',

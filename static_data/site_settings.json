@@ -14,9 +14,9 @@
     "apple_app_store_url": "https://apps.apple.com/us/app/building-innovation-ai/id6814202053"
   },
   "videos": {
-    "home_hero": null,
-    "bi_hero": null,
-    "ia_hero": null
+    "home_hero": "/videos/bi-home-hero.mp4",
+    "bi_hero": "/videos/bi-materials-hero.mp4",
+    "ia_hero": "/videos/bi-ia-hero.mp4"
   },
   "lead_tag": "Web - Building Innovation",
   "primary_phone": "+1 (786) 968-5783",

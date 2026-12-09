@@ -208,6 +208,7 @@ export default function AmericasMap() {
         antialias: true,
         alpha: true,
         powerPreference: 'high-performance',
+        preserveDrawingBuffer: true,
       });
     } catch {
       return;

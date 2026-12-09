@@ -49,16 +49,17 @@ export default function BuildingInnovationClient() {
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal (Architectural Backdrop + Video Slot) */}
-      <section className="relative min-h-[550px] flex items-center text-white bg-[#142d3d] overflow-hidden">
+      {/* 1. Banner Principal (Architectural Backdrop Reel + Video Slot) */}
+      <section className="relative min-h-[550px] flex items-center text-white bg-[#142d3d] overflow-hidden border-b border-[#d68a50]/30">
         {siteSettings.videos?.bi_hero ? (
           <video
             autoPlay
             muted
             loop
             playsInline
+            aria-hidden="true"
             poster="/raster/bi/bi-kitchen-marble-island.webp"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
           >
             <source src={siteSettings.videos.bi_hero} type="video/mp4" />
           </video>
@@ -76,7 +77,7 @@ export default function BuildingInnovationClient() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, rgba(16,31,41,0.92) 0%, rgba(20,45,61,0.74) 60%, rgba(20,45,61,0.38) 100%)',
+              'linear-gradient(98deg, rgba(16,31,41,0.92) 0%, rgba(20,45,61,0.72) 56%, rgba(16,31,41,0.34) 100%)',
           }}
         />
         <div className="bi-wrap relative z-10 py-20">

@@ -75,16 +75,17 @@ export default function HomeClient({ blogs = [] }) {
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal (Architectural Hero + Video Slot) */}
-      <section className="relative min-h-[640px] lg:min-h-[690px] flex items-center text-white overflow-hidden bg-[#142d3d]">
+      {/* 1. Banner Principal (Architectural Hero Reel + Video Slot) */}
+      <section className="relative min-h-[640px] lg:min-h-[690px] flex items-center text-white overflow-hidden bg-[#142d3d] border-b border-[#d68a50]/30">
         {siteSettings.videos?.home_hero ? (
           <video
             autoPlay
             muted
             loop
             playsInline
+            aria-hidden="true"
             poster="/raster/bi/bi-home-hero-showcase.webp"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
           >
             <source src={siteSettings.videos.home_hero} type="video/mp4" />
           </video>
@@ -102,7 +103,7 @@ export default function HomeClient({ blogs = [] }) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(100deg, rgba(16,31,41,0.93) 0%, rgba(20,45,61,0.78) 56%, rgba(20,45,61,0.46) 100%)',
+              'linear-gradient(102deg, rgba(16,31,41,0.92) 0%, rgba(20,45,61,0.74) 54%, rgba(16,31,41,0.34) 100%)',
           }}
         />
         <div className="absolute inset-0 bi-arch-grid opacity-40 pointer-events-none" />
@@ -183,7 +184,7 @@ export default function HomeClient({ blogs = [] }) {
 
             {/* Dual unique editorial visuals: Marble Foyer + AI Studio Overhead */}
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] group">
+              <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden border border-[#e5e7e5] shadow-[0_22px_55px_rgba(16,36,50,0.14)] group">
                 <Image
                   src="/raster/bi/bi-marble-feature-wall.webp"
                   alt="Building Innovation — Architectural Finishes"
@@ -191,13 +192,14 @@ export default function HomeClient({ blogs = [] }) {
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 via-[#101f29]/40 to-transparent p-5">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/92 via-[#101f29]/45 to-transparent p-5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white uppercase tracking-wider">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#d68a50]" />
                     Building Innovation
                   </span>
                 </div>
               </div>
-              <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)] mt-7 group">
+              <div className="relative h-76 sm:h-84 rounded-[24px] overflow-hidden border border-[#e5e7e5] shadow-[0_22px_55px_rgba(16,36,50,0.14)] mt-7 group">
                 <Image
                   src="/raster/bi/bi-home-ai-studio.webp"
                   alt="Building IA — Studio Design & Technology"
@@ -205,8 +207,9 @@ export default function HomeClient({ blogs = [] }) {
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/90 via-[#101f29]/40 to-transparent p-5">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101f29]/92 via-[#101f29]/45 to-transparent p-5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white uppercase tracking-wider">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#d68a50]" />
                     Building IA
                   </span>
                 </div>
@@ -219,7 +222,7 @@ export default function HomeClient({ blogs = [] }) {
             {h.stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="rounded-[22px] bg-[#f4f1eb] border border-[#e5e7e5] p-8 text-center relative overflow-hidden"
+                className="rounded-[22px] bg-[#f4f1eb] border border-[#e5e7e5] hover:border-[#d68a50]/50 transition-colors p-8 text-center relative overflow-hidden"
               >
                 <div className="w-10 h-1 bg-[#d68a50] rounded-full mx-auto mb-4" />
                 <strong className="font-heading font-extrabold text-4xl sm:text-[46px] text-[#142d3d] block leading-none">

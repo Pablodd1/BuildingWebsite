@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../utils/LanguageContext';
 import { getWhatsappLink } from '../../utils/siteSettings';
+import { InkThemeToggleButton } from '../ui/LiquidInkEngine';
 
 export default function NavBar() {
   const { language, switchLanguage, bi } = useLanguage();
@@ -192,8 +193,9 @@ export default function NavBar() {
           </Link>
         </nav>
 
-        {/* Right: Language Toggle + CTA */}
-        <div className="hidden lg:flex items-center gap-4 shrink-0">
+        {/* Right: Theme Ink Toggle + Language Toggle + CTA */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <InkThemeToggleButton />
           <div
             role="group"
             aria-label="Language switcher"
@@ -236,6 +238,7 @@ export default function NavBar() {
 
         {/* Mobile Actions */}
         <div className="flex lg:hidden items-center gap-2">
+          <InkThemeToggleButton className="w-8 h-8" />
           <div className="inline-flex items-center rounded-full border border-[#e5e7e5] bg-[#f4f1eb]/60 p-0.5 text-[11px] font-bold">
             <button
               type="button"

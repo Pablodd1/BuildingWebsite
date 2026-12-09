@@ -42,16 +42,17 @@ export default function BuildingTechClient() {
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal (Building IA Studio Visual + Video Slot) */}
-      <section className="relative min-h-[580px] flex items-center text-white bg-[#142d3d] overflow-hidden">
+      {/* 1. Banner Principal (Building IA Studio Reel + Video Slot) */}
+      <section className="relative min-h-[580px] flex items-center text-white bg-[#142d3d] overflow-hidden border-b border-[#d68a50]/30">
         {siteSettings.videos?.ia_hero ? (
           <video
             autoPlay
             muted
             loop
             playsInline
+            aria-hidden="true"
             poster="/raster/bi/bi-ia-hero-studio.webp"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
           >
             <source src={siteSettings.videos.ia_hero} type="video/mp4" />
           </video>
@@ -69,7 +70,7 @@ export default function BuildingTechClient() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(100deg, rgba(16,31,41,0.95) 0%, rgba(20,45,61,0.82) 58%, rgba(36,91,119,0.52) 100%)',
+              'linear-gradient(100deg, rgba(16,31,41,0.94) 0%, rgba(20,45,61,0.76) 56%, rgba(36,91,119,0.42) 100%)',
           }}
         />
         <div className="absolute inset-0 bi-arch-grid opacity-45 pointer-events-none" />
