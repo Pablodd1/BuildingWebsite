@@ -53,13 +53,13 @@ export default function BlogListClient({ blogs = [] }) {
   return (
     <main className="w-full bg-white">
       {/* 1. Banner */}
-      <section className="bg-[#f4f1eb] border-b border-[#e5e7e5] py-16">
+      <section className="bg-[#F1F5F9] border-b border-[#E2E8F0] py-16">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.eyebrow}</p>
-          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl text-[#17242e] mt-2 max-w-3xl">
+          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl text-[#102A43] mt-2 max-w-3xl">
             {b.title}
           </h1>
-          <p className="text-[#66737c] mt-3 max-w-2xl text-base">{b.subtitle}</p>
+          <p className="text-[#475569] mt-3 max-w-2xl text-base">{b.subtitle}</p>
         </div>
       </section>
 
@@ -69,9 +69,9 @@ export default function BlogListClient({ blogs = [] }) {
           <div className="bi-wrap">
             <Link
               href={`/blog/${featured.slug}`}
-              className="bi-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 group hover:border-[#d68a50] transition-colors"
+              className="bi-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 group hover:border-[#2563EB] transition-colors"
             >
-              <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[360px] bg-[#142d3d]">
+              <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[360px] bg-[#102A43]">
                 <Image
                   src={featured.image}
                   alt={isEs ? featured.title : featured.title_en || featured.title}
@@ -83,22 +83,22 @@ export default function BlogListClient({ blogs = [] }) {
               </div>
               <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#f6e7da] text-[#d68a50] text-xs font-bold uppercase tracking-wider">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#f6e7da] text-[#2563EB] text-xs font-bold uppercase tracking-wider">
                     {b.featuredLabel} · {getCategoryLabel(featured.category)}
                   </span>
-                  <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e] mt-4 group-hover:text-[#245b77]">
+                  <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#102A43] mt-4 group-hover:text-[#1D4ED8]">
                     {isEs ? featured.title : featured.title_en || featured.title}
                   </h2>
-                  <p className="text-[#66737c] mt-3 leading-relaxed text-sm sm:text-base">
+                  <p className="text-[#475569] mt-3 leading-relaxed text-sm sm:text-base">
                     {isEs ? featured.excerpt : featured.excerpt_en || featured.excerpt}
                   </p>
                 </div>
-                <div className="mt-6 flex items-center justify-between pt-4 border-t border-[#e5e7e5]">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#66737c] font-semibold">
+                <div className="mt-6 flex items-center justify-between pt-4 border-t border-[#E2E8F0]">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#475569] font-semibold">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>{featured.date}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#142d3d]">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#102A43]">
                     <span>{b.readMore}</span>
                     <ArrowRight className="w-4 h-4" />
                   </span>
@@ -118,8 +118,8 @@ export default function BlogListClient({ blogs = [] }) {
               onClick={() => setSelectedCategory('ALL')}
               className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                 selectedCategory === 'ALL'
-                  ? 'bg-[#142d3d] text-white border-[#142d3d]'
-                  : 'bg-white text-[#66737c] border-[#e5e7e5] hover:text-[#17242e]'
+                  ? 'bg-[#102A43] text-white border-[#102A43]'
+                  : 'bg-white text-[#475569] border-[#E2E8F0] hover:text-[#102A43]'
               }`}
             >
               {b.allCategories}
@@ -131,8 +131,8 @@ export default function BlogListClient({ blogs = [] }) {
                 onClick={() => setSelectedCategory(cat.key)}
                 className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                   selectedCategory === cat.key
-                    ? 'bg-[#142d3d] text-white border-[#142d3d]'
-                    : 'bg-white text-[#66737c] border-[#e5e7e5] hover:text-[#17242e]'
+                    ? 'bg-[#102A43] text-white border-[#102A43]'
+                    : 'bg-white text-[#475569] border-[#E2E8F0] hover:text-[#102A43]'
                 }`}
               >
                 {cat.label}
@@ -148,7 +148,7 @@ export default function BlogListClient({ blogs = [] }) {
                 className="bi-card overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-transform"
               >
                 <div>
-                  <div className="relative h-52 w-full bg-[#142d3d]">
+                  <div className="relative h-52 w-full bg-[#102A43]">
                     <Image
                       src={post.image}
                       alt={isEs ? post.title : post.title_en || post.title}
@@ -158,20 +158,20 @@ export default function BlogListClient({ blogs = [] }) {
                     />
                   </div>
                   <div className="p-6">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#d68a50]">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">
                       {getCategoryLabel(post.category)}
                     </span>
-                    <h3 className="font-heading font-bold text-lg text-[#17242e] mt-2 line-clamp-2 group-hover:text-[#245b77]">
+                    <h3 className="font-heading font-bold text-lg text-[#102A43] mt-2 line-clamp-2 group-hover:text-[#1D4ED8]">
                       {isEs ? post.title : post.title_en || post.title}
                     </h3>
-                    <p className="text-sm text-[#66737c] mt-2 line-clamp-2">
+                    <p className="text-sm text-[#475569] mt-2 line-clamp-2">
                       {isEs ? post.excerpt : post.excerpt_en || post.excerpt}
                     </p>
                   </div>
                 </div>
-                <div className="px-6 pb-6 pt-3 flex items-center justify-between border-t border-[#e5e7e5]/70 text-xs">
-                  <span className="text-[#66737c]">{post.date}</span>
-                  <span className="font-bold text-[#142d3d] inline-flex items-center gap-1">
+                <div className="px-6 pb-6 pt-3 flex items-center justify-between border-t border-[#E2E8F0]/70 text-xs">
+                  <span className="text-[#475569]">{post.date}</span>
+                  <span className="font-bold text-[#102A43] inline-flex items-center gap-1">
                     <span>{b.readMore}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -183,22 +183,22 @@ export default function BlogListClient({ blogs = [] }) {
       </section>
 
       {/* 5. Suscripción Mensual */}
-      <section className="py-16 bg-[#f4f1eb]">
+      <section className="py-16 bg-[#F1F5F9]">
         <div className="bi-wrap">
           <div className="bi-card p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#d68a50] mb-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB] mb-2">
                 <Mail className="w-4 h-4" />
                 <span>{b.newsletterBadge}</span>
               </div>
-              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e]">
+              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#102A43]">
                 {b.subscribeTitle}
               </h2>
-              <p className="text-sm text-[#66737c] mt-2">{b.subscribeDesc}</p>
+              <p className="text-sm text-[#475569] mt-2">{b.subscribeDesc}</p>
             </div>
             <div className="lg:col-span-6">
               {subState === 'success' ? (
-                <div className="flex items-center gap-3 p-4 rounded-2xl bg-[#278d62]/10 text-[#278d62] font-semibold text-sm">
+                <div className="flex items-center gap-3 p-4 rounded-2xl bg-[#1FA855]/10 text-[#1FA855] font-semibold text-sm">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
                   <span>{b.subscribeSuccess}</span>
                 </div>
@@ -220,12 +220,12 @@ export default function BlogListClient({ blogs = [] }) {
                     onChange={(e) => setSubEmail(e.target.value)}
                     placeholder={b.subscribePlaceholder}
                     aria-label={b.subscribePlaceholder}
-                    className="flex-1 px-4 py-3 rounded-full border border-[#d9dfe0] bg-white text-sm text-[#17242e] focus:outline-none focus:border-[#245b77]"
+                    className="flex-1 px-4 py-3 rounded-full border border-[#d9dfe0] bg-white text-sm text-[#102A43] focus:outline-none focus:border-[#1D4ED8]"
                   />
                   <button
                     type="submit"
                     disabled={subState === 'loading'}
-                    className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white cursor-pointer shrink-0 disabled:opacity-60"
+                    className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white cursor-pointer shrink-0 disabled:opacity-60"
                   >
                     {subState === 'loading' ? b.subscribing : b.subscribeBtn}
                   </button>

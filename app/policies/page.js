@@ -11,9 +11,9 @@ export const metadata = {
 
 export default function PoliciesPage() {
   return (
-    <main className="w-full min-h-screen bg-[#f4f1eb] py-14 px-4 sm:px-6 lg:px-8">
+    <main className="w-full min-h-screen bg-[#F1F5F9] py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bi-card overflow-hidden">
-        <div className="bg-[#142d3d] px-6 py-10 sm:p-12 text-center text-white">
+        <div className="bg-[#102A43] px-6 py-10 sm:p-12 text-center text-white">
           <p className="bi-eyebrow mb-2">{siteSettings.brand_name}</p>
           <h1 className="font-heading font-extrabold text-2xl sm:text-4xl text-white">
             Política de Privacidad y Tratamiento de Datos
@@ -25,7 +25,7 @@ export default function PoliciesPage() {
 
         <div className="px-6 py-8 sm:p-10 space-y-8 text-[#3e4b54] text-sm sm:text-base leading-relaxed">
           <section>
-            <h2 className="font-heading font-bold text-xl text-[#17242e] mb-3 border-b border-[#e5e7e5] pb-2">
+            <h2 className="font-heading font-bold text-xl text-[#102A43] mb-3 border-b border-[#E2E8F0] pb-2">
               Responsable del tratamiento
             </h2>
             <p>
@@ -34,7 +34,7 @@ export default function PoliciesPage() {
           </section>
 
           <section>
-            <h2 className="font-heading font-bold text-xl text-[#17242e] mb-3 border-b border-[#e5e7e5] pb-2">
+            <h2 className="font-heading font-bold text-xl text-[#102A43] mb-3 border-b border-[#E2E8F0] pb-2">
               Finalidad del uso de información
             </h2>
             <ul className="list-disc pl-5 space-y-2">
@@ -46,17 +46,17 @@ export default function PoliciesPage() {
           </section>
 
           <section>
-            <h2 className="font-heading font-bold text-xl text-[#17242e] mb-3 border-b border-[#e5e7e5] pb-2">
+            <h2 className="font-heading font-bold text-xl text-[#102A43] mb-3 border-b border-[#E2E8F0] pb-2">
               Derechos y contacto del titular
             </h2>
             <p className="mb-4">
               Puedes solicitar actualización, rectificación o eliminación de tus datos escribiendo directamente a{' '}
-              <a href={`mailto:${siteSettings.public_email}`} className="text-[#245b77] underline font-semibold">
+              <a href={`mailto:${siteSettings.public_email}`} className="text-[#1D4ED8] underline font-semibold">
                 {siteSettings.public_email}
               </a>
               .
             </p>
-            <div className="bg-[#f4f1eb] p-5 rounded-2xl text-sm">
+            <div className="bg-[#F1F5F9] p-5 rounded-2xl text-sm">
               <p><strong>Sede principal:</strong> {siteSettings.doral_address}</p>
               <p><strong>Teléfono:</strong> {siteSettings.primary_phone}</p>
               <p><strong>Correo:</strong> {siteSettings.public_email}</p>

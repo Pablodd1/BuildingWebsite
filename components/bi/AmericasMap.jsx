@@ -235,7 +235,7 @@ export default function AmericasMap() {
     // 1. Matte Architectural Midnight-Slate Globe Sphere
     const sphereGeo = new THREE.SphereGeometry(GLOBE_R, 64, 64);
     const sphereMat = new THREE.MeshBasicMaterial({
-      color: 0x0d1f2c,
+      color: 0x0b1625,
       transparent: true,
       opacity: 0.98,
     });
@@ -244,7 +244,7 @@ export default function AmericasMap() {
     // Rim Aura
     const haloGeo = new THREE.SphereGeometry(GLOBE_R * 1.032, 48, 48);
     const haloMat = new THREE.MeshBasicMaterial({
-      color: 0xd68a50,
+      color: 0x2563eb,
       transparent: true,
       opacity: 0.08,
       side: THREE.BackSide,
@@ -285,7 +285,7 @@ export default function AmericasMap() {
       const isTarget = ACTIVE_ISO_SET.has(feat.iso);
       const mat = isTarget
         ? new THREE.LineBasicMaterial({
-            color: 0xe3be96,
+            color: 0x60a5fa,
             transparent: true,
             opacity: 0.78,
           })
@@ -366,7 +366,7 @@ export default function AmericasMap() {
       geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
       const mat = new THREE.PointsMaterial({
         size: 0.022,
-        color: 0xd9b896,
+        color: 0x93c5fd,
         transparent: true,
         opacity: 0.85,
       });
@@ -385,7 +385,7 @@ export default function AmericasMap() {
       const pos = latLonToVec3(pin.lat, pin.lon, GLOBE_R * 1.022);
       const beaconGeo = new THREE.SphereGeometry(pin.highlight ? 0.032 : 0.023, 18, 18);
       const beaconMat = new THREE.MeshBasicMaterial({
-        color: pin.highlight === 'hq' ? 0xd68a50 : 0xffffff,
+        color: pin.highlight === 'hq' ? 0x38bdf8 : 0xffffff,
       });
       const beacon = new THREE.Mesh(beaconGeo, beaconMat);
       beacon.position.copy(pos);
@@ -396,7 +396,7 @@ export default function AmericasMap() {
       // Subtle architectural surface reticle ring
       const ringGeo = new THREE.RingGeometry(0.04, 0.052, 28);
       const ringMat = new THREE.MeshBasicMaterial({
-        color: pin.highlight === 'hq' ? 0xd68a50 : 0xe7c7a4,
+        color: pin.highlight === 'hq' ? 0x2563eb : 0x93c5fd,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: pin.highlight ? 0.88 : 0.45,
@@ -423,7 +423,7 @@ export default function AmericasMap() {
 
         const pulseGeo = new THREE.SphereGeometry(0.015, 10, 10);
         const pulseMat = new THREE.MeshBasicMaterial({
-          color: 0xe7a570,
+          color: 0x38bdf8,
           transparent: true,
           opacity: 0.92,
         });
@@ -563,12 +563,12 @@ export default function AmericasMap() {
       // Update country polygon highlight brightness
       Object.entries(countryBorderGroups).forEach(([iso, mat]) => {
         const isSel = iso === sel.iso;
-        mat.color.setHex(isSel ? 0xd68a50 : 0xe3be96);
+        mat.color.setHex(isSel ? 0x2563eb : 0x60a5fa);
         mat.opacity = isSel ? 0.98 : 0.48;
       });
       Object.entries(countryDotMats).forEach(([iso, mat]) => {
         const isSel = iso === sel.iso;
-        mat.color.setHex(isSel ? 0xf2b578 : 0xbad0dd);
+        mat.color.setHex(isSel ? 0x38bdf8 : 0xbad0dd);
         mat.size = isSel ? 0.026 : 0.019;
         mat.opacity = isSel ? 0.96 : 0.72;
       });
@@ -579,7 +579,7 @@ export default function AmericasMap() {
         const scale = isActive ? 1.45 + Math.sin(elapsed * 4) * 0.2 : pin.highlight ? 1.15 : 0.95;
         beacon.scale.setScalar(scale);
         beacon.material.color.setHex(
-          isActive ? 0xd68a50 : pin.highlight === 'hq' ? 0xe7a570 : 0xffffff
+          isActive ? 0x38bdf8 : pin.highlight === 'hq' ? 0x2563eb : 0xffffff
         );
         ring.scale.setScalar(isActive ? 1.55 + Math.sin(elapsed * 3.5) * 0.2 : 1);
         ring.material.opacity = isActive ? 0.95 : pin.highlight ? 0.55 : 0.25;
@@ -592,7 +592,7 @@ export default function AmericasMap() {
         pkt.pulse.position.copy(pkt.curve.getPoint(pkt.t));
         pkt.pulse.scale.setScalar(activeArc ? 1.55 : 0.9);
         pkt.arcMat.opacity = activeArc ? 0.9 : 0.24;
-        pkt.arcMat.color.setHex(activeArc ? 0xd68a50 : 0x5c8fa8);
+        pkt.arcMat.color.setHex(activeArc ? 0x38bdf8 : 0x3b82f6);
       });
 
       spinGroup.updateMatrixWorld(true);
@@ -620,20 +620,20 @@ export default function AmericasMap() {
   }, []);
 
   return (
-    <div className="rounded-[28px] bg-[#101f29] border border-white/10 p-4 sm:p-6 shadow-[0_28px_70px_rgba(10,22,30,0.28)] text-white">
+    <div className="rounded-[28px] bg-[#0B1625] border border-white/10 p-4 sm:p-6 shadow-[0_28px_70px_rgba(10,22,30,0.28)] text-white">
       <div className="grid grid-cols-1 lg:grid-cols-[1.24fr_0.76fr] gap-6 items-stretch">
         {/* Interactive 3D Architectural Americas Globe Stage */}
         <div
           className="relative min-h-[400px] sm:min-h-[460px] rounded-[22px] overflow-hidden border border-white/10 flex flex-col justify-between"
           style={{
             background:
-              'radial-gradient(circle at 50% 45%, #163245 0%, #0d1d28 68%, #09141c 100%)',
+              'radial-gradient(circle at 50% 45%, #16263A 0%, #0B1625 68%, #07101C 100%)',
           }}
         >
           {/* Minimalist Architectural Top Telemetry HUD */}
           <div className="relative z-20 flex items-center justify-between gap-3 px-5 pt-4 pointer-events-none">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono uppercase tracking-[0.18em] text-[#e7a570]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#d68a50] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono uppercase tracking-[0.18em] text-[#38BDF8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
               <span>{isEs ? 'América · 10 Países' : 'The Americas · 10 Countries'}</span>
             </div>
             <span className="text-[11px] font-mono text-[#9cb0bc]">{activePin.coordsLabel}</span>
@@ -642,7 +642,7 @@ export default function AmericasMap() {
           {/* WebGL 3D Canvas */}
           <div
             ref={canvasWrapRef}
-            className={`absolute inset-0 w-full h-full touch-none select-none ${
+            className={`absolute inset-0 w-full h-full touch-pan-y select-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
             aria-label={isEs ? 'Globo 3D interactivo de América' : 'Interactive 3D Globe of the Americas'}
@@ -652,14 +652,15 @@ export default function AmericasMap() {
           <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
             <div
               ref={hqLabelRef}
-              className="absolute top-0 left-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-[#d68a50] text-white text-[10px] font-bold whitespace-nowrap shadow-md"
+              className="absolute top-0 left-0 transition-opacity duration-200 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2563EB] border border-[#38BDF8]/70 text-white text-[10px] font-bold whitespace-nowrap shadow-[0_6px_18px_rgba(37,99,235,0.45)]"
               style={{ opacity: 0 }}
             >
-              Doral, Miami (HQ)
+              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
+              <span>Doral, Miami · HQ</span>
             </div>
             <div
               ref={activeLabelRef}
-              className="absolute top-0 left-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-[#142d3d]/95 border border-[#d68a50] text-[#e7a570] text-[10px] font-bold whitespace-nowrap shadow-md"
+              className="absolute top-0 left-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-[#102A43]/95 border border-[#2563EB] text-[#38BDF8] text-[10px] font-bold whitespace-nowrap shadow-md"
               style={{ opacity: 0 }}
             >
               {isEs ? activePin.es : activePin.en}
@@ -669,7 +670,7 @@ export default function AmericasMap() {
           {/* Bottom Floating Active Country Detail */}
           <div className="relative z-20 flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pointer-events-none">
             <div className="rounded-2xl bg-[#0a1720]/85 backdrop-blur-md border border-white/12 px-4 py-2.5">
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#d68a50]">
+              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#2563EB]">
                 {isEs ? activePin.roleEs : activePin.roleEn}
               </p>
               <p className="font-heading font-bold text-base text-white mt-0.5">
@@ -695,15 +696,15 @@ export default function AmericasMap() {
                   onClick={() => setSelectedId(pin.id)}
                   className={`text-left px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center justify-between gap-2 ${
                     active
-                      ? 'bg-[#d68a50] text-white border-[#d68a50] shadow-[0_8px_22px_rgba(214,138,80,0.35)]'
-                      : 'bg-white/[0.04] text-[#d4dce1] border-white/10 hover:border-[#d68a50]/60 hover:bg-white/[0.08]'
+                      ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-[0_8px_22px_rgba(37,99,235,0.35)]'
+                      : 'bg-white/[0.04] text-[#d4dce1] border-white/10 hover:border-[#2563EB]/60 hover:bg-white/[0.08]'
                   }`}
                 >
                   <span className="truncate">{isEs ? pin.es : pin.en}</span>
                   {pin.highlight && (
                     <span
                       className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        active ? 'bg-white' : 'bg-[#d68a50]'
+                        active ? 'bg-white' : 'bg-[#2563EB]'
                       }`}
                     />
                   )}
@@ -714,7 +715,7 @@ export default function AmericasMap() {
 
           <div className="space-y-3">
             <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-4 space-y-1">
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] font-bold text-[#d68a50]">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] font-bold text-[#2563EB]">
                 <span>{bi.home.presence.hqLabel}</span>
                 <span className="font-mono text-[#8aa1af]">HQ · 01</span>
               </div>
@@ -727,7 +728,7 @@ export default function AmericasMap() {
             </div>
 
             <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-4 space-y-1">
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] font-bold text-[#e7a570]">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] font-bold text-[#38BDF8]">
                 <span>{isEs ? activePin.roleEs : activePin.roleEn}</span>
                 <span className="font-mono text-[#8aa1af]">{activePin.iso}</span>
               </div>

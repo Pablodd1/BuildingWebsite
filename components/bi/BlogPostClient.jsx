@@ -8,10 +8,10 @@ import {
   Calendar,
   Check,
   ChevronDown,
-  MessageCircle,
   Share2,
   User,
 } from 'lucide-react';
+import WhatsAppIcon from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 
@@ -53,16 +53,16 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
 
   return (
     <main className="w-full bg-white pb-20">
-      <div className="bg-[#f4f1eb] border-b border-[#e5e7e5] py-4">
+      <div className="bg-[#F1F5F9] border-b border-[#E2E8F0] py-4">
         <div className="bi-wrap flex items-center justify-between gap-4">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#245b77] hover:text-[#d68a50]"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1D4ED8] hover:text-[#2563EB]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{b.backToBlog}</span>
           </Link>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#d68a50]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
             {categoryLabel}
           </span>
         </div>
@@ -70,25 +70,25 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
 
       <article className="bi-wrap max-w-4xl pt-12">
         <header className="mb-8">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#f6e7da] text-[#d68a50] text-xs font-bold uppercase tracking-wider mb-4">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#f6e7da] text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-4">
             {categoryLabel}
           </span>
-          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#17242e] leading-[1.1]">
+          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#102A43] leading-[1.1]">
             {titleText}
           </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-5 text-xs font-semibold text-[#66737c]">
+          <div className="mt-5 flex flex-wrap items-center gap-5 text-xs font-semibold text-[#475569]">
             <span className="inline-flex items-center gap-1.5">
-              <User className="w-4 h-4 text-[#d68a50]" />
+              <User className="w-4 h-4 text-[#2563EB]" />
               <span>{blog.author}</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#d68a50]" />
+              <Calendar className="w-4 h-4 text-[#2563EB]" />
               <span>{blog.date}</span>
             </span>
           </div>
         </header>
 
-        <div className="relative h-[300px] sm:h-[460px] w-full rounded-[24px] overflow-hidden mb-10 bg-[#142d3d] shadow-[0_18px_50px_rgba(16,36,50,0.1)]">
+        <div className="relative h-[300px] sm:h-[460px] w-full rounded-[24px] overflow-hidden mb-10 bg-[#102A43] shadow-[0_18px_50px_rgba(16,42,67,0.1)]">
           <Image
             src={blog.image}
             alt={titleText}
@@ -106,7 +106,7 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
         />
 
         {/* Comparte este artículo / Share this article — Botones: Quote on WhatsApp · Share */}
-        <div className="mt-12 p-6 rounded-[20px] bg-[#f4f1eb] border border-[#e5e7e5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-12 p-6 rounded-[20px] bg-[#F1F5F9] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <a
             href={getWhatsappLink(
               isEs
@@ -115,20 +115,20 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+            className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
           >
-            <MessageCircle className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4" />
             <span>{b.quoteBtn}</span>
           </a>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#66737c] mr-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#475569] mr-1">
               {b.shareLabel}:
             </span>
             <button
               type="button"
               onClick={handleShare}
-              className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white text-xs cursor-pointer"
+              className="bi-pill-btn bg-[#102A43] hover:bg-[#1D4ED8] text-white text-xs cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
               <span>{copied ? b.copied : b.shareBtn}</span>
@@ -138,8 +138,8 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
 
         {/* Productos relacionados / Related products */}
         {relatedProducts.length > 0 && (
-          <section className="mt-14 pt-10 border-t border-[#e5e7e5]">
-            <h2 className="font-heading font-extrabold text-2xl text-[#17242e] mb-6">
+          <section className="mt-14 pt-10 border-t border-[#E2E8F0]">
+            <h2 className="font-heading font-extrabold text-2xl text-[#102A43] mb-6">
               {b.relatedTitle}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -149,7 +149,7 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
                   href={`/catalogo/${item.id}`}
                   className="bi-card overflow-hidden group hover:-translate-y-1 transition-transform"
                 >
-                  <div className="relative h-44 w-full bg-[#f4f1eb]">
+                  <div className="relative h-44 w-full bg-[#F1F5F9]">
                     <Image
                       src={item.image}
                       alt={item.name}
@@ -159,13 +159,13 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
                     />
                   </div>
                   <div className="p-4">
-                    <span className="text-[10px] font-bold uppercase text-[#d68a50]">
+                    <span className="text-[10px] font-bold uppercase text-[#2563EB]">
                       {item.subcategory}
                     </span>
-                    <h3 className="font-heading font-bold text-sm text-[#17242e] mt-1 line-clamp-2 group-hover:text-[#245b77]">
+                    <h3 className="font-heading font-bold text-sm text-[#102A43] mt-1 line-clamp-2 group-hover:text-[#1D4ED8]">
                       {item.name}
                     </h3>
-                    <p className="text-[11px] text-[#66737c] mt-1">
+                    <p className="text-[11px] text-[#475569] mt-1">
                       {isEs ? item.formattedDims?.metricLabel : item.formattedDims?.imperialLabel}
                     </p>
                   </div>
@@ -177,8 +177,8 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
 
         {/* Preguntas frecuentes / FAQ */}
         {faqsList.length > 0 && (
-          <section className="mt-14 pt-10 border-t border-[#e5e7e5]">
-            <h2 className="font-heading font-extrabold text-2xl text-[#17242e] mb-6">
+          <section className="mt-14 pt-10 border-t border-[#E2E8F0]">
+            <h2 className="font-heading font-extrabold text-2xl text-[#102A43] mb-6">
               {b.faqsTitle}
             </h2>
             <div className="space-y-3">
@@ -189,17 +189,17 @@ export default function BlogPostClient({ blog, relatedProducts = [] }) {
                     <button
                       type="button"
                       onClick={() => setOpenFaq(open ? -1 : idx)}
-                      className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-base text-[#17242e] cursor-pointer"
+                      className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-base text-[#102A43] cursor-pointer"
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#d68a50] shrink-0 transition-transform ${
+                        className={`w-4 h-4 text-[#2563EB] shrink-0 transition-transform ${
                           open ? 'rotate-180' : ''
                         }`}
                       />
                     </button>
                     {open && (
-                      <div className="px-6 pb-5 text-sm text-[#66737c] leading-relaxed">
+                      <div className="px-6 pb-5 text-sm text-[#475569] leading-relaxed">
                         {faq.a}
                       </div>
                     )}

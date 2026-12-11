@@ -23,9 +23,9 @@ export default function CookieConsent() {
   if (!showBanner) return null;
 
   return (
-    <div className="fixed bottom-5 left-5 z-[99990] max-w-md bg-[#142d3d] text-white p-4 rounded-2xl shadow-2xl border border-white/15">
-      <div className="flex items-start gap-3">
-        <Cookie className="w-5 h-5 text-[#d68a50] shrink-0 mt-0.5" />
+    <div className="fixed bottom-4 left-4 right-[74px] sm:right-auto sm:bottom-5 sm:left-5 z-[99990] sm:max-w-sm bg-[#102A43] text-white p-3.5 sm:p-4 rounded-2xl shadow-2xl border border-white/15">
+      <div className="flex items-start gap-2.5 sm:gap-3">
+        <Cookie className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
         <p className="text-xs text-[#d4dce1] leading-relaxed">
           {isEs
             ? 'Usamos cookies para mejorar tu experiencia de navegación y recordar tu idioma.'
@@ -43,7 +43,7 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={() => handleChoice('accepted')}
-          className="px-3.5 py-1.5 text-xs font-bold rounded-full bg-[#d68a50] hover:bg-[#c27941] text-white transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 text-xs font-bold rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors cursor-pointer"
         >
           {isEs ? 'Aceptar' : 'Accept'}
         </button>

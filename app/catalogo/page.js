@@ -22,7 +22,7 @@ export default function CatalogPage() {
   return (
     <Suspense
       fallback={
-        <div className="bi-wrap py-24 text-center text-sm text-[#66737c]">
+        <div className="bi-wrap py-24 text-center text-sm text-[#475569]">
           Cargando catálogo de Building Innovation...
         </div>
       }

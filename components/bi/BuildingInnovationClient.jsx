@@ -5,10 +5,10 @@ import Image from 'next/image';
 import {
   ArrowRight,
   Globe,
-  MessageCircle,
   Phone,
   Smartphone,
 } from 'lucide-react';
+import WhatsAppIcon from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 import {
@@ -50,7 +50,7 @@ export default function BuildingInnovationClient() {
   return (
     <main className="w-full">
       {/* 1. Banner Principal (Architectural Backdrop Reel + Video Slot) */}
-      <section className="relative min-h-[550px] flex items-center text-white bg-[#142d3d] overflow-hidden border-b border-[#d68a50]/30">
+      <section className="relative min-h-[550px] flex items-center text-white bg-[#102A43] overflow-hidden border-b border-[#2563EB]/30">
         {siteSettings.videos?.bi_hero ? (
           <video
             autoPlay
@@ -77,7 +77,7 @@ export default function BuildingInnovationClient() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(98deg, rgba(16,31,41,0.92) 0%, rgba(20,45,61,0.72) 56%, rgba(16,31,41,0.34) 100%)',
+              'linear-gradient(98deg, rgba(11,22,37,0.92) 0%, rgba(16,42,67,0.72) 56%, rgba(11,22,37,0.34) 100%)',
           }}
         />
         <div className="bi-wrap relative z-10 py-20">
@@ -90,7 +90,7 @@ export default function BuildingInnovationClient() {
               {b.heroSubtitle}
             </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
-              <Link href="/catalogo" className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb]">
+              <Link href="/catalogo" className="bi-pill-btn bg-white text-[#102A43] hover:bg-[#F1F5F9]">
                 <span>{b.heroPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -102,9 +102,9 @@ export default function BuildingInnovationClient() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+                className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>{b.heroSecondary}</span>
               </a>
             </div>
@@ -117,16 +117,16 @@ export default function BuildingInnovationClient() {
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="bi-eyebrow">{b.whatEyebrow}</p>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] leading-tight">
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#102A43] leading-tight">
               {b.whatTitle}
             </h2>
-            <p className="text-[#66737c] leading-relaxed">{b.whatP1}</p>
-            <p className="text-[#66737c] leading-relaxed">{b.whatP2}</p>
-            <p className="text-[#17242e] font-medium leading-relaxed border-l-2 border-[#d68a50] pl-4">
+            <p className="text-[#475569] leading-relaxed">{b.whatP1}</p>
+            <p className="text-[#475569] leading-relaxed">{b.whatP2}</p>
+            <p className="text-[#102A43] font-medium leading-relaxed border-l-2 border-[#2563EB] pl-4">
               {b.whatP3}
             </p>
           </div>
-          <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,36,50,0.12)]">
+          <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] rounded-[24px] overflow-hidden shadow-[0_18px_50px_rgba(16,42,67,0.12)]">
             <Image
               src="/raster/bi/bi-kitchen-marble-island.webp"
               alt={b.whatTitle}
@@ -139,32 +139,32 @@ export default function BuildingInnovationClient() {
       </section>
 
       {/* 3. Lo que comercializamos (Interior + Exterior -> links to filtered /catalogo) */}
-      <section className="py-20 bg-[#f4f1eb]">
+      <section className="py-20 bg-[#F1F5F9]">
         <div className="bi-wrap">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="bi-eyebrow">{b.linesEyebrow}</p>
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#102A43] mt-2">
                 {b.linesTitle}
               </h2>
-              <p className="text-[#66737c] mt-2 max-w-2xl">{b.linesSubtitle}</p>
+              <p className="text-[#475569] mt-2 max-w-2xl">{b.linesSubtitle}</p>
             </div>
-            <Link href="/catalogo" className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white shrink-0">
+            <Link href="/catalogo" className="bi-pill-btn bg-[#102A43] hover:bg-[#1D4ED8] text-white shrink-0">
               <span>{b.viewFullCatalog}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <h3 className="font-heading font-bold text-xl text-[#142d3d] mb-4">{b.interiorTitle}</h3>
+          <h3 className="font-heading font-bold text-xl text-[#102A43] mb-4">{b.interiorTitle}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
             {b.linesInterior.map((line, idx) => (
               <Link
                 key={`${line.imageKey}-${idx}`}
                 href={buildLineHref(line)}
-                className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#d68a50]"
+                className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#2563EB]"
               >
                 <div>
-                  <div className="relative h-36 w-full rounded-[14px] overflow-hidden mb-3.5 bg-white border border-[#e5e7e5]">
+                  <div className="relative h-36 w-full rounded-[14px] overflow-hidden mb-3.5 bg-white border border-[#E2E8F0]">
                     <Image
                       src={LINE_IMAGES[line.imageKey] || '/raster/products/14121201.webp'}
                       alt={line.title}
@@ -173,12 +173,12 @@ export default function BuildingInnovationClient() {
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <h4 className="font-heading font-bold text-base text-[#17242e] group-hover:text-[#245b77]">
+                  <h4 className="font-heading font-bold text-base text-[#102A43] group-hover:text-[#1D4ED8]">
                     {line.title}
                   </h4>
-                  <p className="text-xs text-[#66737c] mt-1.5 leading-relaxed">{line.desc}</p>
+                  <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">{line.desc}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#d68a50] mt-3">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] mt-3">
                   <span>{b.exploreLine}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
@@ -186,16 +186,16 @@ export default function BuildingInnovationClient() {
             ))}
           </div>
 
-          <h3 className="font-heading font-bold text-xl text-[#142d3d] mb-4">{b.exteriorTitle}</h3>
+          <h3 className="font-heading font-bold text-xl text-[#102A43] mb-4">{b.exteriorTitle}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {b.linesExterior.map((line, idx) => (
               <Link
                 key={`${line.imageKey}-${idx}`}
                 href={buildLineHref(line)}
-                className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#d68a50]"
+                className="bi-card p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all hover:border-[#2563EB]"
               >
                 <div>
-                  <div className="relative h-40 w-full rounded-[14px] overflow-hidden mb-3.5 bg-white border border-[#e5e7e5]">
+                  <div className="relative h-40 w-full rounded-[14px] overflow-hidden mb-3.5 bg-white border border-[#E2E8F0]">
                     <Image
                       src={LINE_IMAGES[line.imageKey] || '/raster/products/14122208.webp'}
                       alt={line.title}
@@ -204,12 +204,12 @@ export default function BuildingInnovationClient() {
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <h4 className="font-heading font-bold text-base text-[#17242e] group-hover:text-[#245b77]">
+                  <h4 className="font-heading font-bold text-base text-[#102A43] group-hover:text-[#1D4ED8]">
                     {line.title}
                   </h4>
-                  <p className="text-xs text-[#66737c] mt-1.5 leading-relaxed">{line.desc}</p>
+                  <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">{line.desc}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#d68a50] mt-3">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] mt-3">
                   <span>{b.exploreLine}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
@@ -218,7 +218,7 @@ export default function BuildingInnovationClient() {
           </div>
 
           <div className="mt-10 text-center">
-            <Link href="/catalogo" className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white">
+            <Link href="/catalogo" className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white">
               <span>{b.viewFullCatalog}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
@@ -230,22 +230,22 @@ export default function BuildingInnovationClient() {
       <section className="py-20 bg-white">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.featuresEyebrow}</p>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#102A43] mt-2">
             {b.featuresTitle}
           </h2>
-          <p className="text-[#66737c] mt-3 mb-10 max-w-2xl text-base">{b.featuresSubtitle}</p>
+          <p className="text-[#475569] mt-3 mb-10 max-w-2xl text-base">{b.featuresSubtitle}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {b.features.map((feat, idx) => {
               const Emblem = FEATURE_EMBLEMS[idx % FEATURE_EMBLEMS.length];
               return (
-                <div key={idx} className="bi-card group p-7 hover:border-[#d68a50]/60 transition-colors">
+                <div key={idx} className="bi-card group p-7 hover:border-[#2563EB]/60 transition-colors">
                   <div className="mb-5">
                     <IconContainerFrame index={idx}>
                       <Emblem />
                     </IconContainerFrame>
                   </div>
-                  <h3 className="font-heading font-bold text-lg text-[#17242e]">{feat.title}</h3>
-                  <p className="text-sm text-[#66737c] mt-2">{feat.desc}</p>
+                  <h3 className="font-heading font-bold text-lg text-[#102A43]">{feat.title}</h3>
+                  <p className="text-sm text-[#475569] mt-2">{feat.desc}</p>
                 </div>
               );
             })}
@@ -254,10 +254,10 @@ export default function BuildingInnovationClient() {
       </section>
 
       {/* 5. Usos por espacio (Unique photos distinct from Projects) */}
-      <section className="py-20 bg-[#f4f1eb]">
+      <section className="py-20 bg-[#F1F5F9]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.usesEyebrow}</p>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2 mb-10">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#102A43] mt-2 mb-10">
             {b.usesTitle}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -273,8 +273,8 @@ export default function BuildingInnovationClient() {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="font-heading font-bold text-xl text-[#17242e]">{g.group}</h3>
-                  <p className="text-sm text-[#66737c] mt-2">{g.items}</p>
+                  <h3 className="font-heading font-bold text-xl text-[#102A43]">{g.group}</h3>
+                  <p className="text-sm text-[#475569] mt-2">{g.items}</p>
                 </div>
               </div>
             ))}
@@ -287,18 +287,18 @@ export default function BuildingInnovationClient() {
         <div className="bi-wrap">
           <p className="bi-eyebrow mb-8">{b.segmentsEyebrow}</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bi-card p-8 border-t-4 border-t-[#d68a50] flex flex-col justify-between">
+            <div className="bi-card p-8 border-t-4 border-t-[#2563EB] flex flex-col justify-between">
               <div>
-                <h2 className="font-heading font-extrabold text-2xl text-[#17242e]">
+                <h2 className="font-heading font-extrabold text-2xl text-[#102A43]">
                   {b.wholesale.title}
                 </h2>
-                <p className="text-[#66737c] text-sm sm:text-base mt-2">
+                <p className="text-[#475569] text-sm sm:text-base mt-2">
                   {b.wholesale.subtitle}
                 </p>
                 <ul className="mt-5 space-y-3">
                   {b.wholesale.bullets.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-[#17242e]">
-                      <span className="w-2 h-2 rounded-full bg-[#d68a50] shrink-0 mt-1.5" />
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-[#102A43]">
+                      <span className="w-2 h-2 rounded-full bg-[#2563EB] shrink-0 mt-1.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -313,26 +313,26 @@ export default function BuildingInnovationClient() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+                  className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>{b.wholesale.cta}</span>
                 </a>
               </div>
             </div>
 
-            <div className="bi-card p-8 border-t-4 border-t-[#142d3d] flex flex-col justify-between">
+            <div className="bi-card p-8 border-t-4 border-t-[#102A43] flex flex-col justify-between">
               <div>
-                <h2 className="font-heading font-extrabold text-2xl text-[#17242e]">
+                <h2 className="font-heading font-extrabold text-2xl text-[#102A43]">
                   {b.retail.title}
                 </h2>
-                <p className="text-[#66737c] text-sm sm:text-base mt-2">
+                <p className="text-[#475569] text-sm sm:text-base mt-2">
                   {b.retail.subtitle}
                 </p>
                 <ul className="mt-5 space-y-3">
                   {b.retail.bullets.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-[#17242e]">
-                      <span className="w-2 h-2 rounded-full bg-[#245b77] shrink-0 mt-1.5" />
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-[#102A43]">
+                      <span className="w-2 h-2 rounded-full bg-[#1D4ED8] shrink-0 mt-1.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -347,9 +347,9 @@ export default function BuildingInnovationClient() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white"
+                  className="bi-pill-btn bg-[#102A43] hover:bg-[#1D4ED8] text-white"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>{b.retail.cta}</span>
                 </a>
               </div>
@@ -359,26 +359,26 @@ export default function BuildingInnovationClient() {
       </section>
 
       {/* 7. Cómo comprar */}
-      <section className="py-20 bg-[#f4f1eb]">
+      <section className="py-20 bg-[#F1F5F9]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.howEyebrow}</p>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2 mb-10">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#102A43] mt-2 mb-10">
             {b.howTitle}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {b.steps.map((s) => (
               <div key={s.num} className="bi-card p-7">
-                <strong className="font-heading font-extrabold text-4xl text-[#d68a50] block">
+                <strong className="font-heading font-extrabold text-4xl text-[#2563EB] block">
                   {s.num}
                 </strong>
-                <h3 className="font-heading font-bold text-lg text-[#17242e] mt-3 leading-snug">
+                <h3 className="font-heading font-bold text-lg text-[#102A43] mt-3 leading-snug">
                   {s.title}
                 </h3>
-                <p className="text-sm text-[#66737c] mt-2 leading-relaxed">{s.desc}</p>
+                <p className="text-sm text-[#475569] mt-2 leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
-          <div className="mt-6 rounded-2xl bg-[#142d3d] text-white px-6 py-4 text-sm font-semibold text-center">
+          <div className="mt-6 rounded-2xl bg-[#102A43] text-white px-6 py-4 text-sm font-semibold text-center">
             {b.shippingNote}
           </div>
         </div>
@@ -395,15 +395,15 @@ export default function BuildingInnovationClient() {
               </IconContainerFrame>
             </div>
             <p className="bi-eyebrow">{b.alliesEyebrow}</p>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#17242e] mt-2">
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#102A43] mt-2">
               {b.alliesTitle}
             </h2>
-            <p className="text-[#66737c] text-sm sm:text-base mt-3 leading-relaxed">
+            <p className="text-[#475569] text-sm sm:text-base mt-3 leading-relaxed">
               {b.alliesIntro}
             </p>
             <ul className="mt-5 space-y-3">
               {b.alliesList.map((benefit, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm text-[#17242e]">
+                <li key={idx} className="flex items-start gap-2.5 text-sm text-[#102A43]">
                   <span className="mt-0.5 shrink-0 scale-75">
                     <IconZeroMaintDiamond />
                   </span>
@@ -420,16 +420,16 @@ export default function BuildingInnovationClient() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+                className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>{b.alliesCta}</span>
               </a>
             </div>
           </div>
 
           {/* 9. Calidad y Respaldo */}
-          <div className="rounded-[22px] bg-[#142d3d] bi-arch-grid text-white p-8 sm:p-10 space-y-5">
+          <div className="rounded-[22px] bg-[#102A43] bi-arch-grid text-white p-8 sm:p-10 space-y-5">
             <IconContainerFrame dark>
               <IconOriginAuditSeal />
             </IconContainerFrame>
@@ -453,10 +453,10 @@ export default function BuildingInnovationClient() {
       </section>
 
       {/* 10. Proyectos */}
-      <section className="py-20 bg-[#f4f1eb]">
+      <section className="py-20 bg-[#F1F5F9]">
         <div className="bi-wrap">
           <p className="bi-eyebrow">{b.projectsEyebrow}</p>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#17242e] mt-2 mb-10">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#102A43] mt-2 mb-10">
             {b.projectsTitle}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -472,11 +472,11 @@ export default function BuildingInnovationClient() {
                   />
                 </div>
                 <div className="p-6 space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#d68a50]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
                     {proj.type} · {proj.location}
                   </span>
-                  <h3 className="font-heading font-bold text-lg text-[#17242e]">{proj.title}</h3>
-                  <p className="text-xs font-semibold text-[#245b77]">{proj.product}</p>
+                  <h3 className="font-heading font-bold text-lg text-[#102A43]">{proj.title}</h3>
+                  <p className="text-xs font-semibold text-[#1D4ED8]">{proj.product}</p>
                 </div>
               </article>
             ))}
@@ -489,14 +489,14 @@ export default function BuildingInnovationClient() {
         <div className="bi-wrap grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
             <span className="bi-eyebrow">{b.appTeaserEyebrow}</span>
-            <h2 className="font-heading font-extrabold text-3xl text-[#17242e]">{b.appTeaserTitle}</h2>
-            <p className="text-[#66737c] leading-relaxed">{b.appTeaserDesc}</p>
+            <h2 className="font-heading font-extrabold text-3xl text-[#102A43]">{b.appTeaserTitle}</h2>
+            <p className="text-[#475569] leading-relaxed">{b.appTeaserDesc}</p>
             <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={apps.web_app_url || 'https://buildingapp.us/'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+                className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
               >
                 <Globe className="w-4 h-4" />
                 <span>{b.appTeaserWebCta}</span>
@@ -505,12 +505,12 @@ export default function BuildingInnovationClient() {
                 href={apps.apple_app_store_url || 'https://apps.apple.com/us/app/building-innovation-ai/id6814202053'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white"
+                className="bi-pill-btn bg-[#102A43] hover:bg-[#1D4ED8] text-white"
               >
                 <Smartphone className="w-4 h-4" />
                 <span>Apple App Store</span>
               </a>
-              <Link href="/unidades/building-ia" className="bi-pill-btn border border-[#142d3d]/20 text-[#142d3d] hover:bg-[#f4f1eb]">
+              <Link href="/unidades/building-ia" className="bi-pill-btn border border-[#102A43]/20 text-[#102A43] hover:bg-[#F1F5F9]">
                 <span>{b.appTeaserCta}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -529,23 +529,23 @@ export default function BuildingInnovationClient() {
       </section>
 
       {/* 12. Cierre */}
-      <section className="py-16 bg-[#142d3d] bi-arch-grid text-white">
+      <section className="py-16 bg-[#102A43] bi-arch-grid text-white">
         <div className="bi-wrap flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <h2 className="font-heading font-extrabold text-3xl text-white">{b.closingTitle}</h2>
             <p className="text-[#d4dce1] mt-2">{b.closingDesc}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/catalogo" className="bi-pill-btn bg-white text-[#142d3d] hover:bg-[#f4f1eb]">
+            <Link href="/catalogo" className="bi-pill-btn bg-white text-[#102A43] hover:bg-[#F1F5F9]">
               <span>{b.closingCatalog}</span>
             </Link>
             <a
               href={advisorWaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white"
+              className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>{b.closingWa}</span>
             </a>
             <a

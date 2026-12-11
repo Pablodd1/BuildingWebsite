@@ -174,7 +174,7 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
       </head>
-      <body className="font-sans antialiased bg-white text-[#17242e]">
+      <body className="font-sans antialiased bg-white text-[#102A43]">
         <RootLayoutClient lang={lang}>{children}</RootLayoutClient>
       </body>
     </html>

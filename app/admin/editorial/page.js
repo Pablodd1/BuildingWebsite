@@ -119,17 +119,17 @@ export default function BuildingEditorialAdminPage() {
 
   if (!authed) {
     return (
-      <main className="min-h-screen bg-[#f4f1eb] flex items-center justify-center p-6">
+      <main className="min-h-screen bg-[#F1F5F9] flex items-center justify-center p-6">
         <form onSubmit={handleLogin} className="w-full max-w-md bi-card p-8 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#142d3d] text-[#d68a50] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-[#102A43] text-[#2563EB] flex items-center justify-center">
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="font-heading text-xl font-extrabold text-[#17242e]">
+              <h1 className="font-heading text-xl font-extrabold text-[#102A43]">
                 Panel Editorial · Building Innovation
               </h1>
-              <p className="text-xs text-[#66737c]">Blog y Metadatos SEO (building-innovation.us)</p>
+              <p className="text-xs text-[#475569]">Blog y Metadatos SEO (building-innovation.us)</p>
             </div>
           </div>
           <input
@@ -138,12 +138,12 @@ export default function BuildingEditorialAdminPage() {
             value={pin}
             onChange={(e) => setPin(e.target.value)}
             placeholder="Ingresa la clave editorial"
-            className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#245b77]"
+            className="w-full px-4 py-3 rounded-xl border border-[#d9dfe0] text-sm focus:outline-none focus:border-[#1D4ED8]"
           />
           {authError && <p className="text-xs font-semibold text-red-600">{authError}</p>}
           <button
             type="submit"
-            className="w-full bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white cursor-pointer"
+            className="w-full bi-pill-btn bg-[#102A43] hover:bg-[#1D4ED8] text-white cursor-pointer"
           >
             Ingresar al Panel
           </button>
@@ -153,16 +153,16 @@ export default function BuildingEditorialAdminPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f1eb] py-10 px-4 sm:px-8">
+    <main className="min-h-screen bg-[#F1F5F9] py-10 px-4 sm:px-8">
       <div className="bi-wrap space-y-6">
-        <div className="bg-[#142d3d] text-white rounded-[22px] p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#102A43] text-white rounded-[22px] p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="bi-eyebrow">Building Innovation · CMS Editorial</p>
             <h1 className="font-heading text-2xl font-extrabold text-white mt-1">
               Gestión de Blog y SEO
             </h1>
           </div>
-          <span className={`px-3 py-1 rounded-full text-xs font-bold ${githubConnected ? 'bg-[#278d62]/25 text-emerald-200' : 'bg-[#d68a50]/25 text-amber-100'}`}>
+          <span className={`px-3 py-1 rounded-full text-xs font-bold ${githubConnected ? 'bg-[#1FA855]/25 text-emerald-200' : 'bg-[#2563EB]/25 text-amber-100'}`}>
             {githubConnected ? 'Auto-publicación GitHub activa' : 'Modo Exportación / Local'}
           </span>
         </div>
@@ -172,7 +172,7 @@ export default function BuildingEditorialAdminPage() {
             type="button"
             onClick={() => setTab('blogs')}
             className={`bi-pill-btn cursor-pointer ${
-              tab === 'blogs' ? 'bg-[#142d3d] text-white' : 'bg-white border border-[#e5e7e5] text-[#17242e]'
+              tab === 'blogs' ? 'bg-[#102A43] text-white' : 'bg-white border border-[#E2E8F0] text-[#102A43]'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -182,7 +182,7 @@ export default function BuildingEditorialAdminPage() {
             type="button"
             onClick={() => setTab('seo')}
             className={`bi-pill-btn cursor-pointer ${
-              tab === 'seo' ? 'bg-[#142d3d] text-white' : 'bg-white border border-[#e5e7e5] text-[#17242e]'
+              tab === 'seo' ? 'bg-[#102A43] text-white' : 'bg-white border border-[#E2E8F0] text-[#102A43]'
             }`}
           >
             <Globe className="w-4 h-4" />
@@ -191,8 +191,8 @@ export default function BuildingEditorialAdminPage() {
         </div>
 
         {notice && (
-          <div className="bg-[#278d62]/10 border border-[#278d62]/30 text-[#142d3d] px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#278d62] shrink-0" />
+          <div className="bg-[#1FA855]/10 border border-[#1FA855]/30 text-[#102A43] px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#1FA855] shrink-0" />
             <span>{notice}</span>
           </div>
         )}
@@ -203,7 +203,7 @@ export default function BuildingEditorialAdminPage() {
               <button
                 type="button"
                 onClick={addNewBlog}
-                className="w-full bi-pill-btn bg-[#d68a50] hover:bg-[#c27941] text-white cursor-pointer"
+                className="w-full bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Nuevo Artículo</span>
@@ -216,12 +216,12 @@ export default function BuildingEditorialAdminPage() {
                     onClick={() => setSelectedSlug(b.slug)}
                     className={`w-full text-left p-3 rounded-xl border text-xs transition-colors cursor-pointer ${
                       selectedSlug === b.slug
-                        ? 'bg-[#f4f1eb] border-[#d68a50] text-[#17242e] font-bold'
-                        : 'bg-white border-[#e5e7e5] text-[#66737c] hover:bg-[#f4f1eb]/50'
+                        ? 'bg-[#F1F5F9] border-[#2563EB] text-[#102A43] font-bold'
+                        : 'bg-white border-[#E2E8F0] text-[#475569] hover:bg-[#F1F5F9]/50'
                     }`}
                   >
                     <p className="line-clamp-2">{b.title}</p>
-                    <span className="text-[10px] text-[#66737c]">{b.date} · {b.category}</span>
+                    <span className="text-[10px] text-[#475569]">{b.date} · {b.category}</span>
                   </button>
                 ))}
               </div>
@@ -231,7 +231,7 @@ export default function BuildingEditorialAdminPage() {
               {currentBlog ? (
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="text-xs font-bold text-[#142d3d]">
+                    <label className="text-xs font-bold text-[#102A43]">
                       Título (ES)
                       <input
                         value={currentBlog.title || ''}
@@ -239,7 +239,7 @@ export default function BuildingEditorialAdminPage() {
                         className="mt-1 w-full px-3 py-2 rounded-lg border border-[#d9dfe0] text-sm font-normal"
                       />
                     </label>
-                    <label className="text-xs font-bold text-[#142d3d]">
+                    <label className="text-xs font-bold text-[#102A43]">
                       Title (EN)
                       <input
                         value={currentBlog.title_en || ''}
@@ -247,7 +247,7 @@ export default function BuildingEditorialAdminPage() {
                         className="mt-1 w-full px-3 py-2 rounded-lg border border-[#d9dfe0] text-sm font-normal"
                       />
                     </label>
-                    <label className="text-xs font-bold text-[#142d3d]">
+                    <label className="text-xs font-bold text-[#102A43]">
                       Slug URL
                       <input
                         value={currentBlog.slug || ''}
@@ -259,7 +259,7 @@ export default function BuildingEditorialAdminPage() {
                         className="mt-1 w-full px-3 py-2 rounded-lg border border-[#d9dfe0] text-sm font-mono font-normal"
                       />
                     </label>
-                    <label className="text-xs font-bold text-[#142d3d]">
+                    <label className="text-xs font-bold text-[#102A43]">
                       Categoría
                       <select
                         value={currentBlog.category || BI_CATEGORIES[0]}
@@ -272,7 +272,7 @@ export default function BuildingEditorialAdminPage() {
                       </select>
                     </label>
                   </div>
-                  <label className="block text-xs font-bold text-[#142d3d]">
+                  <label className="block text-xs font-bold text-[#102A43]">
                     Imagen de portada (ruta o URL)
                     <input
                       value={currentBlog.image || ''}
@@ -281,7 +281,7 @@ export default function BuildingEditorialAdminPage() {
                     />
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="block text-xs font-bold text-[#142d3d]">
+                    <label className="block text-xs font-bold text-[#102A43]">
                       Resumen / Meta Descripción (ES)
                       <textarea
                         rows={2}
@@ -290,7 +290,7 @@ export default function BuildingEditorialAdminPage() {
                         className="mt-1 w-full px-3 py-2 rounded-lg border border-[#d9dfe0] text-sm font-normal"
                       />
                     </label>
-                    <label className="block text-xs font-bold text-[#142d3d]">
+                    <label className="block text-xs font-bold text-[#102A43]">
                       Excerpt / Meta Description (EN)
                       <textarea
                         rows={2}
@@ -300,7 +300,7 @@ export default function BuildingEditorialAdminPage() {
                       />
                     </label>
                   </div>
-                  <label className="block text-xs font-bold text-[#142d3d]">
+                  <label className="block text-xs font-bold text-[#102A43]">
                     Contenido HTML (con H2/H3/párrafos)
                     <textarea
                       rows={9}
@@ -322,7 +322,7 @@ export default function BuildingEditorialAdminPage() {
                       <button
                         type="button"
                         onClick={() => downloadJson('blogs_es.json', blogs)}
-                        className="px-4 py-2 rounded-full border border-[#142d3d]/20 text-[#142d3d] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-full border border-[#102A43]/20 text-[#102A43] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-4 h-4" />
                         <span>Descargar JSON</span>
@@ -331,7 +331,7 @@ export default function BuildingEditorialAdminPage() {
                         type="button"
                         disabled={saving}
                         onClick={() => saveData('blogs', blogs)}
-                        className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white cursor-pointer disabled:opacity-60"
+                        className="bi-pill-btn bg-[#102A43] hover:bg-[#1D4ED8] text-white cursor-pointer disabled:opacity-60"
                       >
                         <Save className="w-4 h-4" />
                         <span>{saving ? 'Publicando...' : 'Publicar Cambios'}</span>
@@ -349,8 +349,8 @@ export default function BuildingEditorialAdminPage() {
               const setField = (f, val) =>
                 setSeo((prev) => ({ ...prev, [routeKey]: { ...entry, [f]: val } }));
               return (
-                <div key={routeKey} className="p-4 rounded-xl bg-[#f4f1eb]/70 border border-[#e5e7e5] space-y-3">
-                  <p className="font-mono text-xs font-bold text-[#142d3d]">Ruta: {routeKey}</p>
+                <div key={routeKey} className="p-4 rounded-xl bg-[#F1F5F9]/70 border border-[#E2E8F0] space-y-3">
+                  <p className="font-mono text-xs font-bold text-[#102A43]">Ruta: {routeKey}</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
                       placeholder="Título SEO (Español)"
@@ -386,7 +386,7 @@ export default function BuildingEditorialAdminPage() {
               <button
                 type="button"
                 onClick={() => downloadJson('seo_overrides.json', seo)}
-                className="px-4 py-2 rounded-full border border-[#142d3d]/20 text-[#142d3d] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-full border border-[#102A43]/20 text-[#102A43] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Descargar JSON</span>
@@ -395,7 +395,7 @@ export default function BuildingEditorialAdminPage() {
                 type="button"
                 disabled={saving}
                 onClick={() => saveData('seo', seo)}
-                className="bi-pill-btn bg-[#142d3d] hover:bg-[#245b77] text-white cursor-pointer disabled:opacity-60"
+                className="bi-pill-btn bg-[#102A43] hover:bg-[#1D4ED8] text-white cursor-pointer disabled:opacity-60"
               >
                 <Save className="w-4 h-4" />
                 <span>{saving ? 'Guardando...' : 'Guardar SEO'}</span>

@@ -15,7 +15,7 @@ export default function RootLayoutClient({ children, lang }) {
           id="page-root"
           data-ink-root="true"
           data-theme="light"
-          className="min-h-screen flex flex-col bg-white text-[#17242e]"
+          className="min-h-screen flex flex-col bg-white text-[#102A43]"
         >
           <NavBar />
           <div className="flex-1">{children}</div>

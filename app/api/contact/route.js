@@ -75,23 +75,23 @@ export async function POST(req) {
 
     if (resendKey) {
       const html = `
-        <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #e5e7e5;border-radius:12px;overflow:hidden;">
-          <div style="background:#142d3d;color:#ffffff;padding:20px 24px;">
-            <span style="display:inline-block;background:#d68a50;color:#ffffff;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:99px;letter-spacing:0.08em;">
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;">
+          <div style="background:#102A43;color:#ffffff;padding:20px 24px;">
+            <span style="display:inline-block;background:#2563EB;color:#ffffff;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:99px;letter-spacing:0.08em;">
               ETIQUETA: ${escapeHtml(leadTag)}
             </span>
             <h2 style="margin:12px 0 4px;font-size:20px;">Nueva Oportunidad Comercial (${escapeHtml(ref)})</h2>
             <p style="margin:0;color:#d4dce1;font-size:13px;">Motivo: ${escapeHtml(cleanReason)}</p>
           </div>
-          <div style="padding:24px;color:#17242e;font-size:14px;line-height:1.6;">
+          <div style="padding:24px;color:#102A43;font-size:14px;line-height:1.6;">
             <p><strong>Nombre:</strong> ${escapeHtml(cleanName)}</p>
             <p><strong>Empresa:</strong> ${escapeHtml(company || 'N/A')}</p>
             <p><strong>Correo:</strong> ${escapeHtml(cleanEmail)}</p>
             <p><strong>Teléfono / WhatsApp:</strong> ${escapeHtml(phone || 'N/A')}</p>
             <p><strong>País:</strong> ${escapeHtml(country || 'N/A')}</p>
-            <hr style="border:none;border-top:1px solid #e5e7e5;margin:16px 0;" />
+            <hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;" />
             <p><strong>Mensaje:</strong></p>
-            <p style="background:#f4f1eb;padding:12px;border-radius:8px;">${escapeHtml(cleanMessage)}</p>
+            <p style="background:#F1F5F9;padding:12px;border-radius:8px;">${escapeHtml(cleanMessage)}</p>
           </div>
         </div>
       `;

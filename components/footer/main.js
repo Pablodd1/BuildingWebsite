@@ -17,7 +17,7 @@ export default function Footer() {
   const apps = siteSettings.apps || {};
 
   return (
-    <footer className="bg-[#101f29] text-white pt-16 pb-10">
+    <footer className="bg-[#0B1625] text-white pt-16 pb-10">
       <div className="bi-wrap">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.9fr_1fr_1.45fr] gap-10 pb-12 border-b border-white/15">
           {/* Column 1: Brand + Tagline + Building App Links */}
@@ -47,7 +47,7 @@ export default function Footer() {
                 href={apps.web_app_url || 'https://buildingapp.us/'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#d68a50] text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#2563EB] text-xs font-bold text-white transition-colors"
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>buildingapp.us</span>
@@ -56,7 +56,7 @@ export default function Footer() {
                 href={apps.apple_app_store_url || 'https://apps.apple.com/us/app/building-innovation-ai/id6814202053'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#d68a50] text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#2563EB] text-xs font-bold text-white transition-colors"
               >
                 <Smartphone className="w-3.5 h-3.5" />
                 <span>{bi.common.appStore}</span>
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Column 2: 4 Core Pages */}
           <div>
-            <h3 className="font-heading text-sm uppercase tracking-[0.16em] text-[#d68a50] font-bold mb-4">
+            <h3 className="font-heading text-sm uppercase tracking-[0.16em] text-[#2563EB] font-bold mb-4">
               {bi.footer.exploreTitle}
             </h3>
             <ul className="space-y-2.5 text-sm text-[#d4dce1]">
@@ -95,7 +95,7 @@ export default function Footer() {
 
           {/* Column 3: Units & Catalog */}
           <div>
-            <h3 className="font-heading text-sm uppercase tracking-[0.16em] text-[#d68a50] font-bold mb-4">
+            <h3 className="font-heading text-sm uppercase tracking-[0.16em] text-[#2563EB] font-bold mb-4">
               {bi.footer.unitsTitle}
             </h3>
             <ul className="space-y-2.5 text-sm text-[#d4dce1]">
@@ -122,7 +122,7 @@ export default function Footer() {
                   className="hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   <span>buildingapp.us</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#d68a50]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#2563EB]" />
                 </a>
               </li>
             </ul>
@@ -130,7 +130,7 @@ export default function Footer() {
 
           {/* Column 4: Address, Phone, Email & Follow us: @building.innovation */}
           <div>
-            <h3 className="font-heading text-sm uppercase tracking-[0.16em] text-[#d68a50] font-bold mb-4">
+            <h3 className="font-heading text-sm uppercase tracking-[0.16em] text-[#2563EB] font-bold mb-4">
               {bi.footer.contactTitle}
             </h3>
             <div className="space-y-3 text-sm text-[#d4dce1]">
@@ -140,21 +140,21 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-start gap-2.5 hover:text-white transition-colors"
               >
-                <MapPin className="w-4 h-4 text-[#d68a50] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
                 <span>{bi.footer.addressLine}</span>
               </a>
               <a
                 href={siteSettings.primary_phone_href}
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#d68a50] shrink-0" />
+                <Phone className="w-4 h-4 text-[#2563EB] shrink-0" />
                 <span>{siteSettings.primary_phone}</span>
               </a>
               <a
                 href={`mailto:${siteSettings.public_email}`}
                 className="flex items-center gap-2.5 hover:text-white transition-colors break-all"
               >
-                <Mail className="w-4 h-4 text-[#d68a50] shrink-0" />
+                <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
                 <span>{siteSettings.public_email}</span>
               </a>
             </div>
@@ -177,7 +177,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram @building.innovation"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#2563EB] flex items-center justify-center transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -186,7 +186,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook @building.innovation"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#2563EB] flex items-center justify-center transition-colors"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -195,7 +195,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok @building.innovation"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#d68a50] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#2563EB] flex items-center justify-center transition-colors"
                 >
                   <TikTokIcon className="w-4 h-4" />
                 </a>
