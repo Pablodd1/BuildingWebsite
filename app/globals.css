@@ -75,6 +75,13 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-manrope), sans-serif;
 }
 
+.font-serif-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
 .bi-wrap {
   width: min(1180px, 92%);
   margin-left: auto;

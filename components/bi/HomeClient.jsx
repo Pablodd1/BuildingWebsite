@@ -20,6 +20,7 @@ import WhatsAppIcon from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../utils/LanguageContext';
 import { siteSettings, getWhatsappLink } from '../../utils/siteSettings';
 import AmericasMap from './AmericasMap';
+import SplitCurtainHero from './SplitCurtainHero';
 import {
   IconArchitecturalSlab,
   IconBuildingAINeural,
@@ -135,13 +136,21 @@ export default function HomeClient({ blogs = [] }) {
 
   return (
     <main className="w-full">
-      {/* 1. Banner Principal — Carrusel de 5 imágenes con fundido cruzado 1000ms */}
+      {/* 1. Opening Scrollable Dual-Unit Monolith Curtain (Style 3) */}
+      <SplitCurtainHero
+        isEs={isEs}
+        heroCopy={h.hero}
+        advisorWaHref={advisorWaHref}
+        webAppUrl={apps.web_app_url}
+      />
+
+      {/* 1B. 5-Slide Architectural Showcase Carousel */}
       <section
         aria-roledescription="carousel"
-        aria-label={isEs ? 'Carrusel principal Building Innovation' : 'Building Innovation main showcase carousel'}
+        aria-label={isEs ? 'Galería arquitectónica Building Innovation' : 'Building Innovation architectural showcase carousel'}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="relative min-h-[600px] lg:min-h-[680px] flex items-center text-white overflow-hidden bg-[#0B1625] border-b border-[#2563EB]/25"
+        className="relative min-h-[460px] lg:min-h-[540px] flex items-end text-white overflow-hidden bg-[#0B1625] border-b border-[#2563EB]/25"
       >
         {HERO_SLIDES.map((slide, idx) => {
           const isCurrent = idx === activeSlide;
@@ -157,8 +166,7 @@ export default function HomeClient({ blogs = [] }) {
                 src={slide.src}
                 alt={isEs ? slide.altEs : slide.altEn}
                 fill
-                priority={idx === 0}
-                loading={idx === 0 ? 'eager' : 'lazy'}
+                loading="lazy"
                 sizes="100vw"
                 className={`object-cover ${slide.position}`}
               />
@@ -166,60 +174,26 @@ export default function HomeClient({ blogs = [] }) {
           );
         })}
 
-        {/* Lighter directional gradient preserving bright architectural detail and text contrast */}
         <div
           className="absolute inset-0 z-[2] pointer-events-none"
           style={{
             background:
-              'linear-gradient(96deg, rgba(11,22,37,0.84) 0%, rgba(16,42,67,0.54) 48%, rgba(11,22,37,0.18) 100%)',
+              'linear-gradient(180deg, rgba(11,22,37,0.12) 0%, rgba(11,22,37,0.34) 55%, rgba(11,22,37,0.82) 100%)',
           }}
         />
-        <div className="absolute inset-0 z-[2] bi-arch-grid opacity-30 pointer-events-none" />
 
-        <div className="bi-wrap relative z-10 py-20 pb-24 lg:pb-20">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bi-glass-pill text-[11px] uppercase tracking-[0.18em] font-bold text-[#38BDF8] mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
-              {h.hero.eyebrow}
-            </span>
-            <h1 className="font-heading font-extrabold text-[38px] sm:text-[54px] lg:text-[66px] leading-[1.04] text-white tracking-[-0.03em] drop-shadow-[0_2px_18px_rgba(11,22,37,0.45)]">
-              {h.hero.title}
-            </h1>
-            <p className="text-[#E2E8F0] text-base sm:text-xl leading-relaxed mt-5 max-w-2xl drop-shadow-[0_1px_10px_rgba(11,22,37,0.45)]">
-              {h.hero.subtitle}
+        <div className="bi-wrap relative z-10 py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <p className="bi-eyebrow text-[#38BDF8]">
+              {isEs ? 'ESPACIOS ARQUITECTÓNICOS · 01–05' : 'ARCHITECTURAL ENVIRONMENTS · 01–05'}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/unidades"
-                className="bi-pill-btn bg-white text-[#102A43] hover:bg-[#F1F5F9] shadow-lg"
-              >
-                <span>{h.hero.ctaPrimary}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={advisorWaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bi-pill-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-lg"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>{h.hero.ctaSecondary}</span>
-              </a>
-              <a
-                href={apps.web_app_url || 'https://buildingapp.us/'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bi-pill-btn bi-glass-pill text-white hover:bg-white/20"
-              >
-                <Globe className="w-4 h-4 text-[#38BDF8]" />
-                <span>buildingapp.us</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white mt-1.5 drop-shadow-[0_2px_12px_rgba(11,22,37,0.55)]">
+              {isEs ? HERO_SLIDES[activeSlide].altEs : HERO_SLIDES[activeSlide].altEn}
+            </h2>
           </div>
 
           {/* Carousel Controls: Dots + Prev/Next + Pause/Play */}
-          <div className="mt-10 lg:mt-0 lg:absolute lg:right-6 lg:bottom-7 flex items-center gap-3 bg-[#0B1625]/75 backdrop-blur-md border border-white/15 px-3.5 py-2 rounded-full w-fit">
+          <div className="flex items-center gap-3 bg-[#0B1625]/78 backdrop-blur-md border border-white/15 px-3.5 py-2 rounded-full w-fit shrink-0">
             <div className="flex items-center gap-1.5" role="tablist" aria-label={isEs ? 'Diapositivas' : 'Slides'}>
               {HERO_SLIDES.map((s, idx) => (
                 <button
