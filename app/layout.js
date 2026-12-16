@@ -147,6 +147,7 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
+        <meta name="facebook-domain-verification" content="cqyt0xa9xa7cur7sgpmzqbps45zkxn" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
