@@ -59,7 +59,7 @@ export default function VirtualFrontDesk() {
           <div className="bg-[#102A43] text-white px-4 py-2.5 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
             <div className="flex items-center gap-2 min-w-0">
               <span className="w-2 h-2 rounded-full bg-[#1FA855] animate-pulse shrink-0" />
-              <span className="text-xs font-heading font-extrabold tracking-wide truncate">
+              <span translate="no" className="notranslate text-xs font-heading font-extrabold tracking-wide truncate">
                 {bi.assistant.headerTitle}
               </span>
             </div>
@@ -171,7 +171,7 @@ export default function VirtualFrontDesk() {
           className="inline-flex items-center justify-center gap-2 w-11 h-11 md:w-auto md:px-3.5 md:h-10 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-[0_10px_24px_rgba(37,99,235,0.34)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer text-xs font-bold"
         >
           {isOpen ? <X className="w-[18px] h-[18px] shrink-0" /> : <Bot className="w-[18px] h-[18px] shrink-0" />}
-          <span className="hidden md:inline">{bi.assistant.shortLabel}</span>
+          <span translate="no" className="notranslate hidden md:inline">{bi.assistant.shortLabel}</span>
         </button>
 
         <a
@@ -183,7 +183,7 @@ export default function VirtualFrontDesk() {
           className="inline-flex items-center justify-center gap-2 w-11 h-11 md:w-auto md:px-3.5 md:h-10 rounded-full bg-[#1FA855] hover:bg-[#178B45] text-white shadow-[0_10px_24px_rgba(31,168,85,0.32)] hover:-translate-y-0.5 transition-all duration-200 text-xs font-bold"
         >
           <WhatsAppIcon className="w-[18px] h-[18px]" />
-          <span className="hidden md:inline">{bi.assistant.whatsappLabel}</span>
+          <span translate="no" className="notranslate hidden md:inline">{bi.assistant.whatsappLabel}</span>
         </a>
       </div>
     </>

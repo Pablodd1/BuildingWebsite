@@ -196,7 +196,7 @@ export default function BuildingTechClient() {
           <div className="lg:col-span-6 space-y-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <p className="bi-eyebrow">{t.botEyebrow}</p>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#2563EB]/12 text-[#2563EB] text-[11px] font-extrabold tracking-wide">
+              <span translate="no" className="notranslate px-2.5 py-0.5 rounded-full bg-[#2563EB]/12 text-[#2563EB] text-[11px] font-extrabold tracking-wide">
                 IAgo
               </span>
             </div>

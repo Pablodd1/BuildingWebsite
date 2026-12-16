@@ -125,7 +125,7 @@ export default function SplitCurtainHero({ isEs, heroCopy, advisorWaHref, webApp
               className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0B1625]/35 via-[#0B1625]/25 to-[#0B1625]/70" />
-            <span className="absolute bottom-6 left-4 sm:left-7 px-3.5 py-1.5 rounded-full bg-[#0B1625]/82 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] uppercase text-white">
+            <span translate="no" className="notranslate absolute bottom-6 left-4 sm:left-7 px-3.5 py-1.5 rounded-full bg-[#0B1625]/82 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] uppercase text-white">
               Building Innovation
             </span>
           </div>
@@ -140,7 +140,7 @@ export default function SplitCurtainHero({ isEs, heroCopy, advisorWaHref, webApp
               className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0B1625]/35 via-[#0B1625]/25 to-[#0B1625]/70" />
-            <span className="absolute bottom-6 right-4 sm:right-7 px-3.5 py-1.5 rounded-full bg-[#2563EB] text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] uppercase text-white shadow-md">
+            <span translate="no" className="notranslate absolute bottom-6 right-4 sm:right-7 px-3.5 py-1.5 rounded-full bg-[#2563EB] text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] uppercase text-white shadow-md">
               Building IA
             </span>
           </div>

@@ -33,10 +33,10 @@ export default function UnitsClient() {
               'linear-gradient(180deg, rgba(11,22,37,0.34) 0%, rgba(11,22,37,0.52) 55%, rgba(11,22,37,0.76) 100%)',
           }}
         />
-        <span className="absolute bottom-5 left-6 z-10 px-3.5 py-1.5 rounded-full bg-[#0B1625]/75 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-wider">
+        <span translate="no" className="notranslate absolute bottom-5 left-6 z-10 px-3.5 py-1.5 rounded-full bg-[#0B1625]/75 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-wider">
           {u.leftBadge}
         </span>
-        <span className="absolute bottom-5 right-6 z-10 px-3.5 py-1.5 rounded-full bg-[#2563EB]/90 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+        <span translate="no" className="notranslate absolute bottom-5 right-6 z-10 px-3.5 py-1.5 rounded-full bg-[#2563EB]/90 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
           {u.rightBadge}
         </span>
 
@@ -75,7 +75,7 @@ export default function UnitsClient() {
                   className="object-cover object-center"
                 />
               </div>
-              <h2 className="font-heading font-extrabold text-3xl text-[#102A43]">
+              <h2 translate="no" className="notranslate font-heading font-extrabold text-3xl text-[#102A43]">
                 {u.biTitle}
               </h2>
               <p className="text-[#475569] mt-3 leading-relaxed">
@@ -123,7 +123,7 @@ export default function UnitsClient() {
                   className="object-cover object-center"
                 />
               </div>
-              <h2 className="font-heading font-extrabold text-3xl text-[#102A43]">
+              <h2 translate="no" className="notranslate font-heading font-extrabold text-3xl text-[#102A43]">
                 {u.techTitle}
               </h2>
               <p className="text-[#475569] mt-3 leading-relaxed">

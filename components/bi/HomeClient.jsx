@@ -289,7 +289,7 @@ export default function HomeClient({ blogs = [] }) {
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1625]/90 via-[#0B1625]/40 to-transparent p-5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white uppercase tracking-wider">
+                  <span translate="no" className="notranslate inline-flex items-center gap-1.5 text-xs font-bold text-white uppercase tracking-wider">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                     Building Innovation
                   </span>
@@ -309,7 +309,7 @@ export default function HomeClient({ blogs = [] }) {
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1625]/90 via-[#0B1625]/40 to-transparent p-5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white uppercase tracking-wider">
+                  <span translate="no" className="notranslate inline-flex items-center gap-1.5 text-xs font-bold text-white uppercase tracking-wider">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                     Building IA
                   </span>
@@ -369,7 +369,7 @@ export default function HomeClient({ blogs = [] }) {
                     {h.units.bi.tag}
                   </span>
                 </div>
-                <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#102A43]">
+                <h3 translate="no" className="notranslate font-heading font-extrabold text-2xl sm:text-3xl text-[#102A43]">
                   {h.units.bi.title}
                 </h3>
                 <p className="text-[#475569] text-sm sm:text-base leading-relaxed mt-3">
@@ -413,7 +413,7 @@ export default function HomeClient({ blogs = [] }) {
                     {h.units.tech.tag}
                   </span>
                 </div>
-                <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#102A43]">
+                <h3 translate="no" className="notranslate font-heading font-extrabold text-2xl sm:text-3xl text-[#102A43]">
                   {h.units.tech.title}
                 </h3>
                 <p className="text-[#475569] text-sm sm:text-base leading-relaxed mt-3">

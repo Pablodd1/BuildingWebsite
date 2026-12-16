@@ -66,7 +66,7 @@ export default function NavBar() {
               className="w-8 h-8 sm:w-10 sm:h-10 object-contain"
             />
           </div>
-          <div className="leading-none min-w-0">
+          <div className="leading-none min-w-0 notranslate" translate="no">
             <span className="block font-heading font-extrabold text-[13px] sm:text-[17px] tracking-[-0.04em] text-[#102A43] truncate">
               BUILDING INNOVATION
             </span>
@@ -125,7 +125,7 @@ export default function NavBar() {
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
-                      <span className="block font-heading font-extrabold text-[15px] text-[#102A43] group-hover:text-[#2563EB]">
+                      <span translate="no" className="notranslate block font-heading font-extrabold text-[15px] text-[#102A43] group-hover:text-[#2563EB]">
                         {bi.nav.biCardTitle}
                       </span>
                       <span className="block text-[12px] text-[#475569] leading-snug mt-0.5 font-normal">
@@ -153,7 +153,7 @@ export default function NavBar() {
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
-                      <span className="block font-heading font-extrabold text-[15px] text-[#102A43] group-hover:text-[#2563EB]">
+                      <span translate="no" className="notranslate block font-heading font-extrabold text-[15px] text-[#102A43] group-hover:text-[#2563EB]">
                         {bi.nav.techCardTitle}
                       </span>
                       <span className="block text-[12px] text-[#475569] leading-snug mt-0.5 font-normal">
