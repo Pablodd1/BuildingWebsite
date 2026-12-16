@@ -459,3 +459,11 @@ html.bi-theme-fading [data-ink-root="true"] *::after {
   color: #FFFFFF !important;
   border-color: transparent !important;
 }
+
+/* Hide any legacy GTM-injected duplicate chatbot button (VirtualFrontDesk is mounted natively) */
+#unitec-chatbot-button,
+#unitec-chatbot-widget {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
